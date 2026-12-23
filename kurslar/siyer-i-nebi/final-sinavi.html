@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light only">
+  <meta name="description" content="Siyer-i Nebî 2 kur (26 ünite) tamamlandığında açılan 20 soruluk sertifika final sınavı.">
+  <title>Final Sınavı | Siyer-i Nebî | BTÜ Geçerken Kurslar</title>
+
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=Noto+Serif+TR:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="/assets/css/navbar.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=1.4">
+  <link rel="stylesheet" href="/assets/css/kurslar.css">
+  <link rel="stylesheet" href="/assets/css/footer.css">
+
+  <style>
+    .exam-shell {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .exam-card {
+      background: #ffffff;
+      border: 1.5px solid var(--k-border);
+      border-radius: 20px;
+      padding: 30px 32px;
+      box-shadow: 0 10px 30px rgba(0, 35, 102, 0.05);
+      margin-bottom: 24px;
+    }
+    .exam-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1.5px solid rgba(0, 155, 119, 0.14);
+      font-family: 'Syne', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--k-navy);
+    }
+    .exam-pill {
+      background: var(--k-cream);
+      border: 1px solid var(--k-border);
+      border-radius: 50px;
+      padding: 6px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .exam-q {
+      padding: 18px 0;
+      border-top: 1px solid rgba(0, 155, 119, 0.14);
+    }
+    .exam-q:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+    .exam-q-tag {
+      font-family: 'Syne', sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--k-green-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .exam-q-title {
+      font-family: 'Noto Serif TR', serif;
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--k-ink);
+      margin-bottom: 12px;
+      line-height: 1.65;
+    }
+    .exam-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .exam-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--k-cream);
+      border: 1px solid var(--k-border);
+      border-radius: 11px;
+      padding: 11px 14px;
+      cursor: pointer;
+      font-family: 'Noto Serif TR', serif;
+      font-size: 14.5px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .exam-opt:hover {
+      border-color: var(--k-green);
+    }
+    .exam-opt.correct {
+      background: rgba(0, 155, 119, 0.13);
+      border-color: var(--k-green);
+      color: #005b46;
+      font-weight: 500;
+    }
+    .exam-opt.wrong {
+      background: rgba(200, 50, 50, 0.09);
+      border-color: #c83232;
+      color: #8f1d1d;
+    }
+    .lock-box {
+      text-align: center;
+      padding: 16px 8px;
+    }
+    .lock-box h2 {
+      font-family: 'Amiri', serif;
+      font-size: 30px;
+      color: var(--k-navy);
+      margin: 0 0 10px;
+    }
+    .lock-box p {
+      font-family: 'Noto Serif TR', serif;
+      font-size: 15px;
+      color: var(--k-muted);
+      margin: 0 0 20px;
+    }
+    .result-banner {
+      display: none;
+      margin-top: 20px;
+      padding: 20px 22px;
+      border-radius: 16px;
+      border: 1.5px solid var(--k-border);
+      background: var(--k-cream);
+    }
+    .result-banner.pass {
+      border-color: var(--k-green);
+      background: rgba(0, 155, 119, 0.09);
+    }
+    .result-banner.fail {
+      border-color: #c83232;
+      background: rgba(200, 50, 50, 0.07);
+    }
+    .k-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .k-btn:hover { transform: translateY(-2px); }
+    .k-btn-green { background: var(--k-green); color: #ffffff; }
+    .k-btn-green:hover { background: var(--k-navy); }
+    .k-btn-outline {
+      background: #ffffff;
+      color: var(--k-navy);
+      border: 1.5px solid var(--k-border);
+    }
+    @media (max-width: 640px) {
+      .exam-card { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body data-course-slug="siyer-i-nebi">
+
+<header class="custom-navbar" id="navbar-placeholder"></header>
+
+<section class="kurslar-hero">
+  <div class="kurslar-hero-inner">
+    <div class="kurslar-breadcrumb">
+      <a href="/index.html">Ana Sayfa</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i>
+      <a href="/kurslar/index.html">Kurslar</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i>
+      <a href="/kurslar/siyer-i-nebi/index.html">Siyer-i Nebî</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i>
+      <span>Final Sınavı</span>
+    </div>
+    <div><span class="kurslar-label">SERTİFİKA DEĞERLENDİRMESİ • 20 SORU • GEÇME BARAJI %70</span></div>
+    <h1 class="kurslar-title">Siyer-i Nebî <em>Final Sınavı</em></h1>
+    <p class="kurslar-desc">
+      2 kurdaki 26 ünitenin tamamını bitirenler için hazırlanan kapsamlı final sınavı. En az 14 doğru (%70) ile sertifika almaya hak kazanırsın.
+    </p>
+  </div>
+</section>
+
+<main class="kurslar-main">
+  <div class="exam-shell">
+
+    <section class="exam-card" id="lockCard" style="display:none;">
+      <div class="lock-box">
+        <i class="fa-solid fa-lock" style="font-size:34px;color:var(--k-navy);margin-bottom:12px;"></i>
+        <h2>Final Sınavı Henüz Kilitli</h2>
+        <p id="lockReason">Sertifika final sınavına girebilmek için 2 kurdaki tüm üniteleri (%100) tamamlamalısın.</p>
+        <a href="/kurslar/siyer-i-nebi/index.html" class="k-btn k-btn-green">
+          <i class="fa-solid fa-arrow-left"></i> Müfredata Dön
+        </a>
+      </div>
+    </section>
+
+    <section class="exam-card" id="examCard" style="display:none;">
+      <div class="exam-meta">
+        <span class="exam-pill"><i class="fa-solid fa-layer-group"></i> <span id="progressBadge">26 / 26 Ünite (%100)</span></span>
+        <span class="exam-pill"><i class="fa-solid fa-clock"></i> Süre: <span id="timerText">25:00</span></span>
+        <span class="exam-pill"><i class="fa-solid fa-award"></i> Baraj: 14 / 20</span>
+      </div>
+
+      <form id="finalExamForm">
+        <div id="questionsContainer"></div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px;">
+          <button type="submit" class="k-btn k-btn-green" id="submitExamBtn">
+            <i class="fa-solid fa-check-double"></i> Sınavı Tamamla ve Puanla
+          </button>
+          <button type="button" class="k-btn k-btn-outline" id="retryExamBtn" style="display:none;">
+            <i class="fa-solid fa-rotate-right"></i> Tekrar Dene
+          </button>
+        </div>
+      </form>
+
+      <div class="result-banner" id="resultBanner">
+        <h3 id="resultTitle" style="font-family:'Amiri',serif;font-size:26px;color:var(--k-navy);margin:0 0 6px;"></h3>
+        <p id="resultDesc" style="font-family:'Noto Serif TR',serif;font-size:14.5px;margin:0 0 14px;"></p>
+        <a href="/kurslar/siyer-i-nebi/sertifika.html" id="goCertBtn" class="k-btn k-btn-green" style="display:none;">
+          <i class="fa-solid fa-certificate"></i> Sertifikamı Görüntüle ve İndir
+        </a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer" id="footer-placeholder"></footer>
+
+<script src="/assets/js/navbar.js"></script>
+<script src="/assets/js/footer.js"></script>
+<script src="/assets/js/script.js"></script>
+<script src="/assets/js/kurslar.js"></script>
+
+<script>
+  const COURSE_SLUG = "siyer-i-nebi";
+  const COURSE_TOTALS = { 1: 12, 2: 14 };
+  const TOTAL_UNITS = 26;
+  const CERT_STORAGE_KEY = "btu_siyer_i_nebi_cert_v1";
+
+  const FINAL_QUESTIONS = [
+    { kur: "1. Kur • Mekke Devri", q: "Hz. Peygamber'e (s.a.s.) peygamberliğinden önce de güvenilirliği sebebiyle Mekkeliler tarafından verilen unvan nedir?", opts: ["Ebu'l-Kasım", "Muhammedü'l-Emin", "Seyfullah", "Sıddık"], ans: 1 },
+    { kur: "1. Kur • Mekke Devri", q: "İlk vahiy Hira mağarasında hangi sûrenin ilk beş ayetiyle başlamıştır?", opts: ["Müddessir Sûresi", "Fatiha Sûresi", "Alak Sûresi", "Kalem Sûresi"], ans: 2 },
+    { kur: "1. Kur • Mekke Devri", q: "Habeşistan'a hicret eden Müslümanları himaye eden adil hükümdar kimdir?", opts: ["Necaşî", "Mukavkıs", "Hüsrev Perviz", "Ebrehe"], ans: 0 },
+    { kur: "1. Kur • Mekke Devri", q: "Mekke'de boykotun kalkmasının ardından Hz. Hatice ve Ebu Talib'in vefat ettiği yıla ne ad verilir?", opts: ["Fil Yılı", "Heyetler Yılı", "Hüzün Yılı", "Fetih Yılı"], ans: 2 },
+    { kur: "1. Kur • Mekke Devri", q: "Mi'rac gecesinde Müslümanlara farz kılınan temel ibadet hangisidir?", opts: ["Ramazan orucu", "Beş vakit namaz", "Zekât", "Hac"], ans: 1 },
+    { kur: "1. Kur • Mekke Devri", q: "I. Akabe Biatı'ndan sonra Medinelilere dini öğretmek üzere gönderilen sahabi kimdir?", opts: ["Bilal-i Habeşi", "Zeyd b. Sabit", "Mus'ab b. Umeyr", "Abdullah b. Mes'ud"], ans: 2 },
+    { kur: "1. Kur • Mekke Devri", q: "Bi'set'in 13. yılında yapılan II. Akabe Biatı'nda seçilen 12 temsilcinin dağılımı nasıldır?", opts: ["Hazreç'ten 9, Evs'ten 3", "Evs'ten 9, Hazreç'ten 3", "Hazreç'ten 6, Evs'ten 6", "Kureyş'ten 6, Ensar'dan 6"], ans: 0 },
+    { kur: "1. Kur • Mekke Devri", q: "Hz. Peygamber'in (s.a.s.) hicret sırasında emanetleri sahiplerine vermesi için yatağına yatırdığı sahabi kimdir?", opts: ["Hz. Ebu Bekir", "Hz. Ali", "Hz. Ömer", "Zeyd b. Harise"], ans: 1 },
+    { kur: "2. Kur • Medine Devri", q: "İslam tarihinde inşa edilen ilk mescid hangisidir?", opts: ["Mescid-i Nebevî", "Mescid-i Kıbleteyn", "Kuba Mescidi", "Mescid-i Aksa"], ans: 2 },
+    { kur: "2. Kur • Medine Devri", q: "Mescid-i Nebevî'nin bitişiğinde evsiz sahabilerin barınıp ilim öğrendikleri yere ne ad verilir?", opts: ["Darü'l-Erkam", "Daru'n-Nedve", "Hane-i Saadet", "Ashab-ı Suffa"], ans: 3 },
+    { kur: "2. Kur • Medine Devri", q: "Bedir Savaşı'nda fidye ödeyemeyen okuryazar esirler hangi şartla serbest bırakılmıştır?", opts: ["10 Müslümana okuma yazma öğretmek", "Bir yıl tarım işinde çalışmak", "Mekke'ye geri dönmemek", "Mescidde nöbet tutmak"], ans: 0 },
+    { kur: "2. Kur • Medine Devri", q: "Uhud Savaşı'nda düşman süvarilerinin arkadan saldırmasını önlemek için boğaza kaç okçu yerleştirilmiştir?", opts: ["25", "50", "70", "100"], ans: 1 },
+    { kur: "2. Kur • Medine Devri", q: "Uhud Savaşı'ndan sonra Yahudilere güven kalmadığı için Hz. Peygamber kime İbranice öğrenmesini emretmiştir?", opts: ["Hassan b. Sabit", "Abdullah b. Revaha", "Zeyd b. Sabit", "Amr b. As"], ans: 2 },
+    { kur: "2. Kur • Medine Devri", q: "Hendek Savaşı'nda Medine'nin etrafına hendek kazılması fikrini öneren sahabi kimdir?", opts: ["Selman-ı Farisi", "Nuaym Sekafi", "Sa'd b. Muaz", "Ebu Eyyub Ensari"], ans: 0 },
+    { kur: "2. Kur • Medine Devri", q: "Hudeybiye Antlaşması dönüşünde büyük zaferi müjdeleyen ve inen sûre hangisidir?", opts: ["Ahzab Sûresi", "Enfal Sûresi", "Fetih Sûresi", "Hac Sûresi"], ans: 2 },
+    { kur: "2. Kur • Medine Devri", q: "Hayber'in en çetin kalesi olan Kamus Kalesi'ni fethederek 'Hayber Fatihi' unvanını alan sahabi kimdir?", opts: ["Halid b. Velid", "Hz. Hamza", "Hz. Ali", "Cafer-i Tayyar"], ans: 2 },
+    { kur: "2. Kur • Medine Devri", q: "Hicrî 7. yıldaki Kâbe ziyareti sonrası Müslüman olmak üzere yola çıkıp birlikte Medine'ye gelen iki isim kimdir?", opts: ["Halid b. Velid ve Amr b. As", "Ebu Süfyan ve İkrime", "Abbas ve Hamza", "Sa'd b. Muaz ve Üseyd"], ans: 0 },
+    { kur: "2. Kur • Medine Devri", q: "Mute Savaşı'nda şehit olan üç kumandanın ardından sancağı devralıp orduyu kurtaran komutan kimdir?", opts: ["Zeyd b. Harise", "Cafer-i Tayyar", "Abdullah b. Revaha", "Halid b. Velid"], ans: 3 },
+    { kur: "2. Kur • Medine Devri", q: "Mekke'nin fethinden sonra genel afla serbest bırakılan Mekkelilere ne ad verilmiştir?", opts: ["Muhacir", "Tuleka", "Ensar", "Müellefe-i Kulûb"], ans: 1 },
+    { kur: "2. Kur • Medine Devri", q: "Hz. Peygamber'in (s.a.s.) ahlâkı sorulduğunda Hz. Aişe nasıl cevap vermiştir?", opts: ["O'nun ahlâkı sabırdı.", "O'nun ahlâkı sessizlikti.", "O'nun ahlâkı Kur'an'dı.", "O'nun ahlâkı celaldi."], ans: 2 }
+  ];
+
+  function getSupabaseClient() {
+    if (window.BTUSupabase) return window.BTUSupabase;
+    if (window.supabaseClient) return window.supabaseClient;
+    if (window.BTUTracker && window.BTUTracker.supabase) return window.BTUTracker.supabase;
+    return null;
+  }
+
+  async function computeCompletedCount() {
+    if (!window.BTUTracker) return 0;
+    let total = 0;
+    for (const kurId of [1, 2]) {
+      const list = await window.BTUTracker.getCourseProgress(kurId, COURSE_SLUG);
+      const doneIds = new Set(
+        (list || [])
+          .filter((p) => (p.course_slug || "dinim-islam") === COURSE_SLUG && p.completed)
+          .map((p) => Number(p.unit_id))
+      );
+      total += Math.min(doneIds.size, COURSE_TOTALS[kurId]);
+    }
+    return total;
+  }
+
+  function renderQuestions() {
+    const container = document.getElementById("questionsContainer");
+    container.innerHTML = FINAL_QUESTIONS.map((item, idx) => `
+      <div class="exam-q" data-ans="${item.ans}">
+        <div class="exam-q-tag">Soru ${idx + 1} • ${item.kur}</div>
+        <div class="exam-q-title">${item.q}</div>
+        <div class="exam-opts">
+          ${item.opts.map((opt, oIdx) => `
+            <label class="exam-opt">
+              <input type="radio" name="fq_${idx}" value="${oIdx}"> ${opt}
+            </label>
+          `).join("")}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function makeCertCode() {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let rand = "";
+    for (let i = 0; i < 5; i++) {
+      rand += chars[Math.floor(Math.random() * chars.length)];
+    }
+    const year = new Date().getFullYear();
+    return `BTU-SN-${year}-${rand}`;
+  }
+
+  async function saveCertificateToSupabase(payload, user) {
+    const sb = getSupabaseClient();
+    if (!sb || !user || !user.id) return { ok: false, reason: "no_client_or_auth" };
+
+    let existingCode = null;
+    try {
+      const { data: existing } = await sb
+        .from("course_certificates")
+        .select("cert_code")
+        .eq("user_id", user.id)
+        .eq("course_slug", COURSE_SLUG)
+        .maybeSingle();
+      if (existing && existing.cert_code) existingCode = existing.cert_code;
+    } catch (_) {}
+
+    const certCode = existingCode || payload.code;
+    const holderName = (payload.holderName || "").trim() || "Katılımcı";
+
+    const row = {
+      user_id: user.id,
+      course_slug: COURSE_SLUG,
+      course_title: "Siyer-i Nebî (1–2. Kur)",
+      holder_name: holderName,
+      score: payload.score,
+      total_questions: payload.total,
+      cert_code: certCode,
+      completed_units: TOTAL_UNITS
+    };
+
+    const { data, error } = await sb
+      .from("course_certificates")
+      .upsert(row, { onConflict: "user_id,course_slug" })
+      .select("cert_code, score, total_questions, percent, holder_name, issued_at")
+      .single();
+
+    if (error) return { ok: false, reason: error.message };
+    return { ok: true, data };
+  }
+
+  document.addEventListener("DOMContentLoaded", async () => {
+    const lockCard = document.getElementById("lockCard");
+    const examCard = document.getElementById("examCard");
+    const doneCount = await computeCompletedCount();
+    const isAdmin = typeof window.isBTUGhostAdmin === "function"
+      ? await window.isBTUGhostAdmin()
+      : false;
+    const isUnlocked = isAdmin || doneCount >= TOTAL_UNITS;
+
+    if (!isUnlocked) {
+      lockCard.style.display = "block";
+      document.getElementById("lockReason").textContent =
+        `Şu ana kadar ${doneCount} / ${TOTAL_UNITS} ünite tamamlandı. Final sınavı %100 tamamlanmada açılır.`;
+      return;
+    }
+
+    examCard.style.display = "block";
+    document.getElementById("progressBadge").textContent =
+      isAdmin && doneCount < TOTAL_UNITS
+        ? `Admin Test Modu (${doneCount} / ${TOTAL_UNITS})`
+        : `${doneCount} / ${TOTAL_UNITS} Ünite (%100)`;
+    renderQuestions();
+
+    let secondsLeft = 25 * 60;
+    const timerEl = document.getElementById("timerText");
+    const interval = setInterval(() => {
+      secondsLeft = Math.max(0, secondsLeft - 1);
+      const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+      const s = String(secondsLeft % 60).padStart(2, "0");
+      timerEl.textContent = `${m}:${s}`;
+    }, 1000);
+
+    const form = document.getElementById("finalExamForm");
+    const banner = document.getElementById("resultBanner");
+    const goCertBtn = document.getElementById("goCertBtn");
+    const retryBtn = document.getElementById("retryExamBtn");
+    const resultDesc = document.getElementById("resultDesc");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearInterval(interval);
+
+      const qEls = form.querySelectorAll(".exam-q");
+      let correct = 0;
+
+      qEls.forEach((qEl, i) => {
+        const right = Number(qEl.dataset.ans);
+        const checked = form.querySelector(`input[name="fq_${i}"]:checked`);
+        const val = checked ? Number(checked.value) : -1;
+
+        qEl.querySelectorAll(".exam-opt").forEach((lbl, idx) => {
+          lbl.classList.remove("correct", "wrong");
+          if (idx === right) lbl.classList.add("correct");
+          else if (idx === val) lbl.classList.add("wrong");
+        });
+        if (val === right) correct++;
+      });
+
+      const pct = Math.round((correct / FINAL_QUESTIONS.length) * 100);
+      const passed = correct >= 14;
+
+      banner.style.display = "block";
+      banner.className = `result-banner ${passed ? "pass" : "fail"}`;
+      document.getElementById("resultTitle").textContent =
+        passed ? `Tebrikler! Final Sınavını Geçtin (${correct}/20 • %${pct})` : `Baraj Geçilemedi (${correct}/20 • %${pct})`;
+
+      retryBtn.style.display = "inline-flex";
+      goCertBtn.style.display = passed ? "inline-flex" : "none";
+
+      if (!passed) {
+        resultDesc.textContent = "Sertifika için en az 14 doğru (%70) gerekiyor. Konuları gözden geçirip tekrar deneyebilirsin.";
+        return;
+      }
+
+      const user = window.BTUGetUser ? await window.BTUGetUser() : null;
+      const defaultHolder =
+        (user && (user.display_name || user.full_name || user.username)) || "Katılımcı";
+
+      const payload = {
+        course: "Siyer-i Nebî (1–2. Kur)",
+        score: correct,
+        total: FINAL_QUESTIONS.length,
+        percent: pct,
+        code: makeCertCode(),
+        holderName: defaultHolder,
+        issuedAt: new Date().toISOString()
+      };
+
+      let finalCode = payload.code;
+      if (user && user.id) {
+        const saved = await saveCertificateToSupabase(payload, user);
+        if (saved.ok && saved.data) {
+          finalCode = saved.data.cert_code;
+          payload.code = saved.data.cert_code;
+          payload.holderName = saved.data.holder_name || payload.holderName;
+          payload.issuedAt = saved.data.issued_at || payload.issuedAt;
+          resultDesc.textContent = "Sertifikan hesabına kaydedildi ve doğrulama kodu oluşturuldu.";
+        } else {
+          resultDesc.textContent = "Sertifikan yerel olarak hazırlandı; bulut kaydı için oturumunu kontrol edebilirsin.";
+        }
+      } else {
+        resultDesc.textContent = "Sertifikanı hesabına kalıcı kaydetmek için giriş yapmalısın. Geçici önizleme açıldı.";
+      }
+
+      localStorage.setItem(CERT_STORAGE_KEY, JSON.stringify(payload));
+      goCertBtn.href = `/kurslar/siyer-i-nebi/sertifika.html?kod=${encodeURIComponent(finalCode)}`;
+    });
+
+    retryBtn.addEventListener("click", () => {
+      window.location.reload();
+    });
+  });
+</script>
+</body>
+</html>

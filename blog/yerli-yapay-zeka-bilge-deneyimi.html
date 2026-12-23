@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light only">
+    <title>Yerli Yapay Zekâ BİLGE'yi Kendi Sunucumuzda Denedik: BTÜ Geçerken AI v3 Beta | BTÜ Geçerken Blog</title>
+    <meta name="description" content="TÜBİTAK BİLGEM'in yerli dil modeli BİLGE'yi (bilge-9b) kendi sunucumuzda (BTÜ Geçerken AI v3 Beta) kurup test ettik. 8 vCPU ve 8 GB RAM sınırları, 4-bit kuantizasyon ve saha deneyimlerimiz.">
+    <meta name="keywords" content="TÜBİTAK BİLGEM BİLGE, bilge-9b, Yerli yapay zeka, BTÜ Geçerken AI v3 Beta, 4-bit kuantizasyon, yerel LLM kurulumu, Dify altyapısı, BTÜ Geçerken Blog">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://btugecerken.com/blog/yerli-yapay-zeka-bilge-deneyimi">
+
+    <!-- Open Graph / Sosyal Medya -->
+    <meta property="og:title" content="Yerli Yapay Zekâ BİLGE'yi Kendi Sunucumuzda Denedik: BTÜ Geçerken AI v3 Beta">
+    <meta property="og:description" content="Bir dil modelini sunucuda çalıştırmak ile onu canlı bir asistana dönüştürmek iki ayrı dünya. TÜBİTAK BİLGEM'in BİLGE (bilge-9b) modelini kendi sunucumuzda test ettiğimiz sürecin teknik notları.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://btugecerken.com/blog/yerli-yapay-zeka-bilge-deneyimi">
+    <meta property="og:image" content="https://cdn1.site-media.eu/images/114/22934790/GeerkenLogo-Photoroom-82aMDiSMSNM52OeysD1XRQ-EgWrwxwoIVNv8WhyNw0qWA.png">
+
+    <link href="/favicon.ico" rel="icon" type="image/x-icon"/>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Noto+Serif+TR:wght@300;400;500;600&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+    
+    <link rel="stylesheet" href="/assets/css/navbar.css">
+    <link rel="stylesheet" href="/assets/css/style.css?v=1.4">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/footer.css">
+</head>
+
+<body>
+<header class="custom-navbar" id="navbar-placeholder"></header>
+
+<article class="blog-container">
+  <div class="hero-section">
+    <span class="badge">Yapay Zekâ ve Altyapı Ar-Ge</span>
+    <h1>Yerli Yapay Zekâ BİLGE'yi Kendi Sunucumuzda Denedik: BTÜ Geçerken AI v3 Beta</h1>
+    <div class="meta-info">
+      <span><i class="far fa-user"></i> Yusuf SIREK</span>
+      <span><i class="far fa-calendar"></i> 14 Aralık 2026</span>
+      <span><i class="far fa-clock"></i> 6–8 dk okuma</span>
+    </div>
+    <div class="summary-box">
+      "Yerli yapay zekâ modelleri son dönemde hızla gelişiyor ama iş bu modelleri gerçek bir projede ayağa kaldırmaya gelince bambaşka gereksinimler ortaya çıkıyor. TÜBİTAK BİLGEM'in BİLGE (bilge-9b) dil modelini kendi sunucumuza kurup test ettiğimiz sürecin saha notlarını paylaşıyoruz."
+    </div>
+  </div>
+
+  <div class="toc-box">
+    <span class="toc-title">İçindekiler</span>
+    <ul>
+      <li><a href="#neden-denedik"><i class="fas fa-chevron-right"></i> 1. Neden Denedik?</a></li>
+      <li><a href="#mevcut-asistan"><i class="fas fa-chevron-right"></i> 2. Mevcut Asistanımız Ne Yapıyor?</a></li>
+      <li><a href="#kurulum-sureci"><i class="fas fa-chevron-right"></i> 3. BİLGE'yi (bilge-9b) Sunucuya Kurduk</a></li>
+      <li><a href="#sunucu-sinirlari"><i class="fas fa-chevron-right"></i> 4. Sunucu Kaynakları Zorlandı</a></li>
+      <li><a href="#metin-tamamlama"><i class="fas fa-chevron-right"></i> 5. Metin Tamamlamadan Sohbete Geçiş</a></li>
+      <li><a href="#gelecek-planlari"><i class="fas fa-chevron-right"></i> 6. Bundan Sonra Ne Olacak?</a></li>
+      <li><a href="#sonuc"><i class="fas fa-chevron-right"></i> 7. Sonuç</a></li>
+    </ul>
+  </div>
+
+  <div class="content">
+    <p>Yerli yapay zekâ modelleri son dönemde hızla gelişiyor ama iş bu modelleri gerçek bir projede ayağa kaldırmaya gelince bambaşka gereksinimler ortaya çıkıyor. BTÜ Geçerken olarak TÜBİTAK BİLGEM'in BİLGE (bilge-9b) dil modelini kendi sunucumuza kurup test ettik. Bu deneme bize bir modeli sunucuda çalıştırabilmek ile onu aktif bir asistan olarak kullanabilmenin iki ayrı dünya olduğunu gösterdi.</p>
+
+    <h2 id="neden-denedik">1. Neden Denedik?</h2>
+    <p>Topluluğun dijital altyapısında yeni araçları kurcalamayı ve kendi sınırlarımızı görmeyi seviyoruz. Mevcut yapay zekâ asistanımıza yerli bir alternatif üretebilir miyiz diye düşünürken BİLGE'yi mercek altına aldık.</p>
+
+    <p>Modeli, BTÜ Geçerken Labs altında <strong>BTÜ Geçerken AI v3 Beta</strong> adıyla yayına açtık. Amacımız mevcut sistemi hemen çöpe atıp buna geçmek değildi; sadece yerli bir model bizim mevcut sunucumuzda nasıl nefes alıyor, bunu doğrudan görmek istedik.</p>
+
+    <h2 id="mevcut-asistan">2. Mevcut Asistanımız Ne Yapıyor?</h2>
+    <p>Sitemizi ziyaret edenlere yardımcı olması için geliştirdiğimiz <strong>BTÜ Geçerken AI v2.1</strong>, şu an Google Gemini API ve Dify altyapısı üzerinde koşuyor.</p>
+
+    <p>Bu asistan sadece ziyaretçilerle sohbet edip topluluğu tanıtmıyor. Sayfalara gömülü içerik asistanlarımız, o an okunan yazıyı özetleyebiliyor ve metinle ilgili soruları cevaplayabiliyor. Yani bize sadece kelime üreten değil; bağlamı yakalayan, talimatlara uyan ve doğal bir sohbet yürütebilen bir model lazım. BİLGE'yi denerken kafamızdaki temel kriter de buydu.</p>
+
+    <h2 id="kurulum-sureci">3. BİLGE'yi (bilge-9b) Sunucuya Kurduk</h2>
+    <p>Modeli dışarıdan bir API ile çağırmak yerine 9 milyar parametreli <strong>BİLGE (bilge-9b)</strong> sürümünü doğrudan kendi sunucumuza indirdik. Kullandığımız sunucuda <strong>8 sanal işlemci çekirdeği (vCPU)</strong> ve <strong>8 GB RAM</strong> var; ancak yapay zekâ yükünü sırtlayacak harici bir ekran kartı (GPU) bulunmuyor.</p>
+
+    <p>RAM tüketimini bu donanıma sığdırabilmek için modele <strong>4-bit kuantizasyon</strong> uyguladık. Bu yöntem modelin ağırlıklarını daha düşük sayısal hassasiyetle işleyerek bellek ihtiyacını ciddi oranda düşürüyor. Fakat bellek rahatlayınca işlemci üzerindeki yük sihirli bir şekilde kaybolmuyor; nitekim test sırasında bunu bizzat yaşadık.</p>
+
+    <!-- ALTYAPI ÖZET KARTI -->
+    <div class="pillars-card" role="region" aria-label="Test Ortamı ve Altyapı Özeti">
+      <div class="pillars-header">
+        <span class="islam-tag">Test Ortamı</span>
+        <h4>BTÜ Geçerken AI v3 Beta Donanım ve Yazılım Kısıtları</h4>
+      </div>
+      <div class="pillars-grid">
+        <div class="pillar-box">
+          <h5>Sunucu Kaynakları</h5>
+          <p><strong>8 vCPU & 8 GB RAM:</strong> Harici bir GPU bulunmayan paylaşımlı üretim sunucusu üzerinde çalıştırıldı.</p>
+        </div>
+        <div class="pillar-box">
+          <h5>Sıkıştırma Yöntemi</h5>
+          <p><strong>4-Bit Kuantizasyon:</strong> BİLGE (bilge-9b) modelinin RAM sınırını aşmaması için ağırlıklar düşük hassasiyetle belleğe yüklendi.</p>
+        </div>
+        <div class="pillar-box">
+          <h5>Ortak Servisler</h5>
+          <p><strong>Paylaşımlı Yük:</strong> Ana web sitesi, Dify altyapısı ve BTÜ Geçerken Labs araçları aynı kaynakları kullandı.</p>
+        </div>
+        <div class="pillar-box">
+          <h5>Model Yapısı</h5>
+          <p><strong>Temel Model (Base):</strong> Doğrudan sohbet/talimat takibi yerine metin tamamlama odaklı sürüm test edildi.</p>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="sunucu-sinirlari">4. Sunucu Kaynakları Zorlandı</h2>
+    <p>Bizim sunucumuz sadece yapay zekâya ayrılmış boş bir makine değil. Ana web sitemiz, Dify altyapımız ve Labs altındaki diğer araçlar da aynı işlemci ve belleği paylaşıyor. BİLGE'yi ayağa kaldırdığımız an kaynak tüketimi tavan yaptı ve diğer servisler ciddi baskı altında kaldı. 4-bit sıkıştırmaya rağmen stabil bir test ortamı yakalayamadık; bu yüzden modelin uzun süreli performansını veya cevap kalitesini sağlıklı ölçemedik.</p>
+
+    <div class="highlight-panel">
+      <h4><i class="fas fa-microchip"></i> Adil Bir Değerlendirme Notu</h4>
+      <p>Şunun altını özellikle çizelim: Bu denemenin sonunda BİLGE'ye "iyi" ya da "kötü" diyebilecek bir noktada değiliz. Yaşadığımız tıkanıklıklar modelin yetersizliğinden değil, doğrudan kendi donanımımızın sınırlarından kaynaklandı. Dolayısıyla bu yazıyı BİLGE'nin genel başarısını ölçen bir test gibi okumamak gerekir.</p>
+    </div>
+
+    <h2 id="metin-tamamlama">5. Metin Tamamlamadan Sohbete Geçiş</h2>
+    <p>Süreci zorlaştıran bir diğer detay da elimizdeki sürümün yapısıydı. Kurduğumuz BİLGE sürümü, doğrudan sohbet etmesi için eğitilmiş bir asistandan ziyade, metin tamamlama üzerine kurulu bir temel modeldi.</p>
+
+    <p>Metin tamamlama modelleri verilen cümlenin devamını getirmeye odaklanırken, sohbet modelleri kullanıcının ne istediğini anlamaya ve karşılıklı diyalog kurmaya yönelik ek eğitimlerden geçer. Ziyaretçinin sorusunu anlayan ve sayfa içeriğini yorumlayan bir sistem istediğimiz için, temel seviyedeki bu sürümün ihtiyacımızı doğrudan karşılaması zaten pek mümkün değildi. Ayrıca topluluğa özel içerikleri yerel bir modele nasıl öğreteceğimiz (bilgi tabanı entegrasyonu) de çözmemiz gereken ayrı bir başlık olarak kenarda duruyor.</p>
+
+    <!-- KARŞILAŞTIRMA TABLOSU -->
+    <div class="table-wrap" role="region" aria-label="Mevcut Altyapı ve Yerel BİLGE Denemesi Karşılaştırması">
+      <table class="pillars-table">
+        <thead>
+          <tr>
+            <th>Kriter</th>
+            <th>BTÜ Geçerken AI v2.1 (Aktif)</th>
+            <th>BTÜ Geçerken AI v3 Beta (Deneysel)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="pillar-name">Çalışma Altyapısı</td>
+            <td>Google Gemini API + Dify</td>
+            <td>Yerel Sunucu (8 vCPU, 8 GB RAM, GPU Yok)</td>
+          </tr>
+          <tr>
+            <td class="pillar-name">Model Mimarisi</td>
+            <td>Sohbet ve talimat takibi odaklı</td>
+            <td>Metin tamamlama odaklı temel model (bilge-9b, 4-bit)</td>
+          </tr>
+          <tr>
+            <td class="pillar-name">Sunucu Yükü</td>
+            <td>Düşük (İşlem yükü bulut API üzerinde)</td>
+            <td>Çok yüksek (CPU ve RAM darboğazı)</td>
+          </tr>
+          <tr>
+            <td class="pillar-name">Site İçeriği & Özetleme</td>
+            <td>Sayfa asistanları ile tam entegre</td>
+            <td>Bilgi tabanı (RAG) entegrasyonu henüz yok</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="gelecek-planlari">6. Bundan Sonra Ne Olacak?</h2>
+    <p>BİLGE şu an BTÜ Geçerken Labs üzerinde deneysel bir proje olarak duruyor. Ancak sunucuya bindirdiği yükü ve mevcut ihtiyacımıza tam karşılık vermemesini hesaba katarak bu denemeyi sonlandırmayı düşünüyoruz. Bunu yaparsak sebebi modelin başarısızlığı olmayacak; sadece mevcut donanımımızın ve bu sürümün hedeflediğimiz kullanıcı deneyimine henüz uygun olmaması olacak.</p>
+
+    <p>İleride BİLGE'nin doğrudan sohbet ve talimat takibi odaklı bir sürümü çıkarsa mutlaka yeniden masaya yatıracağız. O gün geldiğinde sayfa özetleme, bağlama göre soru-cevap ve kendi veri tabanımızı modele bağlama konularını tekrar test ederiz. Hem teknik şartlar hem de sunucu gücümüz elverdiğinde, BTÜ Geçerken AI'nın merkezine yerli bir dil modelini koymayı kesinlikle isteriz.</p>
+
+    <h2 id="sonuc">7. Sonuç</h2>
+    <p>Bu deneme bize kendi sunucumuzda yerel bir yapay zekâ barındırmanın gerçek maliyetini ve teknik şartlarını net bir şekilde gösterdi. Donanım gücünün, model mimarisinin ve kullanım amacının işin başarısını nasıl doğrudan etkilediğini sahada görmüş olduk.</p>
+
+    <p>Şimdilik <strong>BTÜ Geçerken AI v2.1</strong>, Gemini ve Dify altyapısıyla ziyaretçilerimize hizmet vermeye devam ediyor. BİLGE ise bizim için yarım kalmış ama çok şey öğreten bir Ar-Ge notu olarak kayıtlara geçti. Bir modeli adilce değerlendirebilmek için önce ona doğru çalışma ortamını sunmak gerekiyor. Biz bu sefer o ortamı sağlayamadık ama yerli yapay zekâ tarafındaki gelişmeleri izlemeye ve altyapımıza uyan yeni modelleri denemeye devam edeceğiz.</p>
+
+    <div class="sources-section">
+      <span class="toc-title">İlgili Bağlantılar ve Araçlar</span>
+      <div class="sources-grid">
+        <a href="https://lab.btugecerken.com" class="source-tag" target="_blank" rel="noopener noreferrer"><i class="fas fa-flask"></i> BTÜ Geçerken Labs</a>
+        <a href="https://farabiai.btugecerken.com" class="source-tag" target="_blank" rel="noopener noreferrer"><i class="fas fa-robot"></i> Farabi AI</a>
+        <a href="https://bilgem.tubitak.gov.tr" class="source-tag" target="_blank" rel="noopener noreferrer"><i class="fas fa-microchip"></i> TÜBİTAK BİLGEM</a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<footer class="site-footer" id="footer-placeholder"></footer>
+
+<script src="/assets/js/navbar.js"></script>
+<script src="/assets/js/footer.js"></script>
+<script src="/assets/js/script.js"></script>
+<script src="/assets/js/blog.js"></script>
+</body>
+</html>

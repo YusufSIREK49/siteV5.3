@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only">
+  <title>Ekibe Katıl | BTÜ Geçerken Topluluğu</title>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Serif+TR:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
+  <link rel="stylesheet" href="/assets/css/navbar.css" />
+  <link rel="stylesheet" href="/assets/css/style.css?v=1.4" />
+  <link rel="stylesheet" href="/assets/css/footer.css" />
+  <link rel="stylesheet" href="/assets/css/katilim.css" />
+</head>
+<body>
+
+  <header class="custom-navbar" id="navbar-placeholder"></header>
+
+  <main class="join-page-wrapper" style="padding-top: 115px;">
+    <div class="join-container">
+      
+      <!-- SOL PANEL: BAŞVURU FORMU -->
+      <section class="join-form-panel">
+        <div class="form-header">
+          <span class="form-eyebrow">BTÜ GEÇERKEN TOPLULUĞU</span>
+          <h1 class="form-title">Üretim Ekibimize <em>Katıl</em></h1>
+          <p class="form-subtitle">
+            Teknoloji, dijital yayıncılık, yapay zekâ ve kültür ekseninde birlikte üretmek için ilgi duyduğun ekipleri seçerek başvurunu tamamla.
+          </p>
+        </div>
+
+        <form id="btuJoinForm" class="join-form" novalidate>
+          
+          <div class="form-row-grid">
+            <div class="form-group">
+              <label for="isimSoyisim" class="form-label">
+                <i class="fa-regular fa-user"></i> İsim Soyisim <span class="req">*</span>
+              </label>
+              <input 
+                type="text" 
+                id="isimSoyisim" 
+                name="isimSoyisim" 
+                class="form-input" 
+                placeholder="Örn: Ahmet Yılmaz" 
+                required 
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="sinifSecimi" class="form-label">
+                <i class="fa-solid fa-graduation-cap"></i> Sınıf <span class="req">*</span>
+              </label>
+              <div class="select-wrapper">
+                <select id="sinifSecimi" name="sinifSecimi" class="form-select" required>
+                  <option value="" disabled selected>Sınıfınızı seçin...</option>
+                  <option value="Hazırlık">Hazırlık Sınıfı</option>
+                  <option value="1. Sınıf">1. Sınıf</option>
+                  <option value="2. Sınıf">2. Sınıf</option>
+                  <option value="3. Sınıf">3. Sınıf</option>
+                  <option value="4. Sınıf">4. Sınıf</option>
+                </select>
+                <i class="fa-solid fa-chevron-down select-arrow"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="iletisimBilgisi" class="form-label">
+              <i class="fa-brands fa-whatsapp"></i> İletişim (Telefon veya E-posta) <span class="req">*</span>
+            </label>
+            <input 
+              type="text" 
+              id="iletisimBilgisi" 
+              name="iletisimBilgisi" 
+              class="form-input" 
+              placeholder="05XX XXX XX XX veya ornek@ogrenci.btu.edu.tr" 
+              required 
+            />
+          </div>
+
+          <div class="form-group">
+            <div class="label-with-hint">
+              <label class="form-label">
+                <i class="fa-solid fa-layer-group"></i> Hangi Ekipte Yer Almak İstersin? <span class="req">*</span>
+              </label>
+              <span class="field-hint">Birden fazla seçim yapabilirsin</span>
+            </div>
+
+            <div class="teams-grid" id="teamsGrid">
+              <label class="team-chip">
+                <input type="checkbox" name="ekip" value="Docs ve GitHub" />
+                <span class="chip-content">
+                  <i class="fa-brands fa-github"></i> Docs ve GitHub
+                </span>
+              </label>
+
+              <label class="team-chip">
+                <input type="checkbox" name="ekip" value="Blog" />
+                <span class="chip-content">
+                  <i class="fa-solid fa-pen-nib"></i> Blog
+                </span>
+              </label>
+
+              <label class="team-chip">
+                <input type="checkbox" name="ekip" value="Etkinlik Kaydı" />
+                <span class="chip-content">
+                  <i class="fa-solid fa-calendar-check"></i> Etkinlik Kaydı
+                </span>
+              </label>
+
+              <label class="team-chip">
+                <input type="checkbox" name="ekip" value="Lab" />
+                <span class="chip-content">
+                  <i class="fa-solid fa-flask"></i> Lab
+                </span>
+              </label>
+
+              <label class="team-chip">
+                <input type="checkbox" name="ekip" value="BTÜ Geçerken AI ve Farabi AI" />
+                <span class="chip-content">
+                  <i class="fa-solid fa-microchip"></i> BTÜ Geçerken AI & Farabi AI
+                </span>
+              </label>
+
+              <label class="team-chip">
+                <input type="checkbox" name="ekip" value="Mahya Dergisi" />
+                <span class="chip-content">
+                  <i class="fa-solid fa-moon"></i> Mahya Dergisi
+                </span>
+              </label>
+
+              <label class="team-chip">
+                <input type="checkbox" name="ekip" value="Culture Dergisi" />
+                <span class="chip-content">
+                  <i class="fa-solid fa-book-open"></i> Culture Dergisi
+                </span>
+              </label>
+
+              <label class="team-chip">
+                <input type="checkbox" name="ekip" value="Ubuntu Sunucu Bakımı" />
+                <span class="chip-content">
+                  <i class="fa-brands fa-ubuntu"></i> Ubuntu Sunucu Bakımı
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div id="formStatusMessage" class="form-status" role="alert" hidden></div>
+
+          <button type="submit" id="submitBtn" class="submit-btn">
+            <span class="btn-text">Başvuruyu Gönder</span>
+            <i class="fa-solid fa-paper-plane btn-icon"></i>
+          </button>
+        </form>
+      </section>
+
+      <!-- SAĞ PANEL (SIDEBAR): TOPLULUK LOGOSU & YÖRÜNGE İKON ANİMASYONU -->
+      <aside class="join-orbit-sidebar">
+        <div class="sidebar-bg-pattern" aria-hidden="true"></div>
+
+        <div class="orbit-stage">
+          <div class="orbit-nucleus">
+            <div class="nucleus-pulse"></div>
+            <img 
+              src="https://cdn1.site-media.eu/images/114/22934790/GeerkenLogo-Photoroom-82aMDiSMSNM52OeysD1XRQ-EgWrwxwoIVNv8WhyNw0qWA.png" 
+              alt="BTÜ Geçerken Topluluğu Logosu" 
+              class="community-logo-img" 
+            />
+          </div>
+
+          <div class="orbit-ring orbit-inner">
+            <div class="orbit-node" style="--angle: 0deg;" title="Mahya & Tefekkür">
+              <div class="node-icon counter-inner"><i class="fa-solid fa-star-and-crescent"></i></div>
+            </div>
+            <div class="orbit-node" style="--angle: 90deg;" title="İlim & Kültür">
+              <div class="node-icon counter-inner"><i class="fa-solid fa-book-quran"></i></div>
+            </div>
+            <div class="orbit-node" style="--angle: 180deg;" title="Medeniyet Mirası">
+              <div class="node-icon counter-inner"><i class="fa-solid fa-mosque"></i></div>
+            </div>
+            <div class="orbit-node" style="--angle: 270deg;" title="Yayıncılık & Blog">
+              <div class="node-icon counter-inner"><i class="fa-solid fa-feather-pointed"></i></div>
+            </div>
+          </div>
+
+          <div class="orbit-ring orbit-outer">
+            <div class="orbit-node" style="--angle: 30deg;" title="Farabi AI">
+              <div class="node-icon counter-outer"><i class="fa-solid fa-microchip"></i></div>
+            </div>
+            <div class="orbit-node" style="--angle: 102deg;" title="Docs & GitHub">
+              <div class="node-icon counter-outer"><i class="fa-solid fa-code"></i></div>
+            </div>
+            <div class="orbit-node" style="--angle: 174deg;" title="BTÜ Geçerken Labs">
+              <div class="node-icon counter-outer"><i class="fa-solid fa-flask"></i></div>
+            </div>
+            <div class="orbit-node" style="--angle: 246deg;" title="Ubuntu Sunucu Altyapısı">
+              <div class="node-icon counter-outer"><i class="fa-solid fa-server"></i></div>
+            </div>
+            <div class="orbit-node" style="--angle: 318deg;" title="Hikmet & Arayış">
+              <div class="node-icon counter-outer"><i class="fa-solid fa-kaaba"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-caption">
+          <span class="caption-badge">KÖKLERDEN GELECEĞE</span>
+          <h3 class="caption-title">İlim, Hikmet ve Dijital Üretim</h3>
+          <p class="caption-text">
+            Kadim değerlerimizden ilham alarak; açık kaynak yazılımlar, yapay zekâ çözümleri ve nitelikli dijital yayınları birlikte inşa ediyoruz.
+          </p>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" id="footer-placeholder"></footer>
+
+  <script src="/assets/js/navbar.js"></script>
+  <script src="/assets/js/footer.js"></script>
+  <script src="/assets/js/script.js"></script>
+  <script src="/assets/js/katilim.js"></script>
+</body>
+</html>

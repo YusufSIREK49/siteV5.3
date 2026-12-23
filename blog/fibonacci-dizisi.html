@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light only">
+    <title>Fibonacci Dizisi Nedir? Doğadaki Matematiksel Şifre ve Altın Oran | BTÜ Geçerken Blog</title>
+    <meta name="description" content="Fibonacci dizisi nedir? Leonardo Fibonacci'nin Liber Abaci tavşan problemi, Binet formülü, doğadaki spiral yapılar, Altın Oran (1,618) ilişkisi ve bilgisayar bilimlerindeki kullanımı.">
+    <meta name="keywords" content="Fibonacci dizisi nedir, Leonardo Fibonacci Liber Abaci, Fibonacci sayıları 0 1 1 2 3 5 8 13, Fibonacci ve Altın Oran, Doğada Fibonacci spirali, Binet formülü, Dinamik programlama Fibonacci, BTÜ Geçerken Blog">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://btugecerken.com/blog/fibonacci-dizisi">
+
+    <!-- Open Graph / Sosyal Medya -->
+    <meta property="og:title" content="Fibonacci Dizisi Nedir? Doğadaki Matematiksel Şifre ve Altın Oran">
+    <meta property="og:description" content="Her terimin kendisinden önceki iki sayının toplamıyla oluştuğu basit kuralın ayçiçeği spirallerinden algoritmalara uzanan hikâyesi.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://btugecerken.com/blog/fibonacci-dizisi">
+    <meta property="og:image" content="https://cdn1.site-media.eu/images/114/22934790/GeerkenLogo-Photoroom-82aMDiSMSNM52OeysD1XRQ-EgWrwxwoIVNv8WhyNw0qWA.png">
+
+    <link href="/favicon.ico" rel="icon" type="image/x-icon"/>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Noto+Serif+TR:wght@300;400;500;600&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+    
+    <link rel="stylesheet" href="/assets/css/navbar.css">
+    <link rel="stylesheet" href="/assets/css/style.css?v=1.4">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/footer.css">
+</head>
+
+<body>
+<header class="custom-navbar" id="navbar-placeholder"></header>
+
+<article class="blog-container">
+  <div class="hero-section">
+    <span class="badge">Matematik ve Bilim</span>
+    <h1>Fibonacci Dizisi: Doğadaki Matematiksel Şifre ve Altın Oran</h1>
+    <div class="meta-info">
+      <span><i class="far fa-user"></i> Yusuf SIREK</span>
+      <span><i class="far fa-calendar"></i> 26 Temmuz 2026</span>
+      <span><i class="far fa-clock"></i> 10–12 dk okuma</span>
+    </div>
+    <div class="summary-box">
+      "Basit bir toplama kuralı (0, 1, 1, 2, 3, 5, 8, 13, 21...), doğadaki büyüme spirallerinden bilgisayar algoritmalarına kadar şaşırtıcı düzenler ortaya çıkarır: Fibonacci dizisinin matematiğini ve Altın Oran ile bağını inceliyoruz."
+    </div>
+  </div>
+
+  <div class="toc-box">
+    <span class="toc-title">İçindekiler</span>
+    <ul>
+      <li><a href="#fibo-tanitim"><i class="fas fa-chevron-right"></i> 1. Giriş: Fibonacci Dizisi Nedir ve Nasıl Ortaya Çıktı?</a></li>
+      <li><a href="#ozellikler"><i class="fas fa-chevron-right"></i> 2. Matematiksel Özellikleri ve Binet Formülü</a></li>
+      <li><a href="#altin-oran-iliskisi"><i class="fas fa-chevron-right"></i> 3. Altın Oran (φ ≈ 1,618) ile Yakınsama İlişkisi</a></li>
+      <li><a href="#dogadaki-ornekler"><i class="fas fa-chevron-right"></i> 4. Doğadaki Örnekler: Spiral ve Paketleme Verimliliği</a></li>
+      <li><a href="#uygulamalar"><i class="fas fa-chevron-right"></i> 5. Bilgisayar Bilimleri, Mimari ve Sanat Uygulamaları</a></li>
+    </ul>
+  </div>
+
+  <div class="content">
+    <h2 id="fibo-tanitim">1. Giriş: Fibonacci Dizisi Nedir ve Nasıl Ortaya Çıktı?</h2>
+    <p><strong>Fibonacci dizisi</strong>, 0 ve 1 ile başlayan ve her yeni terimin kendisinden hemen önce gelen iki terimin toplanmasıyla elde edildiği sonsuz bir tam sayı dizisidir: <strong>0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144...</strong></p>
+
+    <p>Dizi, adını 13. yüzyılın en önemli Batılı matematikçisi olan Pisalı Leonardo'dan (<strong>Leonardo Fibonacci</strong>) alır. Fibonacci, 1202 yılında yayımladığı <em>Liber Abaci</em> (Hesap Kitabı) adlı eserinde Hint-Arap rakam sistemini Avrupa'ya tanıtırken, ideal koşullar altında üreyen bir tavşan popülasyonunun aylık artışını hesaplamak için bu ünlü diziyi ortaya koymuştur. (Dizinin ilk tanımları ise M.Ö. 200'lerde Hintli matematikçi Pingala'nın Sanskritçe şiir vezni çalışmalarına kadar uzanır.)</p>
+
+    <div class="highlight-panel">
+      <h4><i class="fas fa-book"></i> 1202 Liber Abaci: Ünlü Tavşan Problemi</h4>
+      <p>Kapalı bir alana yeni doğmuş bir çift tavşan bırakıldığını ve her çiftin ikinci aydan itibaren her ay yeni bir çift yavru doğurduğunu varsayalım. Aylara göre toplam tavşan çifti sayısı sırasıyla <strong>1, 1, 2, 3, 5, 8, 13, 21...</strong> biçiminde ilerleyerek doğrudan Fibonacci dizisini oluşturur.</p>
+    </div>
+
+    <h2 id="ozellikler">2. Matematiksel Özellikleri ve Binet Formülü</h2>
+    <p>Kuralı son derece yalın görünse de Fibonacci dizisi sayılar teorisinde benzersiz cebirsel özellikler barındırır:</p>
+    <ul>
+      <li><strong>Özyinelemeli (Recursive) Tanım:</strong> Başlangıç koşulları $F_0 = 0$ ve $F_1 = 1$ olmak üzere her $n \ge 2$ için $F_n = F_{n-1} + F_{n-2}$ bağıntısı geçerlidir.</li>
+      <li><strong>Binet Kapalı Formülü:</strong> Önceki tüm terimleri tek tek hesaplamaya gerek kalmadan doğrudan $n$'inci Fibonacci sayısını bulmak için Fransız matematikçi Jacques Philippe Marie Binet tarafından geliştirilen kapalı formül kullanılır: $F_n = \frac{\varphi^n - (1 - \varphi)^n}{\sqrt{5}}$.</li>
+      <li><strong>Karelerin Toplamı Özelliği:</strong> Ardışık Fibonacci sayılarının kareleri toplamı, bir sonraki Fibonacci sayısı ile çarpıma eşittir ($F_1^2 + F_2^2 + \dots + F_n^2 = F_n \times F_{n+1}$). Bu özellik, kenar uzunlukları Fibonacci sayıları olan karelerin birleştirilmesiyle çizilen ünlü <strong>Fibonacci Spirali</strong>nin temelidir.</li>
+    </ul>
+
+    <h2 id="altin-oran-iliskisi">3. Altın Oran (φ ≈ 1,618) ile Yakınsama İlişkisi</h2>
+    <p>Fibonacci dizisinin en büyüleyici yönü, dizide ilerledikçe ardışık iki terimin birbirine oranının ($F_{n+1} / F_n$) irrasyonel bir sabit olan <strong>Altın Oran'a ($\varphi \approx 1,6180339...$)</strong> giderek daha hassas biçimde yaklaşmasıdır.</p>
+
+    <div class="fibo-diagram-card" role="region" aria-label="Fibonacci Dizisi Terimleri ve Altın Oran Yakınsama Tablosu">
+      <div class="fibo-header">
+        <span class="fibo-tag">Matematiksel Görselleştirme</span>
+        <h4>İlk 11 Terim ve Altın Oran'a (φ ≈ 1,618) Yakınsama</h4>
+      </div>
+
+      <div class="fibo-sequence-strip">
+        <div class="fibo-pill"><small>F₀</small><strong>0</strong></div>
+        <div class="fibo-pill"><small>F₁</small><strong>1</strong></div>
+        <div class="fibo-pill"><small>F₂</small><strong>1</strong></div>
+        <div class="fibo-pill"><small>F₃</small><strong>2</strong></div>
+        <div class="fibo-pill"><small>F₄</small><strong>3</strong></div>
+        <div class="fibo-pill"><small>F₅</small><strong>5</strong></div>
+        <div class="fibo-pill"><small>F₆</small><strong>8</strong></div>
+        <div class="fibo-pill"><small>F₇</small><strong>13</strong></div>
+        <div class="fibo-pill"><small>F₈</small><strong>21</strong></div>
+        <div class="fibo-pill"><small>F₉</small><strong>34</strong></div>
+        <div class="fibo-pill highlight"><small>F₁₀</small><strong>55</strong></div>
+      </div>
+
+      <table class="fibo-ratio-table">
+        <thead>
+          <tr>
+            <th>Ardışık Oran (Fₙ₊₁ / Fₙ)</th>
+            <th>Kesir</th>
+            <th>Ondalık Değer</th>
+            <th>φ (1,61803) Farkı</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>F₄ / F₃</td>
+            <td>3 / 2</td>
+            <td>1,50000</td>
+            <td>-0,11803</td>
+          </tr>
+          <tr>
+            <td>F₆ / F₅</td>
+            <td>8 / 5</td>
+            <td>1,60000</td>
+            <td>-0,01803</td>
+          </tr>
+          <tr>
+            <td>F₈ / F₇</td>
+            <td>21 / 13</td>
+            <td>1,61538</td>
+            <td>-0,00265</td>
+          </tr>
+          <tr>
+            <td>F₁₀ / F₉</td>
+            <td>55 / 34</td>
+            <td>1,61765</td>
+            <td>-0,00038</td>
+          </tr>
+          <tr>
+            <td>F₁₂ / F₁₁</td>
+            <td>144 / 89</td>
+            <td>1,61798</td>
+            <td>-0,00005</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="dogadaki-ornekler">4. Doğadaki Örnekler: Spiral ve Paketleme Verimliliği</h2>
+    <p>Doğada bitkilerin çiçek yapraklarında, kozalak pullarında ve tohum tablalarında Fibonacci sayılarına sıkça rastlanmasının nedeni estetik bir tesadüf değil, <strong>biyolojik ve fiziksel optimizasyondur</strong>:</p>
+    <ul>
+      <li><strong>Çiçek Taç Yaprakları:</strong> Zambak ve iriste 3, düğün çiçeğinde 5, hezaren çiçeğinde 8, kadife çiçeğinde 13, yıldızpatında 21 ve papatyalarda genellikle 34, 55 veya 89 taç yaprağı gözlemlenir.</li>
+      <li><strong>Ayçiçeği ve Ananas Spiralleri:</strong> Ayçiçeği merkezindeki tohumlar hem saat yönünde hem de ters yönde sarmallar oluşturur (örneğin 34 sağa, 55 sola). Bu dizilim, sınırlı dairesel alana boşluk bırakmadan en fazla sayıda tohum sığdırmayı sağlar.</li>
+      <li><strong>Gövde Üzerinde Yaprak Dizilimi (Filotaksi):</strong> Bitkiler yeni sürgünlerini Altın Açı ($137,5^\circ$) ile çıkardığında üstteki yapraklar alttakilerin güneş ışığını ve yağmur suyunu kesmez.</li>
+    </ul>
+
+    <h2 id="uygulamalar">5. Bilgisayar Bilimleri, Mimari ve Sanat Uygulamaları</h2>
+    <p>Fibonacci dizisi yalnızca doğa bilimlerinde değil, modern yazılım mühendisliğinden finansal modellemelere kadar pek çok disiplinde temel bir yapı taşıdır:</p>
+
+    <div class="infographic-card" role="region" aria-label="Doğada ve Bilgisayar Bilimlerinde Fibonacci Kullanımı">
+      <div class="infographic-header">
+        <span class="fibo-tag">Disiplinler Arası Bakış</span>
+        <h4>İki Alanda Fibonacci: Biyoloji vs. Bilgisayar Bilimleri</h4>
+      </div>
+      <div class="infographic-grid">
+        <div class="branch-box">
+          <div class="branch-title"><i class="fas fa-leaf"></i> Doğa Bilimleri ve Biyoloji</div>
+          <span class="branch-sub">"Mekânsal paketleme ve büyüme verimliliği"</span>
+          <ul class="branch-list">
+            <li><strong>Botanik:</strong> Tohum tablası paketlemesi ve güneş ışığı optimizasyonu.</li>
+            <li><strong>Genetik & Popülasyon:</strong> Dallanma ağaçları ve üreme döngüsü modellemeleri.</li>
+            <li><strong>Fiziksel Formlar:</strong> Logaritmik büyüme spiralleri ve kabuk geometrisi.</li>
+          </ul>
+          <div class="branch-artists">Amaç: Minimum alanda maksimum kaynak kullanımı</div>
+        </div>
+
+        <div class="branch-box biomorphic">
+          <div class="branch-title"><i class="fas fa-code"></i> Yazılım ve Algoritma Mühendisliği</div>
+          <span class="branch-sub">"Algoritma analizi ve veri yapıları eğitimi"</span>
+          <ul class="branch-list">
+            <li><strong>Dinamik Programlama:</strong> Özyinelemeli (recursive) fonksiyonların <em>memoization</em> ile $O(2^n)$'den $O(n)$ karmaşıklığına düşürülmesi.</li>
+            <li><strong>Veri Yapıları:</strong> Grafik ve en kısa yol algoritmalarında kullanılan <em>Fibonacci Heap</em> yapısı.</li>
+            <li><strong>Çevik Planlama (Agile):</strong> Yazılım ekiplerinde görev zorluğunu puanlamak için kullanılan <em>Planning Poker</em> ölçeği (1, 2, 3, 5, 8, 13, 21).</li>
+          </ul>
+          <div class="branch-artists">Amaç: Hesaplama verimliliği ve ölçeklenebilir tahminleme</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sources-section">
+      <span class="toc-title">Kaynakça ve İlgili Yazılar</span>
+      <div class="sources-grid">
+        <a href="/blog/altin-oran.html" class="source-tag"><i class="fas fa-link"></i> Altın Oran (φ ≈ 1,618) Nedir?</a>
+        <a href="/blog/kutsal-geometri.html" class="source-tag"><i class="fas fa-link"></i> Kutsal Geometri: Form ve Oran</a>
+        <a href="https://www.britannica.com/science/Fibonacci-number" class="source-tag" target="_blank" rel="noopener noreferrer"><i class="fas fa-book"></i> Britannica — Fibonacci Number</a>
+        <a href="https://mathworld.wolfram.com/FibonacciNumber.html" class="source-tag" target="_blank" rel="noopener noreferrer"><i class="fas fa-square-root-alt"></i> Wolfram MathWorld — Fibonacci</a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<footer class="site-footer" id="footer-placeholder"></footer>
+
+<script src="/assets/js/navbar.js"></script>
+<script src="/assets/js/footer.js"></script>
+<script src="/assets/js/script.js"></script>
+<script src="/assets/js/blog.js"></script>
+</body>
+</html>

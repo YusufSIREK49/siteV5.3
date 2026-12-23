@@ -3,17 +3,19 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Yasal Uyarı, Gizlilik İlkeleri ve KVKK Aydınlatma Metni | BTÜ Geçerken Topluluğu</title>
+  <meta name="color-scheme" content="light only">
+  <title>Yasal Uyarı, Kullanım Koşulları, Gizlilik İlkeleri ve KVKK Aydınlatma Metni | BTÜ Geçerken Topluluğu</title>
   
-  <link rel="icon" href="https://btugecerken.com/logogecerken-Photoroom (1).ico">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Noto+Serif+TR:wght@300;400;500;600&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
   
-  <link rel="stylesheet" href="navbar.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/assets/css/navbar.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=1.4">
+  <link rel="stylesheet" href="/assets/css/footer.css">
 
   <style>
     .legal-page {
@@ -64,8 +66,41 @@
       gap: 25px;
       flex-wrap: wrap;
     }
+    .legal-toc {
+      background: #fbfaf6;
+      border: 1px solid #eef0f2;
+      border-radius: 12px;
+      padding: 20px 25px;
+      margin-bottom: 35px;
+    }
+    .legal-toc h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      text-transform: uppercase;
+      color: #111827;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+    .legal-toc ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 8px 20px;
+    }
+    .legal-toc ul li a {
+      color: #374151;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .legal-toc ul li a:hover {
+      color: #1a5c3a;
+    }
     .legal-section {
       margin-bottom: 45px;
+      scroll-margin-top: 90px;
     }
     .legal-section h2 {
       font-family: 'Amiri', serif;
@@ -92,12 +127,12 @@
       margin-bottom: 16px;
       text-align: justify;
     }
-    .legal-section ul {
+    .legal-section ul.check-list {
       list-style: none;
       padding-left: 0;
       margin-bottom: 22px;
     }
-    .legal-section ul li {
+    .legal-section ul.check-list li {
       position: relative;
       padding-left: 26px;
       margin-bottom: 14px;
@@ -105,7 +140,7 @@
       line-height: 1.75;
       color: #4b5563;
     }
-    .legal-section ul li::before {
+    .legal-section ul.check-list li::before {
       content: "\f058";
       font-family: "Font Awesome 6 Free";
       font-weight: 900;
@@ -128,6 +163,24 @@
       color: #111827;
       margin-bottom: 10px;
     }
+    .legal-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 14px;
+    }
+    .legal-table th, .legal-table td {
+      border: 1px solid #e2e8f0;
+      padding: 12px 15px;
+      text-align: left;
+      color: #374151;
+    }
+    .legal-table th {
+      background-color: #f8fafc;
+      color: #111827;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+    }
     .contact-card {
       background: #f4f6f4;
       border-left: 4px solid #1a5c3a;
@@ -136,9 +189,12 @@
       margin-top: 35px;
     }
     .contact-card p {
-      margin-bottom: 0;
+      margin-bottom: 8px;
       font-size: 15px;
       color: #2d3748;
+    }
+    .contact-card p:last-child {
+      margin-bottom: 0;
     }
     @media (max-width: 768px) {
       .legal-container {
@@ -148,63 +204,89 @@
       .legal-header h1 {
         font-size: 28px;
       }
+      .legal-table {
+        display: block;
+        overflow-x: auto;
+      }
     }
   </style>
 </head>
 
 <body class="legal-page">
 
-<header class="custom-navbar" id="navbar-placeholder">
-  <!-- Navbar JavaScript tarafından otomatik yüklenecektir -->
-</header>
+<header class="custom-navbar" id="navbar-placeholder"></header>
 
 <main>
   <article class="legal-container">
     
     <div class="legal-header">
       <span class="legal-badge">Kurumsal & Dijital Ekosistem Şartları</span>
-      <h1>Yasal Uyarı, Gizlilik İlkeleri ve KVKK Aydınlatma Metni</h1>
+      <h1>Yasal Uyarı, Kullanım Koşulları, Gizlilik İlkeleri ve KVKK Aydınlatma Metni</h1>
       <div class="legal-meta">
         <span><i class="far fa-building"></i> BTÜ Geçerken Topluluğu</span>
-        <span><i class="fas fa-map-marker-alt"></i> Mimar Sinan Yerleşkesi / Yıldırım</span>
-        <span><i class="far fa-calendar-check"></i> Son Güncelleme: 08.11.2026</span>
+        <span><i class="fas fa-map-marker-alt"></i> Mimar Sinan Yerleşkesi / Yıldırım, Bursa</span>
+        <span><i class="far fa-calendar-check"></i> Son Güncelleme: 19.12.2026</span>
       </div>
     </div>
 
-    <!-- 1. GENEL ŞARTLAR VE KURUMSAL ÇERÇEVE -->
-    <section class="legal-section">
-      <h2>1. Kurumsal Statü ve Genel Kullanım Şartları</h2>
-      <p>Bu internet platformu (<strong>btugecerken.com</strong>) ve bağlı alt alan adları (<strong>lab.btugecerken.com</strong>, <strong>farabiai.btugecerken.com</strong>, <strong>docs.btugecerken.com</strong>); Bursa Teknik Üniversitesi Mimar Sinan Yerleşkesi bünyesinde, "Bursa Teknik Üniversitesi Öğrenci Toplulukları Yönergesi" uyarınca faaliyet gösteren <strong>BTÜ Geçerken Topluluğu</strong>'nun dijital iletişim, ilmi yayıncılık, dijital laboratuvar ve medya işleme, yapay zekâ araştırma, dokümantasyon ve arşiv merkezidir.</p>
+    <nav class="legal-toc" aria-label="Bölüm Navigasyonu">
+      <h4>Belge İçeriği</h4>
       <ul>
-        <li><strong>Üniversite İdari Sorumluluğu:</strong> Topluluğumuz, Öğrenci Toplulukları Üst Kurulu ve Sağlık, Kültür ve Spor Daire Başkanlığı (SKSDB) denetiminde yönetilmektedir. Platformda paylaşılan yazılar, görsel çalışmalar, dijital bültenler, laboratuvar araçları ve video içerikleri topluluk üyelerinin ve geliştiricilerinin fikri üretimleridir; Bursa Teknik Üniversitesi Rektörlüğü adına idari, resmi veya hukuki bir bağlayıcılık teşkil etmez.</li>
-        <li><strong>Fikri Mülkiyet ve Telif Hakları:</strong> Sitede yer alan tüm özgün makaleler, tasarım şablonları, kod altyapısı, grafikler, video kurguları ve dijital dergi (Account Originals, Mahya Bülteni ve BTÜ Geçerken Culture) materyalleri 5846 sayılı Fikir ve Sanat Eserleri Kanunu kapsamında korunmaktadır. Yazılı izin ve açık kaynak gösterimi olmaksızın ticari amaçlarla çoğaltılamaz, dağıtılamaz veya işlenemez.</li>
-        <li><strong>Dış Bağlantılar (Harici Kaynaklar):</strong> Makale kaynakçalarında, akademik atıflarda, kütüphane bağlantılarında ve harici yayınlarda (Stanford Encyclopedia, Viloud TV, YouTube, BYS portalı vb.) yer alan üçüncü taraf web sitelerinin gizlilik, güvenlik ve içerik politikalarından topluluğumuz sorumlu tutulamaz.</li>
+        <li><a href="#kurumsal-statu">1. Kurumsal Statü, Kabul ve Fikri Mülkiyet</a></li>
+        <li><a href="#kabul-edilebilir-kullanim">2. Kabul Edilebilir Kullanım ve Yasaklı Eylemler</a></li>
+        <li><a href="#dijital-ekosistem">3. Dijital Ekosistem Servisleri ve Özel Koşullar</a></li>
+        <li><a href="#garanti-ve-sorumluluk">4. Garanti Reddi, Mücbir Sebep ve Sorumluluk</a></li>
+        <li><a href="#kvkk-ve-gizlilik">5. Gizlilik Politikası ve 6698 Sayılı KVKK Aydınlatma Metni</a></li>
+        <li><a href="#cerez-bildirimi">6. Çerez (Cookie) ve Yerel Bellek Bildirimi</a></li>
+        <li><a href="#degisiklik-ve-uyusmazlik">7. Değişiklikler, Feragat ve Uygulanacak Hukuk</a></li>
+      </ul>
+    </nav>
+
+    <section class="legal-section" id="kurumsal-statu">
+      <h2>1. Kurumsal Statü, Kabul ve Fikri Mülkiyet</h2>
+      <p>Bu internet platformu (<strong>btugecerken.com</strong>) ve bağlı alt alan adları (<strong>account.btugecerken.com</strong>, <strong>lab.btugecerken.com</strong>, <strong>farabiai.btugecerken.com</strong>, <strong>docs.btugecerken.com</strong> ve sayfa içi yapay zekâ asistanı altyapısı); Bursa Teknik Üniversitesi Mimar Sinan Yerleşkesi bünyesinde, "Bursa Teknik Üniversitesi Öğrenci Toplulukları Yönergesi" uyarınca faaliyet gösteren <strong>BTÜ Geçerken Topluluğu</strong>'nun dijital iletişim, ilmi yayıncılık, merkezi hesap ve etkileşim, dijital laboratuvar ve medya işleme, yapay zekâ araştırma, topluluk seçki vitrini ve etkinlik arşiv merkezidir.</p>
+      <ul class="check-list">
+        <li><strong>Şartların Kabulü ve Ehliyet:</strong> Platforma erişmeniz, <strong>account.btugecerken.com</strong> üzerinden hesap oluşturmanız veya oturum açmanız, içerikleri görüntülemeniz, dijital araçları çalıştırmanız, beğeni/kaydetme/yorum/öneri etkileşimlerinde bulunmanız veya topluluk formlarını doldurmanız; işbu metinde yer alan tüm şartları okuduğunuzu, anladığınızı ve bunlarla bağlı kalmayı kabul ettiğinizi beyan etmeniz anlamına gelir. Şartları kabul etmiyorsanız Platformu kullanmayı derhal sonlandırmalısınız. Platformu kullanmakla en az 18 yaşında olduğunuzu veya yasal veli/vasinizin onayıyla hareket ettiğinizi taahhüt edersiniz.</li>
+        <li><strong>Üniversite İdari Sorumluluğu:</strong> Topluluğumuz, Öğrenci Toplulukları Üst Kurulu ve Sağlık, Kültür ve Spor Daire Başkanlığı (SKSDB) denetiminde yönetilmektedir. Platformda paylaşılan yazılar, görsel çalışmalar, dijital bültenler, topluluk eser önerileri, kullanıcı yorumları, laboratuvar araçları ve yapay zekâ çıktıları topluluk üyelerinin ve geliştiricilerinin fikri üretimleridir; Bursa Teknik Üniversitesi Rektörlüğü adına idari, resmi veya hukuki bir bağlayıcılık teşkil etmez.</li>
+        <li><strong>Fikri Mülkiyet ve Sınırlı Kullanım Lisansı:</strong> Sitede yer alan tüm özgün makaleler, tasarım şablonları, kod altyapısı, grafikler ve dijital dergi (<em>Account Originals</em>, <em>Mahya Dergisi</em> ve <em>BTÜ Geçerken Culture</em>) materyalleri 5846 sayılı Fikir ve Sanat Eserleri Kanunu kapsamında korunmaktadır. Kullanıcılara yalnızca kişisel, ticari olmayan, akademik ve bilgilendirme amaçlarıyla erişim ve görüntüleme için münhasır olmayan, devredilemez ve geri alınabilir sınırlı bir kullanım lisansı tanınır. Yazılı izin ve açık kaynak gösterimi olmaksızın ticari amaçlarla çoğaltılamaz, dağıtılamaz, tersine mühendislik işlemlerine tabi tutulamaz veya işlenemez.</li>
+        <li><strong>Telif İhlali Bildirim Prosedürü:</strong> Sitede yer alan üçüncü kişilere ait görsel, kapak, gömülü fragman/tanıtım bağlantısı, alıntı ve eserlerin hakları ilgili hak sahiplerine aittir. Haklarınızın ihlal edildiğini düşünüyorsanız; eser sahipliğini gösterir bilgi/belgeyi, ihlale konu sayfa bağlantısını (URL) ve iletişim bilgilerinizi içeren bildirimi <strong>info@btugecerken.com</strong> adresine iletebilirsiniz. Bildiriminiz incelenerek ihlal tespit edilmesi hâlinde ilgili içerik derhal yayından kaldırılır.</li>
+        <li><strong>Dış Bağlantılar ve Sonlandırılan Yayın Servisleri:</strong> Makale kaynakçalarında, akademik atıflarda, seçki kartlarındaki harici eser/fragman yönlendirmelerinde ve kütüphane bağlantılarında (TDV İslam Ansiklopedisi, Stanford Encyclopedia, YouTube, BYS portalı vb.) yer alan üçüncü taraf web sitelerinin gizlilik, güvenlik ve içerik politikalarından topluluğumuz sorumlu tutulamaz. Önceki dönemlerde sunulan müstakil dijital TV yayını hizmeti ile YouTube video kanalı kalıcı olarak sonlandırılmış olup topluluğumuzun tüm güncel duyuru, etkinlik ve yazılı/dijital yayınlarına ana web portalımız (<strong>btugecerken.com</strong>) ve resmî Instagram hesabımız üzerinden erişim sağlanmaktadır.</li>
       </ul>
     </section>
 
-    <!-- 2. DİJİTAL SERVİSLER VE EKOSİSTEM MODÜLLERİ -->
-    <section class="legal-section">
-      <h2>2. Dijital Ekosistem Servisleri ve Özel Kullanım Koşulları</h2>
-      <p>Kullanıcıların ekosistemimiz bünyesindeki interaktif araçları, yapay zekâ servislerini, medya indirme ve laboratuvar modüllerini kullanımı aşağıdaki kurallara tabidir:</p>
+    <section class="legal-section" id="kabul-edilebilir-kullanim">
+      <h2>2. Kabul Edilebilir Kullanım Politikası ve Yasaklı Eylemler</h2>
+      <p>Kullanıcılar, Platformu ve sunulan tüm dijital servisleri yürürlükteki Türkiye Cumhuriyeti mevzuatına, üniversite disiplin kurallarına ve dürüstlük ilkelerine uygun biçimde kullanmakla yükümlüdür. Aşağıdaki eylemler kesin olarak yasaklanmıştır:</p>
+      <ul class="check-list">
+        <li><strong>Altyapı ve Güvenlik İhlalleri:</strong> Sunuculara, ters vekil (reverse proxy) katmanlarına veya API uç noktalarına aşırı yük bindirmek (DDoS/flood), otomatik veri kazıma veya spam gönderim botları (scraper/spider) çalıştırmak, güvenlik duvarlarını aşmaya teşebbüs etmek veya zararlı yazılım (virüs, trojan vb.) enjekte etmek.</li>
+        <li><strong>Yetkisiz Erişim ve Dahili Modüller:</strong> Başka bir kullanıcının hesabına veya oturum çerezine yetkisiz erişmeye çalışmak ya da yalnızca BTÜ Geçerken Yönetim Kurulu veya yetkili proje ekibi kullanımına tahsis edilen dahili stüdyo ve yönetim modüllerine (örneğin <em>YK Reels Kurgu Stüdyosu</em> veya yönetim tabloları/panelleri) yetkisiz erişim girişiminde bulunmak.</li>
+        <li><strong>Hukuka Aykırı ve Zararlı İçerik:</strong> Eser öneri formlarında, topluluk yorum alanlarında veya yapay zekâ girişlerinde nefret söylemi, ayrımcılık, taciz, tehdit, hakaret, müstehcenlik içeren veya üçüncü kişilerin kişilik hakları ile fikri mülkiyet haklarını ihlal eden içerikleri Platform aracılığıyla işlemek veya yaymak.</li>
+        <li><strong>Kimlik ve Yetki Sahteciliği:</strong> Kendini BTÜ Geçerken Topluluğu yöneticisi, üniversite personeli veya başka bir gerçek/tüzel kişi olarak tanıtmak, sahte bilgi beyanında bulunmak.</li>
+      </ul>
+    </section>
+
+    <section class="legal-section" id="dijital-ekosistem">
+      <h2>3. Dijital Ekosistem Servisleri ve Özel Kullanım Koşulları</h2>
+      <p>Kullanıcıların ekosistemimiz bünyesindeki interaktif araçları, yapay zekâ servislerini, kültür-hafıza seçki modülünü, merkezi hesap sistemini, medya indirme ve laboratuvar modüllerini kullanımı aşağıdaki kurallara tabidir:</p>
 
       <div class="sub-box">
-        <h3>A. BTÜ Geçerken Lab &amp; Medya Araçları (lab.btugecerken.com)</h3>
+        <h3>A. BTÜ Geçerken Lab & Medya Araçları (lab.btugecerken.com)</h3>
         <p>Öğrenciler, araştırmacılar ve dijital içerik üreticileri için geliştirilen <strong>BTÜ Geçerken Lab</strong> platformu; istemci taraflı (client-side) tarayıcı motorları ile sunucu taraflı açık kaynak medya işleme altyapılarını bir arada sunar:</p>
-        <ul>
-          <li><strong>Evrensel Medya İndirici (Universal Downloader):</strong> YouTube, Instagram ve X (Twitter) gibi platformlardaki açık kaynaklı veya kamuya açık video/ses içeriklerinin analiz edilerek kişisel arşivleme ve eğitim amaçlı indirilmesini sağlar. İndirilen içeriklerin 5846 sayılı FSEK ve ilgili platformların Hizmet Şartları'na (Terms of Service) uygun kullanımı, telif hakkı ihlali doğurmayacak şekilde işlenmesi ve üçüncü kişilere dağıtılmaması tamamen kullanıcının kendi sorumluluğundadır. Sunucularımızda indirilen medya dosyaları kalıcı olarak depolanmaz; geçici tampon (cache/downloads) sürelerinin ardından otomatik olarak silinir.</li>
+        <ul class="check-list">
+          <li><strong>Evrensel Medya İndirici (Universal Downloader):</strong> Sosyal medya ve açık video platformlarındaki kamuya açık içeriklerin analiz edilerek kişisel arşivleme ve eğitim amaçlı indirilmesini sağlar. İndirilen içeriklerin 5846 sayılı FSEK ve ilgili platformların Hizmet Şartları'na (Terms of Service) uygun kullanımı, telif hakkı ihlali doğurmayacak şekilde işlenmesi ve üçüncü kişilere dağıtılmaması tamamen kullanıcının kendi sorumluluğundadır. Sunucularımızda indirilen medya dosyaları kalıcı olarak depolanmaz; işlemden yaklaşık 10 dakika sonra otomatik olarak silinir. İndirme talebinde girilen bağlantı (URL) ve talebin IP adresi, işlemin yürütülmesi ve güvenlik amacıyla sunucu tarafında işlenir.</li>
           <li><strong>Görsel Boyutlandırıcı (Image Resizer):</strong> Görsellerin en-boy oranı, çözünürlük ve piksel optimizasyonu tamamen kullanıcının yerel tarayıcısı üzerinde (HTML5 Canvas/JavaScript) gerçekleştirilir. Dosyalar hiçbir surette harici bir sunucuya aktarılmaz veya kaydedilmez.</li>
           <li><strong>Format Dönüştürücü (Image Converter):</strong> PNG, JPG, WEBP ve AVIF formatları arasındaki dönüşümler tarayıcı bellek katmanında yerel olarak icra edilir; tam gizlilik ve veri güvenliği sağlanır.</li>
-          <li><strong>Yapay Zekâ Görsel Büyütücü (AI Upscaler 2x &amp; 4x):</strong> Düşük çözünürlüklü veya pikselleşmiş görsellerin çözünürlüğünü matematiksel interpolasyon ve netleştirme filtreleriyle 2 kat veya 4 kat artıran bu modül doğrudan tarayıcı belleğinde çalışır; işlenen materyaller sunucuya gönderilmez.</li>
-          <li><strong>Hizmet Sürekliliği ve Sorumluluk Reddi (Disclaimer):</strong> Laboratuvar araçları "olduğu gibi" (as-is) ve deneysel olarak sunulmaktadır. Üçüncü taraf platformların (YouTube, Instagram vb.) API veya altyapı değişikliklerinden kaynaklanan indirme kesintilerinden ya da dönüştürme esnasındaki veri kayıplarından topluluğumuz sorumlu tutulamaz.</li>
+          <li><strong>Yapay Zekâ Görsel Büyütücü (AI Upscaler 2x & 4x):</strong> Düşük çözünürlüklü veya pikselleşmiş görsellerin çözünürlüğünü matematiksel interpolasyon ve netleştirme filtreleriyle 2 kat veya 4 kat artıran bu modül doğrudan tarayıcı belleğinde çalışır; işlenen materyaller sunucuya gönderilmez.</li>
+          <li><strong>Hizmet Sürekliliği ve Sorumluluk Reddi:</strong> Laboratuvar araçları "olduğu gibi" (as-is) sunulmaktadır. Üçüncü taraf platformların API veya altyapı değişikliklerinden kaynaklanan indirme kesintilerinden ya da dönüştürme esnasındaki veri kayıplarından topluluğumuz sorumlu tutulamaz.</li>
         </ul>
       </div>
 
       <div class="sub-box">
-        <h3>B. Yapay Zekâ Ekosistemi (BTÜ Geçerken AI &amp; Farabi AI)</h3>
-        <p>Ekosistemimizde iki temel yapay zekâ servisi yer almaktadır: Ana site ve sayfa içi içerik asistanı olan <strong>BTÜ Geçerken AI (V2.1)</strong> ile felsefi/analitik düşünce ve tam ekran sohbet platformu olan <strong>Farabi AI (Beta)</strong>.</p>
-        <ul>
-          <li><strong>Bağlayıcılık Sınırı:</strong> Modeller tarafından üretilen metinler, özetler ve çıkarımlar deneysel algoritmalara dayanır; yalnızca fikir verme ve bilgilendirme amacı taşır. Resmî üniversite duyuruları, akademik sınav yönetmelikleri veya idari kararlar karşısında hukuki bağlayıcılığı yoktur.</li>
-          <li><strong>Gizlilik ve Veri Güvenliği:</strong> Sohbet alanlarına T.C. kimlik numarası, parola, öğrenci şifresi veya özel nitelikli kişisel veri girilmemelidir. Farabi AI üzerine yüklenen belgeler yalnızca oturum esnasında analiz amacıyla işlenir; üçüncü taraflarla ticari veri olarak paylaşılmaz.</li>
+        <h3>B. Yapay Zekâ Ekosistemi (BTÜ Geçerken AI & Farabi AI)</h3>
+        <p>Ekosistemimizde iki temel yapay zekâ servisi yer almaktadır: Ana site ve sayfa içi içerik/küratör asistanı olan <strong>BTÜ Geçerken AI (V2.1)</strong> ile felsefi/analitik düşünce ve tam ekran sohbet platformu olan <strong>Farabi AI</strong>.</p>
+        <ul class="check-list">
+          <li><strong>Bağlayıcılık Sınırı:</strong> Modeller tarafından üretilen metinler, eser kürasyonları, özetler ve çıkarımlar olasılıksal algoritmalara dayanır; hata veya eksiklik barındırabilir. Yalnızca fikir verme ve bilgilendirme amacı taşır; resmî üniversite duyuruları, akademik sınav yönetmelikleri veya idari kararlar karşısında hukuki bağlayıcılığı yoktur.</li>
+          <li><strong>Gizlilik ve Veri Güvenliği:</strong> Sohbet alanlarına T.C. kimlik numarası, parola, öğrenci şifresi veya özel nitelikli kişisel veri girilmemelidir. Yapay zekâ servislerine yazdığınız mesajlar ve Farabi AI’a yüklediğiniz belgeler, yanıt üretilebilmesi için Topluluğun işlettiği Dify altyapısına ve yanıtı üreten harici dil modeli sağlayıcılarına (Google AI / Groq) iletilir; bu sağlayıcılar yurt dışında bulunabilir. Oturum açmış kullanıcılarda oturum kimliği hesap numarasıyla (<code>btu_user_<id></code>), misafir kullanıcılarda ise takma adlı geçici oturum kimliğiyle ilişkilendirilir; mesaj içerikleri ve konuşma başlıkları sunucuda saklanır. Topluluk bu verileri ticari amaçla paylaşmaz ve model eğitiminde kullanmaz; harici sağlayıcıların kendi şartları ve veri politikaları ayrıca geçerlidir.</li>
           <li><strong>Ters Vekil (Reverse Proxy) Güvenliği:</strong> Kullanıcıların yapay zekâ istekleri, sunucu güvenliği ve anahtar gizliliği amacıyla doğrudan Nginx ters vekili üzerinden yetkilendirilir; istemci tarafında hiçbir gizli anahtar barındırılmaz.</li>
         </ul>
       </div>
@@ -212,55 +294,172 @@
       <div class="sub-box">
         <h3>C. BTÜ Geçerken Dergilik ve İnteraktif PDF Okuyucu</h3>
         <p>Dijital yayınlarımızın sunulduğu dergilik modülü (<strong>pdf-viewer</strong>), kullanıcıların tarayıcı üzerinden doğrudan dergi okumasına, dijital kalemle notlar almasına ve notlu PDF indirmesine olanak tanır.</p>
-        <ul>
-          <li><strong>Çizim ve Not Güvenliği:</strong> Kullanıcının PDF üzerinde aldığı çizim ve notlar yerel tarayıcı belleğinde (Canvas/Cache) geçici olarak tutulur, topluluk sunucularına kalıcı olarak kaydedilmez.</li>
+        <ul class="check-list">
+          <li><strong>Çizim ve Okuma İlerlemesi:</strong> Kullanıcının PDF üzerinde aldığı çizim ve notlar yerel tarayıcı belleğinde (Canvas/Cache) geçici olarak tutulur, topluluk sunucularına kalıcı olarak kaydedilmez. Oturum açmış kullanıcılarda ise dergide kalınan son sayfa numarası, kaldığı yerden devam edilebilmesi için hesabına bağlı olarak kaydedilir.</li>
           <li><strong>Telif Koruma:</strong> Dergi sayfalarının notlandırılarak indirilmesi yalnızca kişisel çalışma amaçlıdır; dergilerin orijinal fikri mülkiyeti topluluk yayın kuruluna aittir.</li>
         </ul>
       </div>
 
       <div class="sub-box">
-        <h3>D. BTÜ Geçerken Docs (Dokümantasyon Portalı)</h3>
-        <p><strong>docs.btugecerken.com</strong> adresinde sunulan teknik belgeler, yazılım mimarileri, blog motoru tüzükleri ve API kılavuzları açık bilgi paylaşımı amacıyla hazırlanmıştır.</p>
-        <ul>
-          <li>Yazılım geliştiriciler ve topluluk üyeleri dökümanları kaynak belirtmek koşuluyla inceleyebilir ve kendi eğitim projelerinde referans alabilir.</li>
+        <h3>D. Kültür & Hafıza Seçkisi, Topluluk Öneri ve Yorum Sistemi</h3>
+        <p>Topluluk üyelerinin kitap, film, belgesel, dizi, makale ve podcast önerileriyle katkıda bulunabildiği, eserleri beğenebildiği, listesine ekleyebildiği ve not paylaşabildiği interaktif vitrin modülü (<strong>filistin-oneri</strong>) aşağıdaki esaslara göre işler:</p>
+        <ul class="check-list">
+          <li><strong>Editör Denetimi ve Yayın Hakkı:</strong> Öneri ekleme formu aracılığıyla gönderilen içerikler doğrudan yayına alınmaz; editör ekibinin içerik, telif ve topluluk ilkeleri incelemesinden ("Onaylı" statüsü) geçtikten sonra vitrinde yayımlanır. Topluluk, uygun görmediği önerileri yayımlamama veya künye/bağlantı bilgilerini düzenleme hakkını saklı tutar.</li>
+          <li><strong>Kullanıcı Yorumları ve Sorumluluk:</strong> Eser kartları altında paylaşılan yorumlar ve rumuzlar doğrudan ilgili kullanıcının kendi beyanıdır. Hukuka aykırı, hakaret içeren veya spam niteliğindeki yorumlar editör ekibi tarafından önceden bildirim yapılmaksızın kaldırılabilir.</li>
+          <li><strong>Gömülü Medya Oynatıcı ve Dış Kaynaklar:</strong> Fragman veya tanıtım videosu içeren eserlerde kullanılan YouTube gömülü oynatıcı (embed) bileşeni ve harici kitap/makale bağlantıları ilgili üçüncü taraf platformlar üzerinden sunulur; bu içeriklerin görüntülenmesi sırasında ilgili platformların kendi kullanım şartları ve gizlilik politikaları geçerlidir.</li>
         </ul>
       </div>
 
       <div class="sub-box">
-        <h3>E. BTÜ Geçerken TV ve Medya Portalı</h3>
-        <p>Bursa'nın kültürel mirası, konferans kayıtları ve topluluk belgeselleri YouTube ve Viloud TV altyapıları üzerinden dijital yayın formatında sunulmaktadır.</p>
-        <ul>
-          <li>Yayınlar üçüncü taraf oynatıcıların kullanım ve gizlilik protokolleri çerçevesinde yürütülür; video akışlarının telif hakları yapımcı ekibe aittir.</li>
+        <h3>E. Merkezi Hesap Sistemi (account.btugecerken.com)</h3>
+        <p><strong>BTÜ Geçerken Hesap</strong>, ana site (<strong>btugecerken.com</strong>) ve tüm bağlı alt alan adlarında tek oturumla (SSO) etkileşim kurmanızı sağlayan merkezi kimlik doğrulama altyapısıdır:</p>
+        <ul class="check-list">
+          <li><strong>Hesap Güvenliği ve Doğrulama:</strong> Kayıt ve şifre sıfırlama işlemleri e-posta adresinize gönderilen tek kullanımlık <strong>8 haneli doğrulama kodu (OTP)</strong> ile gerçekleştirilir. Hesap bilgilerinizin ve parolanızın gizliliğini korumak sizin sorumluluğunuzdadır.</li>
+          <li><strong>Ortak Oturum Paylaşımı:</strong> Oturum açtığınızda tarayıcınızda <code>.btugecerken.com</code> alan adı kapsamında teknik olarak zorunlu bir oturum çerezi oluşturulur. Bu sayede ana site, Dergilik, Blog, Filistin Seçkisi, Lab ve Farabi AI servislerinde tekrar giriş yapmanız gerekmez.</li>
+          <li><strong>Etkileşim Kayıtları ve Hesap Silme:</strong> Giriş yapmış kullanıcılar blog yazılarını beğenebilir, yorum yapabilir/kendi yorumlarını silebilir, içerikleri ortak <strong>Kaydettiklerim</strong> listesine ekleyip çıkarabilir ve dergi okuma ilerlemelerini eşitleyebilir. Hesabınızın ve hesabınıza bağlı tüm etkileşim kayıtlarının kalıcı olarak silinmesini profil sayfanızdan veya <strong>info@btugecerken.com</strong> üzerinden talep edebilirsiniz.</li>
         </ul>
       </div>
     </section>
 
-    <!-- 3. KVKK VE KİŞİSEL VERİ POLİTİKASI -->
-    <section class="legal-section">
-      <h2>3. 6698 Sayılı KVKK Uyarınca Aydınlatma Metni</h2>
-      <p>6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) kapsamında, veri sorumlusu sıfatıyla Bursa Teknik Üniversitesi Geçerken Topluluğu tarafından işlenen verilere dair açıklamalar:</p>
-      <ul>
-        <li><strong>İşlenen Veriler:</strong> Topluluk stant kayıtları, dijital formlar ve resmi başvuru kanalları üzerinden temin edilen ad-soyad, öğrenci numarası, bölüm, telefon numarası ve e-posta adresleri.</li>
-        <li><strong>İşleme Amaçları:</strong> BTÜ Öğrenci Toplulukları Yönergesi gereği zorunlu olan Üye Kayıt Defterlerinin tutulması, etkinlik bilgilendirmeleri, genel kurul çağrıları ve topluluk içi koordinasyonun sağlanması.</li>
-        <li><strong>Üçüncü Taraflara Aktarım Yasağı:</strong> Toplanan veriler hiçbir surette ticari, pazarlama veya reklam gayesiyle şirketlerle paylaşılmaz; yalnızca mevzuat gereğince SKSDB ve üniversite idari denetim kurullarına resmi formatta sunulabilir.</li>
-        <li><strong>Çerez (Cookie) ve Yerel Bellek (Local Storage) Kullanımı:</strong> Sitemizde oturum devamlılığı, karanlık/aydınlık tema tercihi, duyuru pencerelerinin tekrar açılmaması (`sessionStorage`), laboratuvar araçları ayarları ve AI sohbet geçmişinin yalnızca kullanıcının kendi cihazında saklanması (`localStorage`) amacıyla teknik zorunlu veriler işlenir. Takip veya reklam amaçlı üçüncü parti çerezler kullanılmaz.</li>
+    <section class="legal-section" id="garanti-ve-sorumluluk">
+      <h2>4. Garanti Reddi, Mücbir Sebep ve Sorumluluğun Sınırlandırılması</h2>
+      <ul class="check-list">
+        <li><strong>"Olduğu Gibi" (As-Is) Sunum:</strong> Platform ve bünyesindeki tüm dijital araçlar, merkezi hesap servisi, topluluk seçkileri, yapay zekâ arayüzleri ve içerikler; ticari elverişlilik, belirli bir amaca uygunluk, kesintisiz erişilebilirlik veya hatasızlık dahil ancak bunlarla sınırlı olmamak üzere açık ya da zımni hiçbir garanti verilmeksizin <strong>"OLDUĞU GİBİ"</strong> ve <strong>"MEVCUT OLDUĞU ŞEKLİYLE"</strong> sunulmaktadır.</li>
+        <li><strong>Zararlardan Sorumsuzluk:</strong> Yürürlükteki emredici hukuk kurallarının izin verdiği azami ölçüde; Topluluk ve gönüllü geliştirici ekibi, Platformun kullanımından veya kullanılamamasından, üçüncü taraf API, kimlik doğrulama veya bulut servisi değişikliklerinden, veri kaybından ya da yapay zekâ çıktılarına güvenilerek alınan kararlardan kaynaklanan doğrudan, dolaylı, arızi veya netice kabilinden doğan hiçbir zarardan sorumlu tutulamaz.</li>
+        <li><strong>Mücbir Sebep (Force Majeure):</strong> Doğal afetler, savaş, salgın hastalık, genel elektrik/internet kesintileri, veri merkezi arızaları, küresel bulut veya dil modeli sağlayıcılarında yaşanan erişim kısıtları ve siber saldırılar gibi Topluluğun makul kontrolü dışındaki mücbir sebep hallerinde hizmetlerin geçici veya kalıcı olarak aksamasından dolayı Topluluk sorumlu tutulamaz.</li>
+        <li><strong>Tazmin Yükümlülüğü:</strong> Kullanıcı; işbu metindeki hükümleri, fikri mülkiyet haklarını veya yürürlükteki mevzuatı ihlal etmesi sebebiyle Topluluğun veya geliştiricilerin maruz kalabileceği her türlü üçüncü taraf talebi, zarar, masraf ve hukuki gideri tazmin etmeyi kabul eder.</li>
+      </ul>
+    </section>
+
+    <section class="legal-section" id="kvkk-ve-gizlilik">
+      <h2>5. Gizlilik Politikası ve 6698 Sayılı KVKK Aydınlatma Metni</h2>
+      <p>6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) kapsamında veri sorumlusu <strong>BTÜ Geçerken Topluluğu</strong>’dur (Mimar Sinan Yerleşkesi / Yıldırım, Bursa). Veri sorumlusu adına iletişim noktası Topluluk Yönetim Kurulu’dur: <strong>info@btugecerken.com</strong>. Topluluğa resmî üyelik kaydı üniversitenin BYS sistemi üzerinden yapılır; o sistemde işlenen veriler bakımından sorumluluk Bursa Teknik Üniversitesi’ne aittir. Aşağıda yalnızca bu platform ve <strong>account.btugecerken.com</strong> üzerinden Topluluğun kendi faaliyetleriyle işlenen veriler açıklanmaktadır.</p>
+      <ul class="check-list">
+        <li><strong>İşlenen Veriler:</strong> (a) Platform kullanımında IP adresi, erişim zamanı ve tarayıcı üstbilgileri (User-Agent); (b) <strong>BTÜ Geçerken Hesap</strong> kaydında e-posta adresi, ad/görünen ad, kullanıcı adı, rol bilgisi, şifrelenmiş (hash'lenmiş) parola özeti ve doğrulama kayıtları; (c) hesap etkileşimleri kapsamında beğeniler, kaydedilen içerikler (<code>bookmarks</code>), yorumlar ve PDF okuma ilerlemesi (son kalınan sayfa); (d) yapay zekâ servislerinde mesaj içeriği, konuşma başlığı, yüklenen belgeler ve oturum/hesap kimliği; (e) kültür-hafıza seçkisi modülünde paylaştığınız ad/rumuz, öneri ve yorum içerikleri ile isteğe bağlı iletişim bilgisi; (f) Topluluğun stant, etkinlik ve başvuru formlarını doldurduysanız ad-soyad, öğrenci numarası, bölüm, telefon ve e-posta.</li>
+        <li><strong>Toplama Yöntemi ve Hukuki Sebep:</strong> Veriler tarayıcı/sunucu üzerinden otomatik olarak veya sizin kayıt/giriş/etkileşim formlarını doldurmanız aracılığıyla toplanır. Hukuki sebepler: kullanıcı hesabının oluşturulması, doğrulanması ve platform etkileşim hizmetlerinin sunulması için sözleşmenin kurulması ve ifası (m.5/2-c), BTÜ Öğrenci Toplulukları Yönergesi’nden doğan yükümlülükler (m.5/2-ç), sistem güvenliği ve içerik moderasyonu için meşru menfaat (m.5/2-f); isteğe bağlı paylaşılan iletişim bilgileri ve zorunlu olmayan işlemlerde açık rıza (m.5/1).</li>
+        <li><strong>İşleme Amaçları:</strong> Merkezi kullanıcı hesabının ve tek oturum (SSO) akışının yürütülmesi, e-posta doğrulaması (8 haneli OTP) ve şifre sıfırlama işlemlerinin tamamlanması, beğeni/kaydetme/yorum ve okuma ilerlemesi özelliklerinin sunulması, yapay zekâ yanıtlarının üretilmesi, seçki önerilerinin editöryal incelenmesi, etkinlik bilgilendirmeleri ve topluluk içi koordinasyon.</li>
+        <li><strong>Aktarım:</strong> Veriler ticari, pazarlama veya reklam amacıyla paylaşılmaz, satılmaz veya kiralanmaz. Hizmetin sunulması için şu alıcı gruplarına aktarım olabilir: merkezi kimlik doğrulama ve veritabanı altyapısı (<strong>Supabase</strong>), e-posta doğrulama gönderimi için Google Workspace SMTP ve bulut tablo/betik altyapısı (Google Sheets & Apps Script), barındırma ve içerik dağıtım hizmeti (Cloudflare), yapay zekâ altyapısı ve dil modeli sağlayıcıları (Dify, Google AI, Groq), yazı tipi ve bileşen hizmetleri (Google Fonts, cdnjs); mevzuat gereği SKSDB ve üniversite denetim birimleri. Yurt dışına aktarım KVKK m.9 hükümlerine uygun olarak gerçekleştirilir.</li>
+        <li><strong>Saklama Süresi:</strong> Hesap bilgileri ile hesaba bağlı beğeni, yer imi, yorum ve okuma ilerlemesi kayıtları hesabınız aktif olduğu sürece saklanır; hesap silindiğinde bu kayıtlar kademeli silme (cascade) yöntemiyle kalıcı olarak silinir. Erişim kayıtları sunucu güvenliği için gerekli olan süre boyunca; yapay zekâ konuşma kayıtları hizmetin sunulması ve hata ayıklama amacıyla tutulur. Silinme taleplerinizi <strong>info@btugecerken.com</strong> adresinden iletebilirsiniz.</li>
+        <li><strong>Güvenlik Tedbirleri:</strong> Parolalar açık metin olarak tutulmaz, kimlik doğrulama altyapısı tarafından güvenli algoritmalarla özetlenir; veritabanı tabloları Satır Bazlı Güvenlik (Row Level Security - RLS) kurallarıyla korunur (kullanıcılar yalnızca kendi yer imi ve okuma ilerlemesi kayıtlarına erişebilir ve yalnızca kendi yorum/beğenilerini silebilir); yapay zekâ istekleri sunucu tarafındaki ters vekil üzerinden yetkilendirilir.</li>
+        <li><strong>Veri Sahibi Hakları (KVKK m.11):</strong> Kişisel verilerinizin işlenip işlenmediğini öğrenme; işlenmişse bilgi talep etme; işleme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme; yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme; eksik veya yanlış işlenmişse düzeltilmesini isteme; KVKK m.7 çerçevesinde silinmesini veya yok edilmesini isteme; bu işlemlerin aktarılan üçüncü kişilere bildirilmesini isteme; işlenen verilerin otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonuç çıkmasına itiraz etme; kanuna aykırı işleme nedeniyle zarara uğramanız hâlinde zararın giderilmesini talep etme.</li>
+        <li><strong>Başvuru ve Şikayet:</strong> Başvurularınızı yazılı olarak, kayıtlı elektronik posta (KEP) veya güvenli elektronik imza ile ya da <strong>info@btugecerken.com</strong> adresi üzerinden iletebilirsiniz; talepler en geç 30 gün içinde sonuçlandırılır. Yanıttan memnun kalmazsanız yasal süreler içinde Kişisel Verileri Koruma Kurulu’na şikayette bulunabilirsiniz (KVKK m.14).</li>
+        <li><strong>Çocuklar:</strong> Platform 18 yaşın altındaki kişilere yönelik değildir; bu yaş grubundan bilerek kişisel veri toplanmaz.</li>
+      </ul>
+    </section>
+
+    <section class="legal-section" id="cerez-bildirimi">
+      <h2>6. Çerez (Cookie) ve Yerel Bellek (Local Storage) Bildirimi</h2>
+      <p>Sitemizde reklam, profilleme veya takip amaçlı çerezler <strong>kullanılmaz</strong>. Merkezi oturum devamlılığı ve kullanıcı deneyimi için yalnızca teknik olarak zorunlu çerezler ve tarayıcı depolama alanları işlenir. Ayrıca sayfalar; yazı tipleri için Google Fonts, bileşenler için cdnjs, güvenlik ve hız için Cloudflare, gömülü video oynatımı için YouTube gibi üçüncü taraf kaynaklardan teknik varlıklar yükler; bu kaynaklar tarayıcınızın IP adresini ve üstbilgilerini görür.</p>
+
+      <table class="legal-table">
+        <thead>
+          <tr>
+            <th>Depolama Türü / Anahtar</th>
+            <th>Kategori</th>
+            <th>Kullanım Amacı</th>
+            <th>Saklama Süresi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ortak Oturum Çerezi (<code>Cookie</code>, <code>Domain=.btugecerken.com</code>)</td>
+            <td>Zorunlu / Kimlik Doğrulama</td>
+            <td><code>account.btugecerken.com</code> üzerinden açılan oturumun ana site ve tüm alt alan adlarında (Dergilik, Blog, Lab, Farabi AI vb.) tanınmasını sağlar.</td>
+            <td>Çıkış yapılana veya oturum süresi dolana dek</td>
+          </tr>
+          <tr>
+            <td>Tema ve Arayüz Tercihleri (<code>localStorage</code>)</td>
+            <td>Zorunlu / İşlevsel</td>
+            <td>Karanlık/aydınlık tema tercihi ve laboratuvar araçları ayarlarını korur.</td>
+            <td>Kullanıcı tarayıcı verilerini temizleyene dek</td>
+          </tr>
+          <tr>
+            <td>Duyuru ve Oturum Durumu (<code>sessionStorage</code>)</td>
+            <td>Zorunlu / Teknik</td>
+            <td>Duyuru pencerelerinin aynı oturum içinde tekrar açılmamasını sağlar.</td>
+            <td>Tarayıcı sekmesi kapatılana dek</td>
+          </tr>
+          <tr>
+            <td>AI Sohbet Geçmişi (<code>localStorage</code>)</td>
+            <td>Yerel Kullanıcı Verisi</td>
+            <td>Sohbet geçmişi cihazınızda saklanır; yanıt üretilebilmesi için mesajlarınız sunucuya iletilir (bkz. Bölüm 3-B).</td>
+            <td>Kullanıcı sohbeti veya önbelleği silene dek</td>
+          </tr>
+          <tr>
+            <td>AI Oturum Kimliği (<code>sessionStorage</code>: <code>btu_ai_uid</code>)</td>
+            <td>Zorunlu / Teknik</td>
+            <td>Giriş yapmamış kullanıcılarda sayfa içi AI asistanı için oturuma özel takma adlı kimlik tutar.</td>
+            <td>Tarayıcı sekmesi kapatılana dek</td>
+          </tr>
+          <tr>
+            <td>AI Konuşma Kimliği (<code>localStorage</code>: <code>btu_widget_conv_id</code>)</td>
+            <td>İşlevsel</td>
+            <td>Ana sayfa asistanında konuşmanın kaldığı yerden sürmesini sağlar.</td>
+            <td>Kullanıcı sohbeti sıfırlayana veya önbelleği silene dek</td>
+          </tr>
+          <tr>
+            <td>Farabi AI Tercihleri (<code>localStorage</code>: <code>farabi_*</code>)</td>
+            <td>İşlevsel</td>
+            <td>Tema, seçili model, aktif oturum ve sohbet oturumlarını cihazınızda tutar.</td>
+            <td>Kullanıcı önbelleği silene dek</td>
+          </tr>
+          <tr>
+            <td>Seçki Cihaz Doğrulama Anahtarı (<code>localStorage</code>: <code>btu_filistin_user_token</code>)</td>
+            <td>Zorunlu / Güvenlik</td>
+            <td>Giriş yapmamış/eski kayıtlarda seçki yorum doğrulaması için tarayıcıya özel rastgele kimlik tutar.</td>
+            <td>Kullanıcı tarayıcı verilerini temizleyene dek</td>
+          </tr>
+          <tr>
+            <td>Seçki Beğeni ve Yorum Kaydı (<code>localStorage</code>: <code>btu_filistin_likes</code>, <code>btu_filistin_my_comments</code>)</td>
+            <td>İşlevsel</td>
+            <td>Beğenilen eserleri ve kullanıcının kendi yorumlarını arayüzde hatırlatır.</td>
+            <td>Kullanıcı tarayıcı verilerini temizleyene dek</td>
+          </tr>
+          <tr>
+            <td>Seçki Performans Önbelleği (<code>localStorage</code>: <code>btu_filistin_tv_cache_v1</code>)</td>
+            <td>Performans / Teknik</td>
+            <td>Onaylı eser listesinin sayfa açılışında gecikmesiz görüntülenmesini sağlar.</td>
+            <td>Yeni veri çekilene veya önbellek silinene dek</td>
+          </tr>
+          <tr>
+            <td>Akademi Demo İlerlemesi (<code>localStorage</code>: <code>btu_academy_demo_*</code>)</td>
+            <td>İşlevsel</td>
+            <td>Demo içeriğindeki ilerlemenizi hatırlar.</td>
+            <td>Kullanıcı önbelleği silene dek</td>
+          </tr>
+          <tr>
+            <td>Lab & PDF Geçici Önbelleği (RAM / Canvas)</td>
+            <td>Geçici İşlem Belleği</td>
+            <td>Tarayıcı içi görsel boyutlandırma/dönüştürme ve PDF çizim notlarını yürütür.</td>
+            <td>Sayfa yenilendiğinde veya kapatıldığında silinir</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Tarayıcı ayarlarınız üzerinden yerel depolama verilerini ve çerezleri dilediğiniz zaman görüntüleyebilir, engelleyebilir veya silebilirsiniz.</p>
+    </section>
+
+    <section class="legal-section" id="degisiklik-ve-uyusmazlik">
+      <h2>7. Değişiklikler, Feragat ve Uygulanacak Hukuk</h2>
+      <ul class="check-list">
+        <li><strong>Güncelleme Hakkı:</strong> Topluluk, ekosistemdeki teknik gelişmelere veya yasal düzenlemelere uyum sağlamak amacıyla işbu metni dilediği zaman güncelleyebilir. Güncellenen metin bu sayfada yayınlandığı tarihte yürürlüğe girer.</li>
+        <li><strong>Erişimin Askıya Alınması:</strong> Kabul Edilebilir Kullanım Politikasına aykırı hareket eden veya sistem güvenliğini tehdit eden kullanıcıların Platform veya hesap erişimi önceden bildirim yapılmaksızın kısıtlanabilir.</li>
+        <li><strong>Feragat Edilmemesi (No Waiver):</strong> Topluluğun işbu metinde yer alan herhangi bir hakkını veya hükmünü derhal uygulamaması, söz konusu haktan veya hükümden feragat ettiği anlamına gelmez.</li>
+        <li><strong>Bölünebilirlik:</strong> Bu metindeki herhangi bir hükmün yetkili bir mahkeme tarafından geçersiz veya uygulanamaz bulunması, geri kalan hükümlerin geçerliliğini etkilemez.</li>
+        <li><strong>Uygulanacak Hukuk ve Yetki:</strong> İşbu metnin yorumlanmasında ve uygulanmasında <strong>Türkiye Cumhuriyeti Hukuku</strong> geçerlidir. Doğabilecek uyuşmazlıkların çözümünde <strong>Bursa Mahkemeleri ve İcra Daireleri</strong> yetkilidir.</li>
       </ul>
 
       <div class="contact-card">
-        <p><strong>Veri Sahibi Olarak Haklarınız:</strong> KVKK'nın 11. maddesi uyarınca; kayıtlarınızın sorgulanması, düzeltilmesi veya üyelikten ayrılma durumunda sistemlerimizden silinmesi taleplerinizi <strong><a href="mailto:info@btugecerken.com?subject=KVKK%20ve%20Veri%20Talebi" style="color: #1a5c3a; font-weight: 700; text-decoration: underline;">info@btugecerken.com</a></strong> adresine e-posta göndererek iletebilirsiniz.</p>
+        <p><strong>Veri Sahibi Olarak Haklarınız ve İletişim:</strong> KVKK'nın 11. maddesi uyarınca; kayıtlarınızın sorgulanması, düzeltilmesi veya üyelikten ayrılma durumunda sistemlerimizden silinmesi talepleriniz ile telif/yasal bildirimlerinizi <strong><a href="mailto:info@btugecerken.com?subject=KVKK%20ve%20Veri%20Talebi" style="color: #1a5c3a; font-weight: 700; text-decoration: underline;">info@btugecerken.com</a></strong> adresine e-posta göndererek iletebilirsiniz.</p>
       </div>
     </section>
 
   </article>
 </main>
 
-<!-- ═══ FOOTER ═══ -->
-<footer class="site-footer" id="footer-placeholder">
-  <!-- Dinamik Footer JavaScript tarafından otomatik yüklenecektir -->
-</footer>
+<footer class="site-footer" id="footer-placeholder"></footer>
 
-<!-- SCRIPTLER -->
-<script src="navbar.js"></script>
-<script src="script.js"></script>
+<script src="/assets/js/navbar.js"></script>
+<script src="/assets/js/footer.js"></script>
+<script src="/assets/js/script.js"></script>
 </body>
 </html>

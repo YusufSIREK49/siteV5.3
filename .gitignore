@@ -1,4 +1,17 @@
+# Sanal ortamlar ve Python önbellekleri
 .venv/
 .venv-1/
-.env
 __pycache__/
+*.pyc
+
+# Gizli ayarlar ve anahtarlar
+.env
+.env.*
+
+# Editör ve işletim sistemi dosyaları
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Taslak / geçici pop-up dosyaları
+filistin-oneri-popup*.html

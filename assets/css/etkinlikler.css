@@ -1,0 +1,948 @@
+/* ==========================================================================
+   BTÜ GEÇERKEN TOPLULUĞU - ETKİNLİK ARŞİVİ VE DETAY SAYFALARI (etkinlikler.css)
+   etkinlikler/index.html + tüm yıl klasörlerindeki etkinlik detay sayfaları
+   ========================================================================== */
+
+/* ==========================================================================
+   ETKİNLİKLER ARŞİV SAYFASI (etkinlikler/index.html) STİLLERİ
+   ========================================================================== */
+
+.hero-section {
+  padding: clamp(120px, 14vw, 160px) 20px 30px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* Arama Çubuğu ve Kategori Filtreleri */
+.filters-section {
+  max-width: 1180px;
+  margin: 0 auto 36px;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.search-bar {
+  width: 100%;
+  max-width: 520px;
+  position: relative;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 14px 20px 14px 48px;
+  border-radius: 50px;
+  border: var(--islamic-border, 1.5px solid rgba(0, 155, 119, 0.2));
+  background: var(--white, #ffffff);
+  font-family: 'Noto Serif TR', serif;
+  font-size: 14.5px;
+  color: var(--ink, #111a16);
+  box-shadow: var(--thuluth-shadow, 0 12px 35px rgba(0, 35, 102, 0.05));
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.search-bar input:focus {
+  border-color: var(--emerald, #009B77);
+  box-shadow: 0 6px 20px rgba(0, 155, 119, 0.15);
+}
+
+.search-bar i {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--emerald-mid, #008263);
+  font-size: 16px;
+}
+
+.category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Etkinlik Arşiv Grid ve Kartları */
+.events-grid,
+.etkinlikler-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 28px;
+}
+
+.event-card {
+  background: var(--white, #ffffff);
+  border: var(--islamic-border, 1.5px solid rgba(0, 155, 119, 0.2));
+  border-radius: 20px;
+  box-shadow: var(--thuluth-shadow, 0 12px 35px rgba(0, 35, 102, 0.05));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+  text-decoration: none;
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 35px rgba(0, 35, 102, 0.08);
+  border-color: var(--gold, #40E0D0);
+}
+
+.event-card-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.category-badge {
+  display: inline-block;
+  align-self: flex-start;
+  background: rgba(0, 155, 119, 0.08);
+  color: var(--emerald-mid, #008263);
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 155, 119, 0.15);
+  margin-bottom: 12px;
+}
+
+.event-card-title {
+  font-family: 'Amiri', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink, #111a16);
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+
+.event-card-meta {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  color: var(--muted, #788a84);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.event-card-meta i {
+  color: var(--emerald, #009B77);
+  margin-right: 4px;
+}
+
+.event-card-desc {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--ink-soft, #3a4742);
+  margin-bottom: 16px;
+  flex-grow: 1;
+}
+
+.read-more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Syne', sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--emerald, #009B77);
+  text-decoration: none;
+  margin-top: auto;
+  transition: all 0.2s ease;
+}
+
+.read-more-link:hover {
+  color: var(--btn-icon, #002366);
+}
+
+.read-more-link:hover i {
+  transform: translateX(4px);
+}
+
+@media (max-width: 768px) {
+  .events-grid,
+  .etkinlikler-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .search-bar input {
+    font-size: 14px;
+    padding: 12px 16px 12px 42px;
+  }
+}
+
+
+/* ==========================================================================
+   A. ETKİNLİK ARŞİVİ (etkinlikler/index.html) GRID VE KART SİSTEMİ
+   ========================================================================== */
+.events-grid {
+  max-width: var(--container, 1180px);
+  margin: 0 auto;
+  padding: 0 20px 80px;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 28px;
+}
+
+.event-card {
+  background: var(--white, #ffffff);
+  border: var(--islamic-border, 1.5px solid rgba(0, 155, 119, 0.2));
+  border-radius: 20px;
+  box-shadow: var(--thuluth-shadow, 0 12px 35px rgba(0, 35, 102, 0.05));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+  text-decoration: none;
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 35px rgba(0, 35, 102, 0.08);
+  border-color: var(--gold, #40E0D0);
+}
+
+.event-card-inner {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.event-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.event-year-tag {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--btn-icon, #002366);
+  background: rgba(0, 35, 102, 0.07);
+  border: 1px solid rgba(0, 35, 102, 0.14);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.event-title {
+  font-family: 'Amiri', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink, #111a16);
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+
+.event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--muted, #788a84);
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(0, 155, 119, 0.08);
+}
+
+.event-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.event-meta i {
+  color: var(--emerald, #009B77);
+}
+
+.event-desc {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--ink-soft, #3a4742);
+  margin-bottom: 18px;
+}
+
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 48px 20px;
+  background: var(--white, #ffffff);
+  border: var(--islamic-border, 1.5px solid rgba(0, 155, 119, 0.2));
+  border-radius: 16px;
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted, #788a84);
+}
+
+/* ==========================================================================
+   B. ETKİNLİK DETAY SAYFALARI - ANA YERLEŞİM VE IZGARALAR
+   ========================================================================== */
+.event-detail-container {
+  max-width: var(--container, 1180px);
+  margin: 0 auto;
+  padding: clamp(95px, 12vw, 125px) 16px 70px;
+  position: relative;
+  z-index: 1;
+}
+
+.event-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 28px;
+  align-items: start;
+}
+
+.event-main-content {
+  min-width: 0;
+  background: var(--white, #ffffff);
+  border: var(--islamic-border, 1.5px solid rgba(0, 155, 119, 0.2));
+  border-radius: 20px;
+  padding: clamp(22px, 4vw, 48px);
+  box-shadow: var(--thuluth-shadow, 0 12px 35px rgba(0, 35, 102, 0.05));
+  margin-bottom: 32px;
+}
+
+/* ==========================================================================
+   C. BAŞLIK VE GERİ DÖN BUTONU
+   ========================================================================== */
+.event-page-header {
+  margin-bottom: 24px;
+}
+
+.event-page-header .btn-secondary {
+  padding: 7px 16px;
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+.event-page-title {
+  font-family: 'Amiri', serif;
+  font-size: clamp(28px, 4.2vw, 42px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--btn-icon, #002366);
+  margin: 0;
+}
+
+.event-page-header .ornament-divider {
+  margin: 18px 0 8px;
+  justify-content: flex-start;
+  max-width: 100%;
+}
+
+.event-page-header .ornament-divider::before {
+  display: none;
+}
+
+.event-page-cover {
+  width: 100%;
+  height: clamp(220px, 35vw, 420px);
+  border-radius: 14px;
+  overflow: hidden;
+  margin: 20px 0 28px;
+  border: var(--islamic-border, 1.5px solid rgba(0, 155, 119, 0.2));
+}
+
+.event-page-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   D. GÖVDE METNİ, ARA BAŞLIKLAR, ALINTILAR VE LİSTELER
+   ========================================================================== */
+.event-page-body {
+  min-width: 0;
+  font-family: 'Noto Serif TR', serif;
+  font-size: clamp(15px, 1.8vw, 16.5px);
+  line-height: 1.85;
+  color: var(--ink-soft, #3a4742);
+  word-break: break-word;
+}
+
+.event-page-body p {
+  margin-bottom: 20px;
+}
+
+.event-page-body img,
+.event-page-body svg {
+  max-width: 100%;
+}
+
+.event-page-body h3 {
+  font-family: 'Amiri', serif;
+  font-size: clamp(21px, 3vw, 26px);
+  font-weight: 700;
+  color: var(--btn-icon, #002366);
+  margin: 32px 0 14px;
+  padding-left: 14px;
+  border-left: 4px solid var(--emerald, #009B77);
+  line-height: 1.3;
+}
+
+.event-page-body ul {
+  margin: 0 0 22px 20px;
+  padding: 0;
+}
+
+.event-page-body li {
+  margin-bottom: 12px;
+  line-height: 1.75;
+}
+
+.event-page-body blockquote {
+  border-left: 4px solid var(--gold, #40E0D0);
+  background: rgba(0, 155, 119, 0.045);
+  padding: clamp(16px, 3vw, 24px) clamp(18px, 3vw, 30px);
+  margin: 26px 0;
+  border-radius: 0 16px 16px 0;
+  font-style: italic;
+  color: var(--ink, #111a16);
+}
+
+.event-page-body blockquote span {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.85em;
+  font-style: normal;
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  color: var(--emerald-mid, #008263);
+}
+
+/* ==========================================================================
+   E. BÖLÜM / DURAK ROZETLERİ VE BAŞLIKLARI (26/27 ZENGİN İÇERİK)
+   ========================================================================== */
+.stop-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--emerald, #009B77), var(--btn-icon, #002366));
+  color: #ffffff;
+  font-family: 'Syne', sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-top: 30px;
+  margin-bottom: 10px;
+  letter-spacing: 0.04em;
+}
+
+.event-page-body h2.stop-heading {
+  font-family: 'Amiri', serif;
+  font-size: clamp(22px, 3.2vw, 28px);
+  font-weight: 700;
+  color: var(--btn-icon, #002366);
+  margin: 0 0 14px 0;
+  line-height: 1.25;
+  border-bottom: 1px solid rgba(0, 155, 119, 0.2);
+  padding-bottom: 8px;
+}
+
+/* ==========================================================================
+   F. ROTA İNFOGRAFİĞİ VE TEKLİ FOTOĞRAF KARTI
+   ========================================================================== */
+.route-infographic-card {
+  background: #faf6ed;
+  border: 1.5px solid rgba(0, 155, 119, 0.25);
+  border-radius: 20px;
+  padding: 16px;
+  margin: 24px 0 36px 0;
+  box-shadow: 0 12px 32px rgba(0, 35, 102, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.route-infographic-card svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+}
+
+.route-infographic-caption {
+  text-align: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4a5752;
+  margin-top: 12px;
+  letter-spacing: 0.03em;
+}
+
+.single-photo-card {
+  width: 100%;
+  margin: 20px 0 32px 0;
+  background: var(--white, #ffffff);
+  border: 1.5px solid rgba(0, 155, 119, 0.2);
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: 0 8px 24px rgba(0, 35, 102, 0.06);
+}
+
+.single-photo-card img {
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+.single-photo-card figcaption {
+  padding: 10px 6px 2px 6px;
+  font-family: 'Noto Serif TR', serif;
+  font-size: 13px;
+  color: var(--ink-soft, #3a4742);
+  text-align: center;
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   G. FOTOĞRAF SLAYT / KARUSEL BİLEŞENİ
+   ========================================================================== */
+.photo-slider-wrapper {
+  position: relative;
+  width: 100%;
+  margin: 20px 0 36px 0;
+  background: var(--white, #ffffff);
+  border: 1.5px solid rgba(0, 155, 119, 0.22);
+  border-radius: 18px;
+  padding: 12px;
+  box-shadow: 0 10px 28px rgba(0, 35, 102, 0.07);
+}
+
+.slider-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 480px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #101916;
+  touch-action: pan-y;
+}
+
+.slider-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.42s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.slide-item {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0d1613;
+}
+
+.slide-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Dikey (Portrait) Fotoğraflar İçin Bulanık Arka Planlı Kırpmasız Görünüm */
+.slide-item.portrait-slide {
+  position: relative;
+  overflow: hidden;
+  background: #0d1613;
+}
+
+.slide-item.portrait-slide::before {
+  content: "";
+  position: absolute;
+  inset: -16px;
+  background-image: var(--bg-img);
+  background-size: cover;
+  background-position: center;
+  filter: blur(18px) brightness(0.45);
+  z-index: 1;
+}
+
+.slide-item.portrait-slide img {
+  position: relative;
+  z-index: 2;
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.slide-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(0, 155, 119, 0.92);
+  color: #ffffff;
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 14px;
+  backdrop-filter: blur(4px);
+  z-index: 3;
+}
+
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 35, 102, 0.8);
+  color: #ffffff;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: all 0.2s ease;
+}
+
+.slider-btn:hover {
+  background: var(--emerald, #009B77);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.slider-btn.prev { left: 14px; }
+.slider-btn.next { right: 14px; }
+
+.slider-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 6px 2px 6px;
+  gap: 12px;
+}
+
+.slider-caption {
+  font-family: 'Noto Serif TR', serif;
+  font-size: 13px;
+  color: #2f3d38;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.slider-counter {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--emerald, #009B77);
+  background: rgba(0, 155, 119, 0.1);
+  padding: 4px 10px;
+  border-radius: 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   H. ÖZEL KİŞİ / YAN BİLGİ KARTI
+   ========================================================================== */
+.special-person-box {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 20px;
+  background: linear-gradient(135deg, #faf8f5 0%, #f2f7f5 100%);
+  border-left: 5px solid var(--emerald, #009B77);
+  border-top: 1px solid rgba(0, 155, 119, 0.2);
+  border-right: 1px solid rgba(0, 155, 119, 0.2);
+  border-bottom: 1px solid rgba(0, 155, 119, 0.2);
+  border-radius: 16px;
+  padding: 18px;
+  margin: 24px 0;
+  box-shadow: 0 8px 22px rgba(0, 35, 102, 0.06);
+}
+
+.special-person-media img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 12px;
+  border: 2px solid rgba(0, 155, 119, 0.3);
+  display: block;
+}
+
+.special-person-content h4 {
+  font-family: 'Amiri', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--btn-icon, #002366);
+  margin: 0 0 6px 0;
+}
+
+.special-person-badge {
+  display: inline-block;
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--emerald, #009B77);
+  background: rgba(0, 155, 119, 0.12);
+  padding: 3px 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.special-person-content p {
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 0 0 8px 0;
+  color: #24302c;
+}
+
+/* ==========================================================================
+   I. ETİKET (HASHTAG) HAP SİSTEMİ
+   ========================================================================== */
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 32px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(0, 155, 119, 0.15);
+}
+
+.tags-container span {
+  display: inline-block;
+  background: rgba(0, 155, 119, 0.08);
+  color: var(--emerald-mid, #008263);
+  border: 1px solid rgba(0, 155, 119, 0.18);
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 13px;
+  border-radius: 50px;
+  transition: all 0.2s ease;
+}
+
+.tags-container span:hover {
+  background: var(--emerald, #009B77);
+  color: #ffffff;
+  border-color: var(--emerald, #009B77);
+}
+
+/* ==========================================================================
+   J. SAĞ SIDEBAR: PROGRAM BİLGİLERİ KARTI
+   ========================================================================== */
+.event-sidebar {
+  position: sticky;
+  top: 95px;
+  background: var(--white, #ffffff);
+  border: var(--islamic-border, 1.5px solid rgba(0, 155, 119, 0.2));
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--thuluth-shadow, 0 12px 35px rgba(0, 35, 102, 0.05));
+}
+
+.sidebar-card-title {
+  font-family: 'Amiri', serif;
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--btn-icon, #002366);
+  margin: 0 0 18px 0;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid rgba(0, 155, 119, 0.15);
+}
+
+.sidebar-info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(0, 155, 119, 0.08);
+}
+
+.sidebar-info-row:last-of-type {
+  border-bottom: none;
+  margin-bottom: 8px;
+}
+
+.info-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(0, 155, 119, 0.08);
+  color: var(--emerald, #009B77);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.info-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.info-text label,
+.info-text > span:first-child {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted, #788a84);
+}
+
+.info-text strong {
+  font-family: 'Noto Serif TR', serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink, #111a16);
+  line-height: 1.4;
+}
+
+.sidebar-category-badge {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 2px;
+  background: rgba(0, 35, 102, 0.08);
+  color: var(--btn-icon, #002366);
+  border: 1px solid rgba(0, 35, 102, 0.16);
+  font-family: 'Syne', sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.event-sidebar .btn-primary {
+  width: 100%;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+/* ==========================================================================
+   K. RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+@media (max-width: 992px) {
+  .event-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .event-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .events-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .route-infographic-card {
+    padding: 10px;
+    border-radius: 14px;
+  }
+
+  .photo-slider-wrapper,
+  .single-photo-card {
+    padding: 8px;
+    border-radius: 14px;
+  }
+
+  .slider-viewport {
+    aspect-ratio: 4 / 3;
+    max-height: 360px;
+    border-radius: 10px;
+  }
+
+  .single-photo-card img {
+    max-height: none;
+    object-fit: contain;
+  }
+
+  .slider-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 12px;
+  }
+
+  .slider-btn.prev { left: 8px; }
+  .slider-btn.next { right: 8px; }
+
+  .slide-tag {
+    top: 8px;
+    left: 8px;
+    font-size: 10px;
+    padding: 3px 9px;
+  }
+
+  .slider-footer-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 8px 4px 2px 4px;
+  }
+
+  .slider-caption {
+    font-size: 12px;
+  }
+
+  .slider-counter {
+    align-self: flex-end;
+    font-size: 11px;
+  }
+
+  .special-person-box {
+    grid-template-columns: 1fr;
+    padding: 14px;
+    gap: 14px;
+  }
+
+  .special-person-media img {
+    width: 100%;
+    height: auto;
+    max-height: 380px;
+    object-fit: contain;
+    background: #faf8f5;
+  }
+}
+
+@media (max-width: 480px) {
+  .slider-viewport {
+    aspect-ratio: 1 / 1;
+    max-height: 340px;
+  }
+}

@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light only">
+  <meta name="description" content="Siyer-i Nebî 1–2. Kur final sınavını geçen kullanıcılar için dijital sertifika sayfası; A4 yatay yazdırma ve PNG indirme desteği.">
+  <title>Başarı Sertifikası | Siyer-i Nebî | BTÜ Geçerken Kurslar</title>
+
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=Noto+Serif+TR:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="/assets/css/navbar.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=1.4">
+  <link rel="stylesheet" href="/assets/css/kurslar.css">
+  <link rel="stylesheet" href="/assets/css/footer.css">
+
+  <style>
+    .cert-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .cert-toolbar {
+      background: #ffffff;
+      border: 1.5px solid var(--k-border);
+      border-radius: 18px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(0, 35, 102, 0.05);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .cert-name-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 300px;
+    }
+    .cert-name-box label {
+      font-family: 'Syne', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--k-navy);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .cert-name-input {
+      flex: 1 1 200px;
+      border: 1.5px solid var(--k-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: 'Noto Serif TR', serif;
+      font-size: 14.5px;
+      color: var(--k-ink);
+      background: var(--k-cream);
+      outline: none;
+    }
+    .cert-name-input:focus {
+      border-color: var(--k-green);
+      background: #ffffff;
+    }
+    .cert-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .k-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .k-btn:hover { transform: translateY(-2px); }
+    .k-btn-green { background: var(--k-green); color: #ffffff; }
+    .k-btn-green:hover { background: var(--k-navy); }
+    .k-btn-navy { background: var(--k-navy); color: #ffffff; }
+    .k-btn-navy:hover { background: var(--k-green-dark); }
+
+    .cert-lock-card {
+      background: #ffffff;
+      border: 1.5px solid var(--k-border);
+      border-radius: 20px;
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 35, 102, 0.05);
+    }
+    .cert-lock-card h2 {
+      font-family: 'Amiri', serif;
+      font-size: 30px;
+      color: var(--k-navy);
+      margin: 0 0 10px;
+    }
+    .cert-lock-card p {
+      font-family: 'Noto Serif TR', serif;
+      font-size: 15px;
+      color: var(--k-muted);
+      margin: 0 0 22px;
+    }
+
+    .cert-frame-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+    .cert-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 1000px;
+      aspect-ratio: 297 / 210;
+      margin: 0 auto;
+      background: #faf8f5;
+      border: 2px solid #002366;
+      border-radius: 14px;
+      padding: 22px;
+      box-sizing: border-box;
+      box-shadow: 0 18px 45px rgba(0, 35, 102, 0.12);
+      overflow: hidden;
+    }
+    .cert-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border: 1.5px solid rgba(0, 155, 119, 0.55);
+      border-radius: 8px;
+      padding: 34px 48px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(0, 155, 119, 0.08), transparent 36%),
+        radial-gradient(circle at 100% 100%, rgba(0, 35, 102, 0.08), transparent 38%),
+        #faf8f5;
+    }
+    .cert-corner {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-color: #009B77;
+      border-style: solid;
+    }
+    .cert-corner.tl { top: 10px; left: 10px; border-width: 3px 0 0 3px; }
+    .cert-corner.tr { top: 10px; right: 10px; border-width: 3px 3px 0 0; }
+    .cert-corner.bl { bottom: 10px; left: 10px; border-width: 0 0 3px 3px; }
+    .cert-corner.br { bottom: 10px; right: 10px; border-width: 0 3px 3px 0; }
+
+    .cert-header { text-align: center; }
+    .cert-org {
+      font-family: 'Syne', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #009B77;
+      margin-bottom: 6px;
+    }
+    .cert-heading {
+      font-family: 'Amiri', serif;
+      font-size: clamp(32px, 4.2vw, 48px);
+      font-weight: 700;
+      color: #002366;
+      line-height: 1.15;
+      margin: 0;
+    }
+    .cert-divider {
+      width: 140px;
+      height: 2px;
+      margin: 12px auto 0;
+      background: linear-gradient(90deg, transparent, #009B77, #40E0D0, #009B77, transparent);
+    }
+
+    .cert-body {
+      text-align: center;
+      margin: auto 0;
+    }
+    .cert-lead {
+      font-family: 'Noto Serif TR', serif;
+      font-size: 15px;
+      color: #46544f;
+      margin: 0 0 10px;
+    }
+    .cert-recipient {
+      font-family: 'Amiri', serif;
+      font-size: clamp(34px, 4.6vw, 54px);
+      font-weight: 700;
+      color: #002366;
+      border-bottom: 1.5px dashed rgba(0, 35, 102, 0.35);
+      display: inline-block;
+      padding: 0 28px 4px;
+      margin: 0 0 14px;
+      line-height: 1.2;
+    }
+    .cert-desc {
+      max-width: 680px;
+      margin: 0 auto;
+      font-family: 'Noto Serif TR', serif;
+      font-size: 15px;
+      line-height: 1.75;
+      color: #1f2b27;
+    }
+
+    .cert-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(0, 35, 102, 0.14);
+    }
+    .cert-meta-col {
+      font-family: 'Syne', sans-serif;
+      font-size: 11.5px;
+      color: #002366;
+      line-height: 1.65;
+    }
+    .cert-meta-col span {
+      color: #46544f;
+      font-weight: 600;
+    }
+    .cert-seal {
+      text-align: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #009B77;
+      border: 2px solid #009B77;
+      border-radius: 999px;
+      padding: 10px 18px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(0, 155, 119, 0.06);
+    }
+
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+    @media print {
+      header,
+      footer,
+      .kurslar-hero,
+      .cert-toolbar,
+      .cert-lock-card {
+        display: none !important;
+      }
+      body {
+        background: #faf8f5 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .kurslar-main {
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .cert-shell,
+      .cert-frame-wrap {
+        max-width: none !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+      .cert-sheet {
+        width: 297mm !important;
+        height: 210mm !important;
+        max-width: none !important;
+        aspect-ratio: auto !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body data-course-slug="siyer-i-nebi">
+
+<header class="custom-navbar" id="navbar-placeholder"></header>
+
+<section class="kurslar-hero">
+  <div class="kurslar-hero-inner">
+    <div class="kurslar-breadcrumb">
+      <a href="/index.html">Ana Sayfa</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i>
+      <a href="/kurslar/index.html">Kurslar</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i>
+      <a href="/kurslar/siyer-i-nebi/index.html">Siyer-i Nebî</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i>
+      <span>Sertifika</span>
+    </div>
+    <div><span class="kurslar-label">DİJİTAL BAŞARI BELGESİ • A4 YATAY</span></div>
+    <h1 class="kurslar-title">Siyer-i Nebî <em>Sertifikası</em></h1>
+    <p class="kurslar-desc">
+      2 kur / 26 üniteyi tamamlayıp final sınavını geçen katılımcılar için hazırlanan sertifika. Adını güncelleyebilir, A4 yatay PDF olarak yazdırabilir veya PNG indirebilirsin.
+    </p>
+  </div>
+</section>
+
+<main class="kurslar-main">
+  <div class="cert-shell">
+
+    <section class="cert-lock-card" id="certLockCard" style="display:none;">
+      <i class="fa-solid fa-certificate" style="font-size:36px;color:var(--k-muted);margin-bottom:12px;"></i>
+      <h2>Sertifika Henüz Oluşturulmadı</h2>
+      <p>Sertifikanı görüntülemek için 2 kurdaki tüm üniteleri bitirmeli ve 20 soruluk final sınavında en az 14 doğru (%70) almalısın.</p>
+      <a href="/kurslar/siyer-i-nebi/final-sinavi.html" class="k-btn k-btn-green">
+        <i class="fa-solid fa-file-pen"></i> Final Sınavına Git
+      </a>
+    </section>
+
+    <div id="certWorkspace" style="display:none;">
+      <div class="cert-toolbar">
+        <div class="cert-name-box">
+          <label for="holderInput"><i class="fa-solid fa-user-pen"></i> Sertifika Adı</label>
+          <input type="text" id="holderInput" class="cert-name-input" maxlength="80" placeholder="Ad Soyad giriniz...">
+        </div>
+        <div class="cert-actions">
+          <button type="button" id="printPdfBtn" class="k-btn k-btn-navy">
+            <i class="fa-solid fa-print"></i> A4 Yatay Yazdır / PDF
+          </button>
+          <button type="button" id="downloadPngBtn" class="k-btn k-btn-green">
+            <i class="fa-solid fa-download"></i> PNG İndir
+          </button>
+        </div>
+      </div>
+
+      <div class="cert-frame-wrap">
+        <article class="cert-sheet" id="certSheet">
+          <div class="cert-inner">
+            <span class="cert-corner tl"></span>
+            <span class="cert-corner tr"></span>
+            <span class="cert-corner bl"></span>
+            <span class="cert-corner br"></span>
+
+            <header class="cert-header">
+              <div class="cert-org">BTÜ Geçerken Topluluğu • Eğitim & Kurslar</div>
+              <h2 class="cert-heading">Başarı Sertifikası</h2>
+              <div class="cert-divider"></div>
+            </header>
+
+            <div class="cert-body">
+              <p class="cert-lead">Bu sertifika,</p>
+              <div class="cert-recipient" id="certRecipient">Katılımcı</div>
+              <p class="cert-desc">
+                <strong>Siyer-i Nebî</strong> programının 1–2. kurlarındaki 26 ünitenin tamamını başarıyla tamamlamış ve 20 soruluk final sınavında <strong id="certScoreText">0/20 (%0)</strong> puan alarak bu belgeyi almaya hak kazanmıştır.
+              </p>
+            </div>
+
+            <footer class="cert-footer">
+              <div class="cert-meta-col">
+                <div>Tarih: <span id="certDate">-</span></div>
+                <div>Doğrulama Kodu: <span id="certCode">-</span></div>
+              </div>
+              <div class="cert-seal">
+                <i class="fa-solid fa-shield-check"></i> Onaylı Dijital Kayıt
+              </div>
+              <div class="cert-meta-col" style="text-align:right;">
+                <div>BTÜ Geçerken Kurslar</div>
+                <span>btugecerken.com</span>
+              </div>
+            </footer>
+          </div>
+        </article>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer" id="footer-placeholder"></footer>
+
+<script src="/assets/js/navbar.js"></script>
+<script src="/assets/js/footer.js"></script>
+<script src="/assets/js/script.js"></script>
+<script src="/assets/js/kurslar.js"></script>
+
+<script>
+  const COURSE_SLUG = "siyer-i-nebi";
+  const CERT_STORAGE_KEY = "btu_siyer_i_nebi_cert_v1";
+
+  function getSupabaseClient() {
+    if (window.BTUSupabase) return window.BTUSupabase;
+    if (window.supabaseClient) return window.supabaseClient;
+    if (window.BTUTracker && window.BTUTracker.supabase) return window.BTUTracker.supabase;
+    return null;
+  }
+
+  function escapeXml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&apos;");
+  }
+
+  function downloadCertificatePng(data) {
+    const w = 1754;
+    const h = 1240;
+    const holder = escapeXml(data.holderName || "Katılımcı");
+    const scoreLine = `${data.score}/${data.total} (%${data.percent})`;
+    const dateStr = new Date(data.issuedAt || Date.now()).toLocaleDateString("tr-TR", {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+    const codeStr = escapeXml(data.code || "BTU-SN-2026");
+
+    const svg = [
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">`,
+      `<defs>`,
+      `<linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">`,
+      `<stop offset="0%" stop-color="#009B77"/>`,
+      `<stop offset="50%" stop-color="#40E0D0"/>`,
+      `<stop offset="100%" stop-color="#009B77"/>`,
+      `</linearGradient>`,
+      `</defs>`,
+      `<rect x="0" y="0" width="${w}" height="${h}" fill="#faf8f5"/>`,
+      `<rect x="34" y="34" width="${w - 68}" height="${h - 68}" rx="18" fill="none" stroke="#002366" stroke-width="5"/>`,
+      `<rect x="58" y="58" width="${w - 116}" height="${h - 116}" rx="12" fill="none" stroke="#009B77" stroke-width="3" stroke-opacity="0.65"/>`,
+      `<text x="${w / 2}" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="6" fill="#009B77">BTÜ GEÇERKEN TOPLULUĞU • KURSLAR</text>`,
+      `<text x="${w / 2}" y="275" text-anchor="middle" font-family="Georgia, serif" font-size="84" font-weight="700" fill="#002366">Başarı Sertifikası</text>`,
+      `<rect x="${w / 2 - 140}" y="315" width="280" height="5" fill="url(#accent)"/>`,
+      `<text x="${w / 2}" y="455" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#46544f">Bu sertifika,</text>`,
+      `<text x="${w / 2}" y="575" text-anchor="middle" font-family="Georgia, serif" font-size="86" font-weight="700" fill="#002366">${holder}</text>`,
+      `<line x1="410" y1="615" x2="${w - 410}" y2="615" stroke="#002366" stroke-width="2" stroke-dasharray="10 10" stroke-opacity="0.45"/>`,
+      `<text x="${w / 2}" y="715" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#1f2b27">Siyer-i Nebî programının 1–2. kurlarındaki 26 ünitesini tamamlayıp</text>`,
+      `<text x="${w / 2}" y="762" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#1f2b27">final sınavında ${escapeXml(scoreLine)} başarı elde ettiği için düzenlenmiştir.</text>`,
+      `<line x1="120" y1="1015" x2="${w - 120}" y2="1015" stroke="#002366" stroke-width="2" stroke-opacity="0.2"/>`,
+      `<text x="130" y="1075" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#002366">Tarih: ${escapeXml(dateStr)}</text>`,
+      `<text x="130" y="1118" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#002366">Kod: ${codeStr}</text>`,
+      `<rect x="${w / 2 - 190}" y="1045" width="380" height="74" rx="37" fill="#009B77" fill-opacity="0.1" stroke="#009B77" stroke-width="3"/>`,
+      `<text x="${w / 2}" y="1091" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="3" fill="#009B77">ONAYLI DİJİTAL KAYIT</text>`,
+      `<text x="${w - 130}" y="1075" text-anchor="end" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#002366">BTÜ Geçerken Kurslar</text>`,
+      `<text x="${w - 130}" y="1118" text-anchor="end" font-family="Arial, sans-serif" font-size="22" fill="#46544f">btugecerken.com</text>`,
+      `</svg>`
+    ].join("");
+
+    const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0);
+      URL.revokeObjectURL(url);
+
+      const pngUrl = canvas.toDataURL("image/png");
+      const link = document.createElement("a");
+      link.download = `siyer-i-nebi-sertifika-${codeStr}.png`;
+      link.href = pngUrl;
+      link.click();
+    };
+    img.src = url;
+  }
+
+  async function verifyCertificateViaRpc(code) {
+    const sb = getSupabaseClient();
+    if (!sb || !code) return null;
+
+    const { data, error } = await sb.rpc("verify_course_certificate", {
+      p_cert_code: code.trim().toUpperCase()
+    });
+
+    if (error || !Array.isArray(data) || data.length === 0) return null;
+    const row = data[0];
+    if (!row || !row.valid || Number(row.score) < 14) return null;
+
+    return {
+      course: row.course_title || "Siyer-i Nebî (1–2. Kur)",
+      score: Number(row.score),
+      total: Number(row.total_questions || 20),
+      percent: Number(row.percent || Math.round((row.score / 20) * 100)),
+      code: row.cert_code,
+      holderName: row.holder_name || "Katılımcı",
+      issuedAt: row.issued_at || new Date().toISOString(),
+      verifiedOnServer: true
+    };
+  }
+
+  async function updateHolderNameInSupabase(certCode, newHolderName, user) {
+    const sb = getSupabaseClient();
+    if (!sb || !user || !user.id || !certCode) return;
+
+    await sb
+      .from("course_certificates")
+      .update({ holder_name: newHolderName })
+      .eq("user_id", user.id)
+      .eq("course_slug", COURSE_SLUG)
+      .eq("cert_code", certCode);
+  }
+
+  document.addEventListener("DOMContentLoaded", async () => {
+    const lockCard = document.getElementById("certLockCard");
+    const workspace = document.getElementById("certWorkspace");
+    const queryCode = new URLSearchParams(window.location.search).get("kod");
+
+    let localCert = null;
+    try {
+      localCert = JSON.parse(localStorage.getItem(CERT_STORAGE_KEY) || "null");
+    } catch (_) {
+      localCert = null;
+    }
+
+    const codeToVerify = queryCode || (localCert && localCert.code) || "";
+    let certData = await verifyCertificateViaRpc(codeToVerify);
+
+    if (!certData && localCert && Number(localCert.score) >= 14) {
+      if (!queryCode || queryCode === localCert.code) {
+        certData = localCert;
+      }
+    }
+
+    const isAdmin = typeof window.isBTUGhostAdmin === "function"
+      ? await window.isBTUGhostAdmin()
+      : false;
+
+    if (!certData && !isAdmin) {
+      lockCard.style.display = "block";
+      return;
+    }
+
+    const user = window.BTUGetUser ? await window.BTUGetUser() : null;
+    if (!certData && isAdmin) {
+      certData = {
+        course: "Siyer-i Nebî (1–2. Kur)",
+        score: 20,
+        total: 20,
+        percent: 100,
+        code: "BTU-SN-" + new Date().getFullYear() + "-ADMIN",
+        holderName: (user && (user.display_name || user.full_name || user.username)) || "Yusuf Sirek",
+        issuedAt: new Date().toISOString(),
+        isAdminPreview: true
+      };
+    }
+
+    workspace.style.display = "block";
+
+    const defaultName =
+      certData.holderName ||
+      (user && (user.display_name || user.full_name || user.username)) ||
+      "Katılımcı";
+
+    const holderInput = document.getElementById("holderInput");
+    const recipientEl = document.getElementById("certRecipient");
+    const scoreEl = document.getElementById("certScoreText");
+    const dateEl = document.getElementById("certDate");
+    const codeEl = document.getElementById("certCode");
+
+    holderInput.value = defaultName;
+    recipientEl.textContent = defaultName;
+    scoreEl.textContent = `${certData.score}/${certData.total} (%${certData.percent})`;
+    dateEl.textContent = new Date(certData.issuedAt || Date.now()).toLocaleDateString("tr-TR", {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+    codeEl.textContent = certData.verifiedOnServer
+      ? `${certData.code} • Doğrulandı`
+      : certData.isAdminPreview
+        ? `${certData.code} • Admin Önizleme`
+        : certData.code;
+
+    let saveTimer = null;
+    holderInput.addEventListener("input", () => {
+      const val = holderInput.value.trim() || "Katılımcı";
+      recipientEl.textContent = val;
+      certData.holderName = val;
+      if (!certData.isAdminPreview) {
+        localStorage.setItem(CERT_STORAGE_KEY, JSON.stringify(certData));
+      }
+
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        if (!certData.isAdminPreview) {
+          updateHolderNameInSupabase(certData.code, val, user);
+        }
+      }, 450);
+    });
+
+    document.getElementById("printPdfBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    document.getElementById("downloadPngBtn").addEventListener("click", () => {
+      downloadCertificatePng(certData);
+    });
+  });
+</script>
+</body>
+</html>

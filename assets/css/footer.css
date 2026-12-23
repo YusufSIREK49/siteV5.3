@@ -1,0 +1,262 @@
+/* ==========================================================================
+   BTÜ GEÇERKEN - MERKEZİ FOOTER STİLLERİ
+   ========================================================================== */
+.site-footer {
+  background: linear-gradient(180deg, #0d2b1d 0%, #081c13 100%) !important;
+  color: #d1d5db !important;
+  border-top: 3px solid #c5a059 !important;
+  padding: 60px 20px 0 20px !important;
+  position: relative;
+  z-index: 2;
+  font-family: 'Syne', sans-serif;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.footer-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr;
+  gap: 50px;
+  padding-bottom: 50px;
+}
+
+/* Sütun 1: Marka */
+.footer-brand .f-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.footer-brand .f-logo img {
+  height: 42px;
+  width: auto;
+}
+
+.footer-brand h3 {
+  font-family: 'Amiri', serif;
+  color: #c5a059;
+  font-size: 26px;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.footer-brand .f-desc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 16px;
+  max-width: 380px;
+}
+
+.footer-brand .f-motto {
+  font-family: 'Amiri', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: #c5a059;
+  opacity: 0.9;
+}
+
+/* Sütun Başlıkları */
+.f-title {
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #ffffff;
+  margin-bottom: 22px;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+.f-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 32px;
+  height: 2px;
+  background: #c5a059;
+}
+
+/* Sütun 2: Linkler */
+.f-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.f-links li {
+  margin-bottom: 12px;
+}
+
+.f-links a {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.f-links a:hover {
+  color: #c5a059;
+  transform: translateX(4px);
+}
+
+.f-links a.docs-highlight-link {
+  color: #40E0D0 !important;
+  font-weight: 700;
+}
+
+.f-links a.docs-highlight-link:hover {
+  color: #ffffff !important;
+}
+
+/* Sütun 3: İletişim & Aksiyonlar */
+.f-contact-info {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.f-contact-info i {
+  color: #c5a059;
+  width: 16px;
+}
+
+.f-contact-info a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+}
+
+.f-contact-info a:hover {
+  color: #c5a059;
+}
+
+.f-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.f-btn-join {
+  background: #c5a059;
+  color: #0d2b1d !important;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.f-btn-join:hover {
+  background: #dfb76c;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
+}
+
+.f-btn-team {
+  background: #009B77;
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  border: 1px solid rgba(64, 224, 208, 0.35);
+  transition: all 0.25s ease;
+}
+
+.f-btn-team:hover {
+  background: #00b389;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 155, 119, 0.35);
+}
+
+.f-social-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+}
+
+.f-social-btn:hover {
+  background: #c5a059;
+  color: #0d2b1d;
+  border-color: #c5a059;
+}
+
+/* Alt Telif Barı */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 22px 0;
+  margin-top: 20px;
+}
+
+.footer-bottom-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.5);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.f-legal-links {
+  display: flex;
+  gap: 20px;
+}
+
+.f-legal-links a {
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.f-legal-links a:hover {
+  color: #c5a059;
+}
+
+/* Mobil Duyarlılık */
+@media (max-width: 860px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+  .footer-bottom-inner {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+  }
+}

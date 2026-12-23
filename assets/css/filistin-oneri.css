@@ -1,0 +1,710 @@
+/* ==========================================================================
+   FİLİSTİN HAFIZA SEÇKİSİ — SADE NETFLIX MİZANPAJ + BTÜ GEÇERKEN PALETİ
+   ========================================================================== */
+
+body {
+  background-color: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+  padding-top: 74px;
+}
+
+/* ═══ 1. HERO BILLBOARD (EDİTÖRÜN ÖNE ÇIKARDIĞI ESER) ═══ */
+.netflix-hero {
+  position: relative;
+  min-height: 440px;
+  max-height: 620px;
+  display: flex;
+  align-items: flex-end;
+  padding: 48px 5% 44px;
+  box-sizing: border-box;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--white);
+  border-bottom: 1px solid rgba(0, 155, 119, 0.15);
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(250, 248, 245, 0.98) 0%,
+    rgba(250, 248, 245, 0.88) 48%,
+    rgba(250, 248, 245, 0.25) 100%
+  );
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+}
+
+.hero-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--btn-icon);
+  color: var(--white);
+  border: 1px solid var(--gold);
+  padding: 5px 13px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  font-family: 'Syne', sans-serif;
+}
+
+.hero-title {
+  font-family: 'Amiri', serif;
+  font-size: clamp(2.1rem, 4vw, 3.3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 10px;
+  color: var(--btn-icon);
+}
+
+.hero-meta-line {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--emerald-mid);
+  margin-bottom: 12px;
+}
+
+.hero-desc {
+  font-family: 'Noto Serif TR', serif;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  margin-bottom: 22px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.nfx-btn-play {
+  background-color: var(--emerald);
+  color: var(--white);
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 11px 24px;
+  border-radius: 50px;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.nfx-btn-play:hover {
+  background-color: var(--btn-icon);
+  transform: translateY(-2px);
+}
+
+.nfx-btn-info {
+  background-color: var(--white);
+  color: var(--btn-icon);
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 10px 22px;
+  border-radius: 50px;
+  border: 1.5px solid rgba(0, 35, 102, 0.2);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nfx-btn-info:hover {
+  border-color: var(--emerald);
+  color: var(--emerald-mid);
+}
+
+/* ═══ 2. SUB-NAV & FİLTRELER ═══ */
+.tv-subnav {
+  padding: 14px 5%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: 74px;
+  z-index: 20;
+  background: rgba(250, 248, 245, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 155, 119, 0.14);
+}
+
+.category-pills {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.category-pills::-webkit-scrollbar { display: none; }
+
+.pill-btn {
+  background: var(--white);
+  border: 1px solid rgba(0, 155, 119, 0.2);
+  color: var(--ink-soft);
+  padding: 7px 15px;
+  border-radius: 50px;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.pill-btn:hover,
+.pill-btn.active {
+  background: var(--emerald);
+  color: var(--white);
+  border-color: var(--emerald);
+}
+
+.tv-subnav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.tv-search-box {
+  position: relative;
+  flex: 1;
+  max-width: 280px;
+}
+
+.tv-search-box input {
+  width: 100%;
+  background: var(--white);
+  border: 1px solid rgba(0, 155, 119, 0.24);
+  padding: 8px 14px 8px 36px;
+  border-radius: 50px;
+  color: var(--ink);
+  font-family: 'Noto Serif TR', serif;
+  outline: none;
+  font-size: 0.85rem;
+  box-sizing: border-box;
+}
+
+.tv-search-box input:focus {
+  border-color: var(--emerald);
+}
+
+.tv-search-box i {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* ═══ 3. NETFLIX ŞERİT LİSTELERİ (KİTAPLAR, BELGESELLER, FİLMLER, DİZİLER) ═══ */
+.content-area {
+  padding: 26px 5% 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.nfx-row-title {
+  font-family: 'Amiri', serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--btn-icon);
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nfx-row-title::before {
+  content: '';
+  width: 4px;
+  height: 20px;
+  background: var(--emerald);
+  border-radius: 2px;
+}
+
+.nfx-cards-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 8px 2px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 155, 119, 0.3) transparent;
+}
+
+.nfx-cards-track::-webkit-scrollbar { height: 6px; }
+.nfx-cards-track::-webkit-scrollbar-thumb {
+  background: rgba(0, 155, 119, 0.25);
+  border-radius: 3px;
+}
+
+.grid-view-track {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+  overflow-x: visible;
+}
+
+/* ═══ 4. ESER KARTI ═══ */
+.nfx-card {
+  flex: 0 0 265px;
+  height: 165px;
+  background: var(--white);
+  border-radius: 14px;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  border: var(--islamic-border);
+  box-shadow: var(--thuluth-shadow);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.grid-view-track .nfx-card {
+  flex: auto;
+  height: 175px;
+}
+
+.nfx-card:hover {
+  transform: translateY(-5px) scale(1.03);
+  z-index: 10;
+  box-shadow: 0 14px 30px rgba(0, 35, 102, 0.14);
+  border-color: var(--gold);
+}
+
+.nfx-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Kapak görseli yoksa sade kurumsal arka plan */
+.nfx-card-fallback {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--cream) 0%, rgba(0, 155, 119, 0.15) 100%);
+}
+
+.nfx-card-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(250, 248, 245, 0.94) 68%,
+    var(--white) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 14px;
+}
+
+/* Görselli kartlarda alttaki yazının okunması için koyu-gece mavisi degrade */
+.nfx-card.has-img .nfx-card-overlay {
+  background: linear-gradient(180deg, transparent 25%, rgba(0, 24, 58, 0.92) 100%);
+}
+
+.nfx-card-top {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.nfx-card-tag {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: var(--emerald);
+  color: var(--white);
+  padding: 3px 8px;
+  border-radius: 50px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nfx-card-stats {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--btn-icon);
+  padding: 2px 8px;
+  border-radius: 50px;
+  white-space: nowrap;
+}
+
+.nfx-card-name {
+  font-family: 'Amiri', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--btn-icon);
+  line-height: 1.2;
+  margin-bottom: 3px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.nfx-card.has-img .nfx-card-name {
+  color: var(--white);
+}
+
+.nfx-card-sub {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--emerald-mid);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nfx-card.has-img .nfx-card-sub {
+  color: #40E0D0;
+}
+
+/* Eksik Parça Davet Kartı */
+.nfx-ghost-card {
+  flex: 0 0 240px;
+  height: 165px;
+  border-radius: 14px;
+  border: 2px dashed rgba(0, 155, 119, 0.35);
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  cursor: pointer;
+  color: var(--btn-icon);
+  font-family: 'Syne', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.nfx-ghost-card:hover {
+  border-color: var(--emerald);
+  background: rgba(0, 155, 119, 0.05);
+}
+
+/* ═══ 5. DETAY, FRAGMAN, BEĞENİ & YORUM MODALI ═══ */
+.video-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 26, 22, 0.72);
+  backdrop-filter: blur(6px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.video-modal.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.video-modal-content {
+  width: 100%;
+  max-width: 760px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--white);
+  color: var(--ink);
+  border-radius: 18px;
+  box-shadow: 0 24px 55px rgba(0, 35, 102, 0.28);
+  position: relative;
+  border: 1.5px solid var(--gold);
+  box-sizing: border-box;
+}
+
+.modal-player-wrapper {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  background: #0b1613;
+}
+
+.modal-player-wrapper iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.modal-info {
+  padding: 22px 26px;
+}
+
+.modal-info h3 {
+  font-family: 'Amiri', serif;
+  font-size: 1.85rem;
+  margin: 0 0 6px;
+  color: var(--btn-icon);
+}
+
+.modal-info p {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  margin: 12px 0 18px;
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--white);
+  color: var(--btn-icon);
+  border: 1px solid var(--gold);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* Modal İçi Beğeni & Yorum Alanı */
+.modal-interact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(0, 155, 119, 0.15);
+  border-bottom: 1px solid rgba(0, 155, 119, 0.15);
+  margin-bottom: 16px;
+}
+
+.interact-pill {
+  padding: 8px 15px;
+  border-radius: 50px;
+  border: 1px solid rgba(0, 155, 119, 0.25);
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Syne', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.interact-pill:hover {
+  border-color: var(--emerald);
+  background: rgba(0, 155, 119, 0.08);
+}
+
+.interact-pill.liked {
+  background: rgba(220, 38, 38, 0.1);
+  border-color: #dc2626;
+  color: #dc2626;
+}
+
+.comment-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.chip-btn {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 50px;
+  border: 1px solid rgba(0, 155, 119, 0.25);
+  background: var(--cream);
+  color: var(--emerald-mid);
+  cursor: pointer;
+}
+
+.comment-form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.comment-form-grid input {
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 155, 119, 0.25);
+  background: var(--cream);
+  font-family: 'Noto Serif TR', serif;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.comment-form-grid input:focus {
+  border-color: var(--emerald);
+  background: var(--white);
+}
+
+.comment-list-item {
+  background: var(--cream);
+  padding: 9px 12px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+}
+
+/* ═══ 6. ÖNERİ EKLEME MODALI ═══ */
+.oneri-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 26, 22, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.oneri-modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.oneri-modal-card {
+  background: var(--white);
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 18px;
+  border: 1.5px solid var(--emerald);
+  padding: 22px 24px;
+  box-sizing: border-box;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-group { margin-bottom: 12px; }
+.form-group label {
+  display: block;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 155, 119, 0.25);
+  background: var(--cream);
+  font-family: 'Noto Serif TR', serif;
+  font-size: 0.88rem;
+  box-sizing: border-box;
+}
+
+/* ═══ 7. MOBİL ERGONOMİ ═══ */
+@media (max-width: 768px) {
+  .netflix-hero {
+    min-height: 360px;
+    padding: 28px 5% 32px;
+  }
+
+  .tv-subnav {
+    position: static;
+  }
+
+  .tv-subnav-right {
+    width: 100%;
+  }
+
+  .tv-search-box {
+    max-width: none;
+  }
+
+  .nfx-card {
+    flex: 0 0 225px;
+    height: 150px;
+  }
+
+  .form-row-2 {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  body:has(#contentArea) .btu-page-ai-trigger-bar {
+    bottom: 18px;
+    right: 16px;
+    padding: 4px;
+    border-radius: 50%;
+  }
+  body:has(#contentArea) .btu-page-ai-trigger-bar .btn-trigger-chat { display: none; }
+  body:has(#contentArea) .btu-page-ai-trigger-bar .btn-trigger-sum {
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    justify-content: center;
+    font-size: 0;
+  }
+  body:has(#contentArea) .btu-page-ai-trigger-bar .btn-trigger-sum i { font-size: 17px; }
+}

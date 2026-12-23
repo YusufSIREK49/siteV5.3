@@ -1,0 +1,483 @@
+/* ==========================================================================
+   BTÜ GEÇERKEN - KURSLAR MODÜLÜ STİLLERİ
+   ========================================================================== */
+
+:root {
+  --k-cream: #faf8f5;
+  --k-green: #009B77;
+  --k-green-dark: #007d60;
+  --k-navy: #002366;
+  --k-turq: #40E0D0;
+  --k-ink: #111a16;
+  --k-muted: #5a6662;
+  --k-border: rgba(0, 155, 119, 0.2);
+}
+
+.kurslar-hero {
+  background: linear-gradient(135deg, #faf8f5 0%, rgba(0, 155, 119, 0.08) 100%);
+  padding: 110px 20px 56px;
+  border-bottom: 1px solid var(--k-border);
+  text-align: center;
+}
+
+.kurslar-hero-inner {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.kurslar-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--k-muted);
+  margin-bottom: 16px;
+}
+
+.kurslar-breadcrumb a {
+  color: var(--k-green);
+  text-decoration: none;
+}
+
+.kurslar-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.kurslar-label {
+  display: inline-block;
+  font-family: 'Syne', sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--k-green);
+  background: rgba(0, 155, 119, 0.1);
+  padding: 5px 14px;
+  border-radius: 50px;
+  margin-bottom: 14px;
+}
+
+.kurslar-title {
+  font-family: 'Amiri', serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 700;
+  color: var(--k-navy);
+  margin: 0 0 14px;
+  line-height: 1.2;
+}
+
+.kurslar-title em {
+  color: var(--k-green);
+  font-style: italic;
+}
+
+.kurslar-desc {
+  font-family: 'Noto Serif TR', serif;
+  font-size: 15.5px;
+  color: #36423d;
+  line-height: 1.7;
+  margin: 0 auto;
+  max-width: 680px;
+}
+
+/* Ana Konteyner */
+.kurslar-main {
+  background: var(--k-cream);
+  padding: 48px 20px 80px;
+  min-height: 50vh;
+}
+
+.kurslar-container {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* Kurs Kartları (Blog Kartı Stili) */
+.course-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 24px;
+}
+
+.course-card {
+  background: #ffffff;
+  border: 1.5px solid var(--k-border);
+  border-radius: 20px;
+  overflow: hidden;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  box-shadow: 0 8px 24px rgba(0, 35, 102, 0.05);
+}
+
+.course-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--k-green);
+  box-shadow: 0 16px 36px rgba(0, 35, 102, 0.1);
+}
+
+.course-card-cover {
+  height: 170px;
+  background: linear-gradient(135deg, var(--k-navy) 0%, var(--k-green) 100%);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  color: #ffffff;
+}
+
+.course-card-badge {
+  align-self: flex-start;
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(4px);
+  padding: 4px 11px;
+  border-radius: 50px;
+}
+
+.course-card-icon {
+  font-size: 40px;
+  color: var(--k-turq);
+  opacity: 0.92;
+}
+
+.course-card-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.course-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--k-green);
+  margin-bottom: 10px;
+}
+
+.course-card-title {
+  font-family: 'Amiri', serif;
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--k-navy);
+  margin: 0 0 10px;
+  line-height: 1.25;
+}
+
+.course-card-excerpt {
+  font-family: 'Noto Serif TR', serif;
+  font-size: 14px;
+  color: #3d4a45;
+  line-height: 1.65;
+  margin: 0 0 18px;
+  flex: 1;
+}
+
+.course-card-progress {
+  margin-bottom: 16px;
+}
+
+.cp-bar {
+  height: 8px;
+  background: rgba(0, 35, 102, 0.08);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.cp-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--k-green), var(--k-turq));
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+.cp-text {
+  font-family: 'Syne', sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--k-muted);
+}
+
+.course-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid rgba(0, 155, 119, 0.14);
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--k-navy);
+}
+
+.course-card:hover .course-card-footer {
+  color: var(--k-green);
+}
+
+.course-card-soon {
+  opacity: 0.72;
+  cursor: default;
+}
+
+.course-card-soon:hover {
+  transform: none;
+  border-color: var(--k-border);
+  box-shadow: 0 8px 24px rgba(0, 35, 102, 0.05);
+}
+
+/* Kur Akordiyon Listesi */
+.kur-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: #ffffff;
+  border: 1.5px solid var(--k-border);
+  border-radius: 16px;
+  padding: 18px 22px;
+  margin-bottom: 28px;
+}
+
+.kur-summary-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--k-navy);
+}
+
+.kur-summary-stats span i {
+  color: var(--k-green);
+  margin-right: 6px;
+}
+
+.kur-overall-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 220px;
+}
+
+.kur-overall-progress .cp-bar {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.kur-accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.kur-acc-item {
+  background: #ffffff;
+  border: 1.5px solid var(--k-border);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kur-acc-item[open] {
+  border-color: var(--k-green);
+  box-shadow: 0 12px 30px rgba(0, 35, 102, 0.07);
+}
+
+.kur-acc-trigger {
+  list-style: none;
+  padding: 20px 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  user-select: none;
+}
+
+.kur-acc-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.kur-acc-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+}
+
+.kur-badge {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--k-navy);
+  padding: 6px 13px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.kur-acc-item[open] .kur-badge {
+  background: var(--k-green);
+}
+
+.kur-acc-info h2 {
+  font-family: 'Amiri', serif;
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--k-navy);
+  margin: 0 0 2px;
+  line-height: 1.2;
+}
+
+.kur-acc-meta {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--k-muted);
+}
+
+.kur-acc-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.kur-pct-pill {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--k-green-dark);
+  background: rgba(0, 155, 119, 0.12);
+  padding: 4px 10px;
+  border-radius: 50px;
+}
+
+.kur-acc-arrow {
+  color: var(--k-navy);
+  font-size: 15px;
+  transition: transform 0.25s ease;
+}
+
+.kur-acc-item[open] .kur-acc-arrow {
+  transform: rotate(180deg);
+  color: var(--k-green);
+}
+
+.kur-acc-body {
+  padding: 4px 24px 24px;
+  border-top: 1px solid rgba(0, 155, 119, 0.12);
+}
+
+.kur-units-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.unit-card-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--k-cream);
+  border: 1px solid rgba(0, 155, 119, 0.2);
+  border-radius: 13px;
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--k-ink);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.unit-card-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--k-green);
+  background: #ffffff;
+}
+
+.unit-card-link.completed {
+  border-color: var(--k-green);
+  background: rgba(0, 155, 119, 0.06);
+}
+
+.unit-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.unit-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid rgba(0, 35, 102, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--k-navy);
+  flex-shrink: 0;
+}
+
+.unit-card-link.completed .unit-num {
+  background: var(--k-green);
+  border-color: var(--k-green);
+  color: #ffffff;
+}
+
+.unit-title {
+  font-family: 'Noto Serif TR', serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.unit-sub {
+  display: block;
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  color: var(--k-muted);
+  margin-top: 2px;
+}
+
+.unit-arrow {
+  color: var(--k-green);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .kur-acc-trigger {
+    padding: 16px;
+  }
+  .kur-acc-body {
+    padding: 4px 16px 18px;
+  }
+  .kur-acc-left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .kur-pct-pill {
+    display: none;
+  }
+}

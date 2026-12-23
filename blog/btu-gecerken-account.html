@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light only">
+    <title>BTÜ Geçerken Account: Statik Bir Siteden Merkezi Ekosisteme | BTÜ Geçerken Blog</title>
+    <meta name="description" content="BTÜ Geçerken'in backend'siz statik HTML/CSS/JS yapısından merkezi SSO hesap sistemine geçiş hikâyesi. Filistin Seçkisi'nde yaşanan beğeni ve yorum sorunları, Supabase altyapısı ve gelecek vizyonu.">
+    <meta name="keywords" content="BTÜ Geçerken Account, BTÜ Geçerken hesap sistemi, SSO, tek oturum açma, Supabase, Farabi AI, BTÜ Geçerken Lab, Dergilik, KVKK, BTÜ Geçerken Blog">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://btugecerken.com/blog/btu-gecerken-account">
+
+    <!-- Open Graph / Sosyal Medya -->
+    <meta property="og:title" content="BTÜ Geçerken Account: Statik Bir Siteden Merkezi Ekosisteme">
+    <meta property="og:description" content="Dağınık büyüyen statik ekosistemimizi neden merkezi bir hesap sistemiyle birleştirdik? Filistin Seçkisi tecrübesi, Supabase SSO ve gelecek vizyonu.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://btugecerken.com/blog/btu-gecerken-account">
+    <meta property="og:image" content="https://btugecerken.com/assets/images/btu-gecerken-account.png">
+
+    <link href="/favicon.ico" rel="icon" type="image/x-icon"/>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Noto+Serif+TR:wght@300;400;500;600&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+    
+    <link rel="stylesheet" href="/assets/css/navbar.css">
+    <link rel="stylesheet" href="/assets/css/style.css?v=1.4">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/footer.css">
+</head>
+
+<body>
+<header class="custom-navbar" id="navbar-placeholder"></header>
+
+<article class="blog-container">
+  <div class="hero-section">
+    <span class="badge">Dijital Ekosistem & Altyapı</span>
+    <h1>BTÜ Geçerken Account: Statik Bir Siteden Merkezi Ekosisteme</h1>
+    <div class="meta-info">
+      <span><i class="far fa-user"></i> Yusuf SIREK</span>
+      <span><i class="far fa-calendar"></i> 19 Aralık 2026</span>
+      <span><i class="far fa-clock"></i> 6–7 dk okuma</span>
+    </div>
+    <div class="summary-box">
+      "Aylarca backend bağlamadan, sade ve hızlı bir statik yapı ile büyüdük. Ancak ekosistem büyüdükçe hem dağınıklık arttı hem de kullanıcılarımızın neyle etkileşime girdiğini anlamak imkânsız hâle geldi. İşte BTÜ Geçerken Account'u bu yüzden geliştirdik."
+    </div>
+  </div>
+
+  <div class="toc-box">
+    <span class="toc-title">İçindekiler</span>
+    <ul>
+      <li><a href="#statik-yapi"><i class="fas fa-chevron-right"></i> 1. Başlangıç: Backend'siz Statik HTML, CSS ve Vanilla JS Yapımız</a></li>
+      <li><a href="#daginik-ekosistem"><i class="fas fa-chevron-right"></i> 2. Büyüdükçe Dağılan Ekosistem ve Ölçülemeyen Etkileşim</a></li>
+      <li><a href="#filistin-kirilma-noktasi"><i class="fas fa-chevron-right"></i> 3. Kırılma Noktası: Filistin Seçkisi'ndeki Beğeni ve Yorum Çıkmazı</a></li>
+      <li><a href="#ihtiyacin-dogusu"><i class="fas fa-chevron-right"></i> 4. Lüks Değil, Artık Gerçek Bir İhtiyaç</a></li>
+      <li><a href="#sso-ve-supabase"><i class="fas fa-chevron-right"></i> 5. SSO ve Supabase: Ekosistemi Tek Çatıda Bağlamak</a></li>
+      <li><a href="#veriler-ve-gizlilik"><i class="fas fa-chevron-right"></i> 6. Veri Gizliliği, KVKK ve Tek Tıkla Hesap Silme</a></li>
+      <li><a href="#gelecek-vizyonu"><i class="fas fa-chevron-right"></i> 7. Gelecek Vizyonu</a></li>
+    </ul>
+  </div>
+
+  <div class="content">
+    <h2 id="statik-yapi">1. Başlangıç: Backend'siz Statik HTML, CSS ve Vanilla JS Yapımız</h2>
+    <p>BTÜ Geçerken'in dijital tarafını kurarken bilinçli bir tercih yaptık: <strong>hızlı olsun, bakımı kolay olsun, kimseye yük olmasın.</strong> Bu yüzden uzun süre boyunca herhangi bir veritabanı ya da klasik backend katmanı kullanmadan, tamamen statik <strong>HTML, CSS ve Vanilla JavaScript</strong> ile ilerledik.</p>
+
+    <p>Blog yazılarımızı bağımsız fiziksel HTML sayfaları hâlinde hazırladık; üst menüyü (<code>navbar.js</code>) ve alt bilgiyi (<code>footer.js</code>) istemci tarafında tek merkezden enjekte ettik. İçerik listelerini ise <code>blog.js</code>, <code>etkinlikler.js</code> ve <code>dergilik.js</code> gibi dosya içi dizilerde tuttuk. İlk dönem için bu yaklaşım gerçekten çok iyi çalıştı: sayfalar neredeyse anında açılıyordu, sunucu kaynakları rahattı ve yeni bir yazı eklemek birkaç dakika sürüyordu.</p>
+
+    <h2 id="daginik-ekosistem">2. Büyüdükçe Dağılan Ekosistem ve Ölçülemeyen Etkileşim</h2>
+    <p>Sorun, sitenin sadece bir "topluluk tanıtım ve blog sayfası" olarak kalmamasıyla başladı. Zamanla tek bir portalın etrafında birbirinden farklı amaçlara hizmet eden kocaman bir ekosistem oluştu:</p>
+
+    <ul>
+      <li><strong>Blog & Etkinlik Arşivi:</strong> Onlarca bağımsız makale ve dönemlik etkinlik kayıtları.</li>
+      <li><strong>Dergilik & PDF Okuyucu:</strong> <em>Culture</em>, <em>Mahya</em> ve arşiv sayılarının okunabildiği, üzerine not alınabilen etkileşimli okuyucu.</li>
+      <li><strong>Filistin Hafıza Seçkisi:</strong> Topluluğun kitap, film, dizi ve belgesel önerilerini paylaştığı ortak arşiv.</li>
+      <li><strong>BTÜ Geçerken Lab:</strong> Görsel, PDF ve medya araçlarını barındıran bağımsız çalışma ortamı.</li>
+      <li><strong>Farabi AI & Dokümantasyon:</strong> Yapay zekâ asistanlarımız ve teknik dokümantasyon merkezimiz.</li>
+    </ul>
+
+    <p>Her bir modül kendi köşesinde kendi yöntemleriyle büyüdü. Kimisi <code>localStorage</code> ile tarayıcı belleğine yazdı, kimisi form verisini Google E-Tablolar'a (Apps Script) yolladı, kimisi ise hiç kayıt tutmadı. Bu da bizi çok temel bir kör noktaya götürdü: <strong>Ziyaretçilerimiz bizden tam olarak ne istiyor, neyi beğeniyor, hangi yazıyı ya da dergiyi sonuna kadar okuyor, hiçbirini sağlıklı biçimde ölçemiyorduk.</strong></p>
+
+    <p>Biri bir dergiyi açıp 3. sayfada mı kapattı yoksa sonuna kadar mı okudu? Blogda hangi konular daha çok ilgi görüyor? Hangi içerikler daha sonra tekrar okunmak üzere kaydedilmek isteniyor? Statik yapıyla bunların hiçbiri görünmüyordu.</p>
+
+    <h2 id="filistin-kirilma-noktasi">3. Kırılma Noktası: Filistin Seçkisi'ndeki Beğeni ve Yorum Çıkmazı</h2>
+    <p>Bizi asıl uyandıran olay, <strong>Filistin Hafıza Seçkisi</strong> (<code>filistin-oneri.html</code>) üzerinde yaşadıklarımız oldu. Bu sayfayı biraz daha canlı ve katılımcı kılmak için beğeni sayacı ve yorum ekleme/silme özelliği koymak istedik. Backend kurmamakta direttiğimiz için yine eski alışkanlıkla işi statik tarafta, <strong>Google Apps Script + E-Tablolar + <code>localStorage</code></strong> kombinasyonuyla çözmeye çalıştık.</p>
+
+    <p>Ama gerçek kullanımda bu yapı kısa sürede duvara tosladı:</p>
+
+    <ul>
+      <li><strong>Beğeni Sayacı Problemi:</strong> Ortada gerçek bir kullanıcı kimliği olmadığı için birinin bir eseri gerçekten beğenip beğenmediğini güvenilir biçimde doğrulayamıyorduk. Tarayıcı belleğini temizleyen ya da başka cihazdan giren kullanıcı aynı eseri tekrar tekrar beğenebiliyordu; sayaç sağlıklı bir veri üretmiyordu.</li>
+      <li><strong>Silinemeyen Yorumlar:</strong> Bir kullanıcı yanlışlıkla ya da vazgeçip kendi yorumunu silmek istediğinde, sistem onun o yorumu yazan kişi olduğunu güvenli bir şekilde kanıtlayamıyordu. Kimlik doğrulama olmadan "silme" butonu koymak herkesin başkasının yorumunu silebilmesi riskini doğuruyordu.</li>
+    </ul>
+
+    <p>Kısacası yamalarla, geçici anahtarlarla bu sorunu eski statik yapıda çözmeye çalıştık ama hem kullanıcı deneyimi hem de veri güvenliği açısından istediğimiz noktaya ulaşamadık.</p>
+
+    <h2 id="ihtiyacin-dogusu">4. Lüks Değil, Artık Gerçek Bir İhtiyaç</h2>
+    <p>O noktada şunu net bir şekilde gördük: <strong>Merkezi bir hesap sistemi artık "olsa güzel olur" dediğimiz bir özellik değil, doğrudan bir ihtiyaçtı.</strong> Ekosistemdeki parçalar birbirinden kopuk çalıştıkça hem kullanıcı yoruluyor hem de geliştirici olarak biz her yeni özellikte aynı duvarlara çarpıyorduk.</p>
+
+    <div class="highlight-panel">
+      <h4><i class="fas fa-info-circle"></i> Resmî Topluluk Üyeliği ile Farkı Nedir?</h4>
+      <p><strong>BTÜ Geçerken Account</strong> yalnızca dijital platformlardaki etkileşimler ve araç kullanımı için oluşturulmuş bir web hesabıdır. Resmî topluluk üyeliği her zamanki gibi üniversitenin BYS sistemi üzerinden yürütülür.</p>
+    </div>
+
+    <h2 id="sso-ve-supabase">5. SSO ve Supabase: Ekosistemi Tek Çatıda Bağlamak</h2>
+    <p>Çözümü, hafif ama güçlü bir backend katmanı olan <strong>Supabase</strong> üzerinde kurduğumuz merkezi hesap ve tek oturum açma (<strong>SSO</strong>) mimarisinde bulduk: <strong>BTÜ Geçerken Account</strong> (<code>account.btugecerken.com</code>).</p>
+
+    <p>Artık kullanıcı kayıt sırasında <strong>8 haneli tek kullanımlık e-posta doğrulama kodu (OTP)</strong> ile hesabını aktif ediyor ve giriş yaptığında tarayıcıda <code>.btugecerken.com</code> alan adı kapsamında ortak bir oturum çerezi oluşturuluyor. Bu sayede bir alt alan adında açılan oturum, tekrar şifre sormadan tüm ekosistemde otomatik tanınıyor.</p>
+
+    <div class="pillars-card" role="region" aria-label="BTÜ Geçerken Account Modül Entegrasyonları">
+      <div class="pillars-header">
+        <span class="islam-tag">Ekosistem</span>
+        <h4>Tek Oturumla Birbirine Bağlanan Beş Modül</h4>
+      </div>
+      <div class="pillars-grid">
+        <div class="pillar-box">
+          <h5><i class="fas fa-feather-alt"></i> Blog</h5>
+          <p>Gerçek kimliğe bağlı beğeni (<code>content_likes</code>), kendi yorumunu güvenle silme hakkı (<code>comments</code>) ve ortak <strong>Kaydettiklerim</strong> listesi.</p>
+        </div>
+        <div class="pillar-box">
+          <h5><i class="fas fa-book-open"></i> Dergilik & PDF Okuyucu</h5>
+          <p><em>Culture</em>, <em>Mahya</em> ve arşiv sayılarını kaydetme; PDF okuyucuda kalınan sayfanın (<code>reading_progress</code>) hesaba senkronize edilmesi.</p>
+        </div>
+        <div class="pillar-box">
+          <h5><i class="fas fa-film"></i> Filistin Seçkisi</h5>
+          <p>Beğeni sayacı ve silinemeyen yorum sorunu kökten çözüldü; öneri formlarında kullanıcı bilgileri otomatik doluyor.</p>
+        </div>
+        <div class="pillar-box">
+          <h5><i class="fas fa-flask"></i> BTÜ Geçerken Lab</h5>
+          <p>Genel Bakış vitrini herkese açık; görsel/PDF/medya araçlarını çalıştırmak için BTÜ Geçerken hesabıyla giriş yapılması gerekiyor.</p>
+        </div>
+        <div class="pillar-box">
+          <h5><i class="fas fa-robot"></i> Farabi AI</h5>
+          <p>Ana site tasarım diline uyarlanan Farabi AI'da oturum açan kullanıcılar doğrudan <code>btu_user_<id></code> kimliğiyle eşleşiyor.</p>
+        </div>
+      </div>
+    </div>
+
+    <p>Bu altyapının en güzel yanlarından biri de artık <strong>topluluğumuzu daha iyi anlayabilecek olmamız.</strong> Supabase üzerindeki düzenli ve anonim olarak okunabilen etkileşim verileri sayesinde hangi blog konularının daha çok ilgi gördüğünü, hangi dergi sayılarının sonuna kadar okunduğunu ve hangi araçların daha sık kullanıldığını tahmin etmek yerine doğrudan görebileceğiz. Bu da içerik üretirken ve yeni projeler planlarken bize çok daha sağlam bir pusula sunacak.</p>
+
+    <h2 id="veriler-ve-gizlilik">6. Veri Gizliliği, KVKK ve Tek Tıkla Hesap Silme</h2>
+    <p>Elbette bir hesap sistemi kurarken "en az veri, en yüksek şeffaflık" ilkesini korumaya dikkat ettik. Reklam, izleme ya da profilleme amaçlı hiçbir çerez kullanmıyoruz. Tüm etkileşim tabloları <strong>Satır Bazlı Güvenlik (RLS)</strong> ile korunuyor; yani herkes yalnızca kendi kaydını düzenleyip silebiliyor.</p>
+
+    <div class="table-wrap" role="region" aria-label="BTÜ Geçerken Account Veri Özeti">
+      <table class="pillars-table">
+        <thead>
+          <tr>
+            <th>Veri Türü</th>
+            <th>Nerede / Neden Kullanılıyor?</th>
+            <th>Saklama & Güvenlik</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="pillar-name">Hesap Bilgileri</td>
+            <td>Ad/görünen ad, kullanıcı adı, e-posta; profil ve yorumlarda kimlik doğrulama için.</td>
+            <td>Parolalar açık metin tutulmaz, güvenli biçimde özetlenir (hash).</td>
+          </tr>
+          <tr>
+            <td class="pillar-name">Etkileşim Kayıtları</td>
+            <td>Beğeniler (<code>content_likes</code>), ortak liste (<code>bookmarks</code>) ve yorumlar (<code>comments</code>).</td>
+            <td>RLS ile korunur; kullanıcı kendi yorumunu ve kaydını silebilir.</td>
+          </tr>
+          <tr>
+            <td class="pillar-name">Okuma İlerlemesi</td>
+            <td>Dergilik PDF okuyucusunda kalınan son sayfa numarası (<code>reading_progress</code>).</td>
+            <td>Hesaba bağlı tutulur; yalnızca ilgili kullanıcı erişebilir.</td>
+          </tr>
+          <tr>
+            <td class="pillar-name">AI Oturum Kimliği</td>
+            <td>Farabi AI isteklerinin kullanıcı hesabıyla eşleşmesi (<code>btu_user_<id></code>).</td>
+            <td>Sohbetlere kişisel/hassas veri yazılmaması önerilir.</td>
+          </tr>
+          <tr>
+            <td class="pillar-name">Teknik Oturum Çerezi</td>
+            <td>Alt alan adları arası geçiş için zorunlu <code>.btugecerken.com</code> çerezi.</td>
+            <td>Yalnızca oturum devamlılığı ve güvenlik amaçlıdır.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Ayrıca kayıt ekranında (<code>register.html</code>) güncel <strong>Kullanım Koşulları</strong> ve <strong>KVKK Aydınlatma Metni</strong> onay kutusu yer alıyor. İsteyen her kullanıcı, <code>account.btugecerken.com/profile</code> sayfasının en altındaki <strong>Hesabımı Sil</strong> bölümünden hesabını ve hesabına bağlı tüm verileri beklemeden kalıcı olarak silebiliyor.</p>
+
+    <h2 id="gelecek-vizyonu">7. Gelecek Vizyonu</h2>
+    <p><strong>BTÜ Geçerken Account</strong> bizim için bir son değil, aslında yeni bir başlangıç. İlk fazda dağınık parçaları tek bir kimlik altında buluşturduk ve etkileşim altyapısını sağlam bir temele oturttuk. Önümüzdeki dönemde bu temelin üzerine şunları inşa etmeyi hedefliyoruz:</p>
+
+    <ul>
+      <li><strong>Veriye Dayalı İçerik ve Yayın Planlaması:</strong> Hangi kategorilerin, dergi dosyalarının ve etkinlik başlıklarının daha çok karşılık bulduğunu görerek içerik üretimimizi buna göre şekillendirmek.</li>
+      <li><strong>Kişiselleştirilmiş Kullanıcı Deneyimi:</strong> Ortak <em>Kaydettiklerim</em> listesini ve okuma geçmişini daha işlevsel hâle getirip kullanıcının ilgilendiği içeriklere daha hızlı ulaşmasını sağlamak.</li>
+      <li><strong>Lab ve Farabi AI İyileştirmeleri:</strong> Ara tatilde (Ocak–Şubat) yapacağımız bakımla birlikte hem Lab araçlarını hem de Farabi AI deneyimini daha stabil, hızlı ve hesapla daha bütünleşik bir noktaya taşımak.</li>
+      <li><strong>Sürdürülebilir Devir ve Dokümantasyon:</strong> Sonraki yönetim ve yazılım ekiplerinin bu sistemi sıfırdan tahmin etmek zorunda kalmadan devralıp geliştirebilmesi için <code>docs.btugecerken.com</code> ve yönetici rehberlerini güncel tutmak.</li>
+    </ul>
+
+    <p>Özetle; backend'siz başladığımız bu yolculuk bizi zamanla kendi ihtiyaçlarıyla yüzleşmeye ve daha olgun bir mimari kurmaya zorladı. Bugün tek bir hesapla tüm BTÜ Geçerken ekosisteminde dolaşabilmek, o sürecin en somut meyvesi.</p>
+
+    <div class="sources-section">
+      <span class="toc-title">İlgili Bağlantılar</span>
+      <div class="sources-grid">
+        <a href="https://account.btugecerken.com/register" class="source-tag"><i class="fas fa-user-plus"></i> Hesap Oluştur</a>
+        <a href="https://account.btugecerken.com/login" class="source-tag"><i class="fas fa-sign-in-alt"></i> Giriş Yap</a>
+        <a href="https://account.btugecerken.com/profile#listem" class="source-tag"><i class="fas fa-bookmark"></i> Kaydettiklerim</a>
+        <a href="/yasal-uyari.html" class="source-tag"><i class="fas fa-shield-alt"></i> Kullanım Koşulları & KVKK</a>
+        <a href="https://lab.btugecerken.com" class="source-tag"><i class="fas fa-flask"></i> BTÜ Geçerken Lab</a>
+        <a href="https://farabiai.btugecerken.com" class="source-tag"><i class="fas fa-robot"></i> Farabi AI</a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<footer class="site-footer" id="footer-placeholder"></footer>
+
+<script src="/assets/js/navbar.js"></script>
+<script src="/assets/js/footer.js"></script>
+<script src="/assets/js/script.js"></script>
+<script src="/assets/js/blog.js"></script>
+</body>
+</html>

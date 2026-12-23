@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light only">
+  <meta name="description" content="Web Arayüz Programlama - HTML, CSS, Bootstrap, JavaScript ve React konularını canlı kodlama pratikleriyle öğreten 2 kur, 8 ünitelik etkileşimli kurs.">
+  <title>Web Arayüz Programlama | BTÜ Geçerken Kurslar</title>
+
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=Noto+Serif+TR:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="/assets/css/navbar.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=1.4">
+  <link rel="stylesheet" href="/assets/css/kurslar.css">
+  <link rel="stylesheet" href="/assets/css/footer.css">
+  <style>
+    .unit-card-link.is-done {
+      border-color: var(--k-green, #009B77);
+      background: #f5fcf9;
+    }
+    .unit-card-link.is-locked {
+      opacity: 0.52;
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+    .unit-status-icon {
+      color: var(--k-green, #009B77);
+      font-size: 14px;
+    }
+    .wa-gate-locked {
+      opacity: 0.52;
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body data-course-slug="web-arayuz">
+
+<header class="custom-navbar" id="navbar-placeholder"></header>
+
+<section class="kurslar-hero">
+  <div class="kurslar-hero-inner">
+    <div class="kurslar-breadcrumb">
+      <a href="/index.html">Ana Sayfa</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i>
+      <a href="/kurslar/">Kurslar</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i>
+      <span>Web Arayüz Programlama</span>
+    </div>
+    <div>
+      <span class="kurslar-label">HÜSEYİN KAYHAN • ANADOLU ÜNİVERSİTESİ</span>
+    </div>
+    <h1 class="kurslar-title">Web Arayüz <em>Programlama</em></h1>
+    <p class="kurslar-desc">
+      One-page slayt anlatımları, kitaptaki örnekler ve canlı kodlama pratikleriyle Tasarım (4 ünite) ve Programlama (4 ünite) kurlarını adım adım tamamlayın.
+    </p>
+  </div>
+</section>
+
+<main class="kurslar-main">
+  <div class="kurslar-container">
+
+    <div class="kur-summary-bar">
+      <div class="kur-summary-stats">
+        <span><i class="fa-solid fa-layer-group"></i> 2 Kur</span>
+        <span><i class="fa-regular fa-file-lines"></i> 8 Ünite</span>
+        <span><i class="fa-solid fa-code"></i> Ara Sınav, Final & Sertifika</span>
+      </div>
+      <div class="kur-overall-progress">
+        <div class="cp-bar">
+          <div class="cp-fill" id="overallCourseFill"></div>
+        </div>
+        <span class="cp-text" id="overallCourseText">%0 (0/8)</span>
+      </div>
+    </div>
+
+    <div class="kur-accordion-list">
+
+      <!-- 1. Kur: Tasarım -->
+      <details class="kur-acc-item" open>
+        <summary class="kur-acc-trigger">
+          <div class="kur-acc-left">
+            <span class="kur-badge">1. KUR</span>
+            <div class="kur-acc-info">
+              <h2>Tasarım</h2>
+              <span class="kur-acc-meta">4 Ünite • HTML, CSS Temel, CSS Gelişmiş ve Bootstrap</span>
+            </div>
+          </div>
+          <div class="kur-acc-right">
+            <span class="kur-pct-pill" data-kur-pct="1">%0 (0/4)</span>
+            <i class="fa-solid fa-chevron-down kur-acc-arrow"></i>
+          </div>
+        </summary>
+        <div class="kur-acc-body">
+          <div class="kur-units-grid">
+            <a href="/kurslar/web-arayuz/kur-1/unite-1.html" class="unit-card-link" data-kur="1" data-unite="1">
+              <div class="unit-left">
+                <span class="unit-num">1</span>
+                <span class="unit-title">HTML (Hiper Metin İşaretleme Dili)<span class="unit-sub">Etiketler, listeler, tablolar, formlar ve kitap listeleme</span></span>
+              </div>
+              <i class="fa-solid fa-arrow-right unit-arrow"></i>
+            </a>
+            <a href="/kurslar/web-arayuz/kur-1/unite-2.html" class="unit-card-link" data-kur="1" data-unite="2">
+              <div class="unit-left">
+                <span class="unit-num">2</span>
+                <span class="unit-title">CSS Temel Bilgiler<span class="unit-sub">Seçiciler, kutu modeli, position, z-index ve navbar</span></span>
+              </div>
+              <i class="fa-solid fa-arrow-right unit-arrow"></i>
+            </a>
+            <a href="/kurslar/web-arayuz/kur-1/unite-3.html" class="unit-card-link" data-kur="1" data-unite="3">
+              <div class="unit-left">
+                <span class="unit-num">3</span>
+                <span class="unit-title">CSS Gelişmiş<span class="unit-sub">Değişkenler, medya sorguları, Flexbox ve Grid</span></span>
+              </div>
+              <i class="fa-solid fa-arrow-right unit-arrow"></i>
+            </a>
+            <a href="/kurslar/web-arayuz/kur-1/unite-4.html" class="unit-card-link" data-kur="1" data-unite="4">
+              <div class="unit-left">
+                <span class="unit-num">4</span>
+                <span class="unit-title">Bootstrap<span class="unit-sub">12 sütunlu grid, display/flex sınıfları ve bileşenler</span></span>
+              </div>
+              <i class="fa-solid fa-arrow-right unit-arrow"></i>
+            </a>
+          </div>
+        </div>
+      </details>
+
+      <!-- Ara Sınav Geçiş Çubuğu -->
+      <div class="kur-summary-bar" style="margin:4px 0;">
+        <div class="kur-summary-stats">
+          <span><i class="fa-solid fa-lock-open" id="midtermIcon"></i> <strong id="midtermLabel">Ara Sınav (Kur 1 → Kur 2 Geçişi)</strong></span>
+          <span id="midtermSub">Kur 1'deki 4 üniteyi tamamladığında açılır.</span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="/kurslar/web-arayuz/ara-sinav.html" id="midtermLink" class="unit-card-link wa-gate-locked" style="padding:10px 18px;border-color:var(--k-green);font-family:'Syne',sans-serif;font-size:12.5px;font-weight:700;color:var(--k-navy);">
+            Ara Sınav <i class="fa-solid fa-arrow-right unit-arrow"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. Kur: Programlama -->
+      <details class="kur-acc-item" id="kur2Accordion">
+        <summary class="kur-acc-trigger">
+          <div class="kur-acc-left">
+            <span class="kur-badge">2. KUR</span>
+            <div class="kur-acc-info">
+              <h2>Programlama</h2>
+              <span class="kur-acc-meta" id="kur2Meta">4 Ünite • Ara sınav geçilmeden kilitlidir</span>
+            </div>
+          </div>
+          <div class="kur-acc-right">
+            <span class="kur-pct-pill" data-kur-pct="2">%0 (0/4)</span>
+            <i class="fa-solid fa-chevron-down kur-acc-arrow"></i>
+          </div>
+        </summary>
+        <div class="kur-acc-body">
+          <div class="kur-units-grid">
+            <a href="/kurslar/web-arayuz/kur-2/unite-5.html" class="unit-card-link is-locked" data-kur="2" data-unite="5">
+              <div class="unit-left">
+                <span class="unit-num">5</span>
+                <span class="unit-title">JavaScript Temelleri<span class="unit-sub">Değişkenler, operatörler, koşullar, döngüler ve fonksiyonlar</span></span>
+              </div>
+              <i class="fa-solid fa-lock unit-arrow"></i>
+            </a>
+            <a href="/kurslar/web-arayuz/kur-2/unite-6.html" class="unit-card-link is-locked" data-kur="2" data-unite="6">
+              <div class="unit-left">
+                <span class="unit-num">6</span>
+                <span class="unit-title">Modern JS ve DOM<span class="unit-sub">Arrow fonksiyonlar, dizi metotları, DOM ve olaylar</span></span>
+              </div>
+              <i class="fa-solid fa-lock unit-arrow"></i>
+            </a>
+            <a href="/kurslar/web-arayuz/kur-2/unite-7.html" class="unit-card-link is-locked" data-kur="2" data-unite="7">
+              <div class="unit-left">
+                <span class="unit-num">7</span>
+                <span class="unit-title">JavaScript Sunucu İletişimi<span class="unit-sub">Promise, Async/Await, HTTP, JSON ve Fetch API</span></span>
+              </div>
+              <i class="fa-solid fa-lock unit-arrow"></i>
+            </a>
+            <a href="/kurslar/web-arayuz/kur-2/unite-8.html" class="unit-card-link is-locked" data-kur="2" data-unite="8">
+              <div class="unit-left">
+                <span class="unit-num">8</span>
+                <span class="unit-title">React Temelleri<span class="unit-sub">SPA, Sanal DOM, JSX, komponentler, props ve useState</span></span>
+              </div>
+              <i class="fa-solid fa-lock unit-arrow"></i>
+            </a>
+          </div>
+        </div>
+      </details>
+
+    </div>
+
+    <!-- Final Sınavı & Sertifika Yönlendirme -->
+    <div class="kur-summary-bar" style="margin-top:28px;">
+      <div class="kur-summary-stats">
+        <span><i class="fa-solid fa-file-pen"></i> Uygulamalı Final Sınavı</span>
+        <span><i class="fa-solid fa-certificate"></i> Doğrulanabilir Dijital Sertifika (BTU-WAP)</span>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="/kurslar/web-arayuz/final-sinavi.html" id="finalLink" class="unit-card-link wa-gate-locked" style="padding:10px 18px;border-color:var(--k-green);font-family:'Syne',sans-serif;font-size:12.5px;font-weight:700;color:var(--k-navy);">
+          Final Sınavı <i class="fa-solid fa-arrow-right unit-arrow"></i>
+        </a>
+        <a href="/kurslar/web-arayuz/sertifika.html" id="certLink" class="unit-card-link wa-gate-locked" style="padding:10px 18px;font-family:'Syne',sans-serif;font-size:12.5px;font-weight:700;color:var(--k-navy);">
+          Sertifika <i class="fa-solid fa-award unit-arrow"></i>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer" id="footer-placeholder"></footer>
+
+<script src="/assets/js/navbar.js"></script>
+<script src="/assets/js/footer.js"></script>
+<script src="/assets/js/script.js"></script>
+<script src="/assets/js/kurslar.js"></script>
+<script>
+  (function () {
+    "use strict";
+
+    const COURSE_SLUG = "web-arayuz";
+
+    function readLocalDone() {
+      const done = new Set();
+      try {
+        if (localStorage.getItem("wa_midterm_passed") === "true") done.add("ara-sinav");
+        if (localStorage.getItem("wa_final_passed") === "true") done.add("final-sinavi");
+        for (let i = 1; i <= 8; i++) {
+          if (localStorage.getItem("wa_unit_done_bolum-" + i) === "true") {
+            const kur = i <= 4 ? "kur-1" : "kur-2";
+            done.add(kur + "/unite-" + i);
+          }
+        }
+      } catch (e) {}
+      return done;
+    }
+
+    async function readSupabaseDone() {
+      const done = new Set();
+      try {
+        if (!window.supabaseClient) return done;
+        const { data: userRes } = await window.supabaseClient.auth.getUser();
+        const user = userRes && userRes.user;
+        if (!user) return done;
+        const { data } = await window.supabaseClient
+          .from("course_progress")
+          .select("unit_id")
+          .eq("user_id", user.id)
+          .eq("course_slug", COURSE_SLUG)
+          .eq("completed", true);
+        if (Array.isArray(data)) {
+          data.forEach(function (row) { done.add(row.unit_id); });
+        }
+      } catch (e) {}
+      return done;
+    }
+
+    async function init() {
+      const localDone = readLocalDone();
+      const remoteDone = await readSupabaseDone();
+      const doneSet = new Set([...localDone, ...remoteDone]);
+
+      let kur1Count = 0;
+      let kur2Count = 0;
+      const midtermPassed = doneSet.has("ara-sinav");
+      const finalPassed = doneSet.has("final-sinavi");
+
+      for (let i = 1; i <= 4; i++) {
+        const card = document.querySelector('.unit-card-link[data-unite="' + i + '"]');
+        if (!card) continue;
+        if (doneSet.has("kur-1/unite-" + i)) {
+          kur1Count++;
+          card.classList.add("is-done");
+          const icon = card.querySelector(".unit-arrow");
+          if (icon) {
+            icon.className = "fa-solid fa-circle-check unit-status-icon";
+          }
+        }
+      }
+
+      for (let i = 5; i <= 8; i++) {
+        const card = document.querySelector('.unit-card-link[data-unite="' + i + '"]');
+        if (!card) continue;
+        const icon = card.querySelector(".unit-arrow");
+        if (midtermPassed) {
+          card.classList.remove("is-locked");
+          if (doneSet.has("kur-2/unite-" + i)) {
+            kur2Count++;
+            card.classList.add("is-done");
+            if (icon) icon.className = "fa-solid fa-circle-check unit-status-icon";
+          } else if (icon) {
+            icon.className = "fa-solid fa-arrow-right unit-arrow";
+          }
+        }
+      }
+
+      const kur1Done = kur1Count === 4;
+      const kur2Done = kur2Count === 4;
+      const totalDone = kur1Count + kur2Count;
+      const totalPct = Math.round((totalDone / 8) * 100);
+
+      const overallFill = document.getElementById("overallCourseFill");
+      const overallText = document.getElementById("overallCourseText");
+      if (overallFill) overallFill.style.width = totalPct + "%";
+      if (overallText) overallText.textContent = "%" + totalPct + " (" + totalDone + "/8)";
+
+      const pill1 = document.querySelector('[data-kur-pct="1"]');
+      const pill2 = document.querySelector('[data-kur-pct="2"]');
+      if (pill1) pill1.textContent = "%" + Math.round((kur1Count / 4) * 100) + " (" + kur1Count + "/4)";
+      if (pill2) pill2.textContent = "%" + Math.round((kur2Count / 4) * 100) + " (" + kur2Count + "/4)";
+
+      const midtermLink = document.getElementById("midtermLink");
+      const midtermSub = document.getElementById("midtermSub");
+      const midtermIcon = document.getElementById("midtermIcon");
+      const kur2Meta = document.getElementById("kur2Meta");
+
+      if (midtermPassed) {
+        midtermLink.classList.remove("wa-gate-locked");
+        midtermLink.classList.add("is-done");
+        midtermSub.textContent = "Ara sınav geçildi, Kur 2 açıldı.";
+        if (midtermIcon) midtermIcon.className = "fa-solid fa-circle-check unit-status-icon";
+        if (kur2Meta) kur2Meta.textContent = "4 Ünite • JavaScript, DOM, Fetch ve React";
+        document.getElementById("kur2Accordion").setAttribute("open", "");
+      } else if (kur1Done) {
+        midtermLink.classList.remove("wa-gate-locked");
+        midtermSub.textContent = "Kur 1 tamamlandı. Kur 2'yi açmak için sınava girebilirsin.";
+      }
+
+      const finalLink = document.getElementById("finalLink");
+      const certLink = document.getElementById("certLink");
+
+      if (kur1Done && midtermPassed && kur2Done) {
+        finalLink.classList.remove("wa-gate-locked");
+      }
+      if (finalPassed) {
+        finalLink.classList.add("is-done");
+        certLink.classList.remove("wa-gate-locked");
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  })();
+</script>
+</body>
+</html>

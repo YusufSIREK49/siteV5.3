@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta name="color-scheme" content="light only">
+  <title>Etkinliklerimiz | Geçerken Topluluğu</title>
+  <link href="/favicon.ico" rel="icon" type="image/x-icon"/>
+  
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=Noto+Serif+TR:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  
+  <link rel="stylesheet" href="/assets/css/navbar.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=1.4">
+  <link rel="stylesheet" href="/assets/css/etkinlikler.css">
+  <link rel="stylesheet" href="/assets/css/footer.css">
+</head>
+<body>
+
+<header class="custom-navbar" id="navbar-placeholder">
+  <!-- Navbar JavaScript tarafından otomatik yüklenecektir -->
+</header>
+
+<!-- ═══ ANA İÇERİK ALANI ═══ -->
+<main>
+  <section class="hero-section">
+    <div class="section-label" data-reveal>ETKİNLİK ARŞİVİ</div>
+    <h1 class="hero-title" data-reveal>Etkinliklerimiz <em>ve</em> Programlar</h1>
+    <p class="hero-subtitle" data-reveal data-delay="1">Geçerken topluluğu olarak gerçekleştirdiğimiz tüm sosyal, kültürel ve manevi etkinlikleri akademik yıllara göre keşfedin.</p>
+  </section>
+
+  <section class="filters-section" data-reveal data-delay="2">
+    <div class="search-bar">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="searchInput" placeholder="Etkinlik ara... (Örn: İznik, İftar, Filistin)">
+    </div>
+    
+    <div class="category-filters" id="categoryFilters">
+      <button class="filter-btn active" data-year="all">Tüm Yıllar</button>
+      <button class="filter-btn" data-year="2026/2027">2026/2027</button>
+      <button class="filter-btn" data-year="2025/2026">2025/2026</button>
+      <button class="filter-btn" data-year="2024/2025">2024/2025</button>
+    </div>
+  </section>
+
+  <!-- Dinamik Kartların Basılacağı Grid -->
+  <section class="events-grid" id="eventsGrid"></section>
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="site-footer" id="footer-placeholder"></footer>
+
+<!-- JS: ETKİNLİK SİSTEMİ -->
+<script>
+  const events = [
+    { id: 45, title: "En Uzun Geceden, En Güzel Sabaha: Sabah Namazı Buluşması", academicYear: "2026/2027", category: "Manevi", date: "21 Aralık 2026", location: "Bursa", desc: "21 Aralık'ta cami cemaatimizle aynı safta buluştuğumuz; Kur'an-ı Kerim tilaveti, tesbihat, dua ve kahvaltı ikramıyla gerçekleştirdiğimiz sabah namazı buluşması.", tags: ["islam", "birlik", "sabah namazı", "kahvaltı", "manevi", "diyanet gençlik", "geçerken topluluğu"], link: "2026-2027/sabah-namazi-bulusmasi-21aralik-2627.html" },
+  { id: 44, title: "Tirilye ve Gölyazı Gezisi", academicYear: "2026/2027", category: "Doğa", date: "Aralık 2026", location: "Tirilye & Gölyazı, Bursa", desc: "Tirilye ve Gölyazı’nın tarihî dokusunu, doğal güzelliklerini ve eşsiz atmosferini birlikte keşfettik.", tags: ["tirilye", "gölyazı", "doğa", "gezi", "birliktegüzel", "bursa"], link: "2026-2027/tirilye-golyazi-gezisi-2627.html" },
+    { id: 43, title: "Bursa’dan Geçerken Akademi Söyleşileri: Tarih, Toplum ve İnsan", academicYear: "2026/2027", category: "Söyleşi ve Konferans", date: "18 Aralık 2026", location: "Şehreküstü Diyanet Gençlik Merkezi", desc: "Güz dönemi final söyleşimizde Doç. Dr. Rıdvan Şimşek ile Francis Bacon'ın dört putu ve Ali Şeriati'nin dört zindanı çerçevesinde kendini, tarihi ve toplumu okuma bilincini konuştuk.", tags: ["bursa'dan geçerken", "rıdvan şimşek", "tarih toplum ve insan", "ali şeriati", "francis bacon", "diyanet gençlik", "güz finali"], link: "2026-2027/bursadan-gecerken-ridvan-simsek-2627.html" },
+    { id: 42, title: "Üç Ayların Başlangıcı ve Regaip Kandili Programı", academicYear: "2026/2027", category: "Manevi", date: "10 Aralık 2026", location: "BTÜ Şehit Astsubay Ömer Halisdemir Camii", desc: "Üç Ayların başlangıcı ve Regaip Kandili vesilesiyle Kur'an-ı Kerim tilaveti, ilahiler, çekiliş ve yemek ikramı eşliğinde gerçekleştirdiğimiz manevi buluşma.", tags: ["üç aylar", "regaip kandili", "kandil", "manevi", "ömer halisdemir camii", "diyanet", "muş-ilder"], link: "2026-2027/regaip-kandili-programi-2627.html" },
+    { id: 41, title: "Dünya İnsan Hakları Günü: Hak Neresi İnsan Nereye Düşer?", academicYear: "2026/2027", category: "Söyleşi ve Konferans", date: "10 Aralık 2026", location: "BTÜ Mimar Sinan Yerleşkesi", desc: "10 Aralık Dünya İnsan Hakları Günü kapsamında Yazar Yusuf Kaplan'ın katılımıyla gerçekleştirdiğimiz konferans programı.", tags: ["dünya insan hakları günü", "yusuf kaplan", "konferans", "söyleşi", "genç ihh", "insan hakları"], link: "2026-2027/dunya-insan-haklari-gunu-2627.html" },
+    { id: 40, title: "Sumud Aktivisti Ahmet Söylemez Tanıklığında Filistin Mücadelesi", academicYear: "2026/2027", category: "Söyleşi ve Konferans", date: "26 Kasım 2026", location: "Bursa Teknik Üniversitesi", desc: "Sumud Aktivisti Ahmet Söylemez'in tanıklığında tebliğde yabancı dilin önemi, Küresel Sumud hareketi, esaret günleri ve özgürlüğe dönüş sürecini konuştuğumuz söyleşimiz.", tags: ["filistin", "sumud", "ahmet söylemez", "söyleşi", "konferans", "küresel sumud", "tebliğ"], link: "2026-2027/sumud-aktivisti-ahmet-soylemez-tanikliginda-filistin-mucadelesi-2627.html" },
+    { id: 39, title: "Çanakkale Tarih ve Kültür Gezisi", academicYear: "2026/2027", category: "Tarih ve Kültür Gezisi", date: "26 Kasım 2026", location: "Gelibolu Yarımadası, Çanakkale", desc: "BTÜ Şehit Astsubay Ömer Halisdemir Camii Gençliği iş birliğiyle Rumeli Mecidiye Tabyası'ndan Conkbayırı'na uzanan Çanakkale tarih ve kültür gezimiz.", tags: ["çanakkale", "gelibolu", "gezi", "tarih", "kültür", "57. alay", "conkbayırı", "şehitler abidesi"], link: "2026-2027/canakkale-gezisi-2627.html" },
+    { id: 38, title: "Bursa’dan Geçerken: Dijital Bağımlılıklar Akademi Söyleşisi", academicYear: "2026/2027", category: "Sosyoloji", date: "20 Kasım 2026", location: "Şehreküstü Diyanet Gençlik Merkezi", desc: "Dr. Ekber Şah Ahmedî ile dijital bağımlılık üzerine gerçekleştirdiğimiz akademi söyleşisi.", tags: ["bursa'dan geçerken", "ekber şah ahmedî", "sosyoloji", "dijital bağımlılık", "rat park"], link: "2026-2027/bursadan-gecerken-ekber-sah-ahmedi-2627.html" },
+    { id: 37, title: "Bursa’dan Geçerken: Batı’nın Aynasındaki Doğu", academicYear: "2026/2027", category: "Sosyoloji", date: "16 Ekim 2026", location: "Şehreküstü Diyanet Gençlik Merkezi", desc: "Prof. Dr. İbrahim Keskin ile Doğu-Batı ekseninde zihinsel bağımsızlık ve medeniyet tasavvurumuzu konuştuğumuz söyleşi dizimizin ilk buluşması.", tags: ["bursa'dan geçerken", "ibrahim keskin", "felsefe", "medeniyet", "sosyoloji", "söyleşi"], link: "2026-2027/bursadan-gecerken-ibrahim-keskin-2627.html" },
+    { id: 36, title: "Sabah Namazı Buluşması ve Tanışma Kahvaltısı", academicYear: "2026/2027", category: "Manevi", date: "11 Ekim 2026", location: "Şehreküstü Diyanet Gençlik Merkezi", desc: "Güne sabah namazının bereketi ve Şehreküstü Diyanet Gençlik Merkezi'nde gerçekleştirdiğimiz tanışma kahvaltısının samimi atmosferiyle başladık.", tags: ["sabah namazı", "kahvaltı", "tanışma", "diyanet gençlik", "manevi", "kardeşlik"], link: "2026-2027/sabahnamazi-kahvalti-2627.html" },
+    { id: 35, title: "Bu Benim Meselem Değil “Parolalı Boykot” Tiyatrosu", academicYear: "2026/2027", category: "Toplumsal Duyarlılık", date: "6 Ekim 2026", location: "BTÜ Mimar Sinan Yerleşkesi", desc: "Sanat, yalnızca bir estetik arayışı değil; haksızlığa karşı duruşun, ortak acıları paylaşmanın ve vicdani uyanışın en güçlü parolasıdır.", tags: ["filistin", "gazze", "kampüs", "intifada", "dayanışma"], link: "2026-2027/parolaboykot2627.html"},
+    { id: 34, title: "Kampüs İntifada", academicYear: "2025/2026", category: "Toplumsal Duyarlılık", date: "2-14 Haziran", location: "BTÜ Mimar Sinan Yerleşkesi", desc: "Filistin halkına destek amacıyla düzenlenen farkındalık etkinliği.", tags: ["filistin", "gazze", "kampüs", "intifada", "dayanışma"], link: "2025-2026/kampus-intifada-2526.html" },
+    { id: 33, title: "İznik Manevi Gezi", academicYear: "2025/2026", category: "Manevi", date: "20 Mayıs", location: "İznik", desc: "İslam medeniyetinin önemli merkezlerinden biri olan İznik'e kültürel gezi.", tags: ["iznik", "manevi", "gezi", "osmanlı", "kültür"], link: "2025-2026/iznik-manevi-gezi-2526.html" },
+    { id: 32, title: "Bir Şiir Bir Direniş", academicYear: "2025/2026", category: "Edebiyat", date: "18 Mayıs", location: "A Blok Yeşil Salon", desc: "Şiir dinletisi ve ödül töreni.", tags: ["şiir", "edebiyat", "yarışma", "direniş"], link: "2025-2026/bir-siir-bir-direnis-2526.html" },
+    { id: 31, title: "Köy Okulu Ziyareti", academicYear: "2025/2026", category: "Sosyal Sorumluluk", date: "13 Mayıs", location: "Harmancık", desc: "Köy okulunda öğrencilerle gerçekleştirilen sosyal sorumluluk etkinliği.", tags: ["çocuk", "köy okulu", "sosyal sorumluluk", "harmancık"], link: "2025-2026/koy-okulu-ziyareti-2526.html" },
+    { id: 30, title: "Tarihe İz Bırakan Kadınlar", academicYear: "2025/2026", category: "Edebiyat", date: "15 Nisan", location: "Sinan Durmaz Konferans Salonu", desc: "Okur-Yazar Buluşmaları kapsamında gerçekleştirilen konferans.", tags: ["kadın", "konferans", "tarih"], link: "2025-2026/tarihe-iz-birakan-kadinlar-2526.html" },
+    { id: 29, title: "Zulme Karşı Tek Vücut!", academicYear: "2025/2026", category: "Toplumsal Duyarlılık", date: "7 Nisan", location: "Mimar Sinan Kampüsü", desc: "Filistin konusunda farkındalık oluşturmak amacıyla düzenlenen program.", tags: ["filistin", "gazze", "dayanışma"], link: "2025-2026/zulme-karsi-tek-vucut-2526.html" },
+    { id: 28, title: "İlham Veren Buluşmalar", academicYear: "2025/2026", category: "Edebiyat", date: "7 Nisan", location: "Sinan Durmaz Konferans Salonu", desc: "Prof. Dr. Soner Duman ile gerçekleştirilen söyleşi.", tags: ["kitap", "söyleşi", "okur yazar"], link: "2025-2026/ilham-veren-bulusmalar-2526.html" },
+    { id: 27, title: "Küreselleşme ve Çokkültürlülük", academicYear: "2025/2026", category: "Sosyoloji", date: "2 Nisan", location: "A Blok Beyaz Salon", desc: "Modern dünyanın çokkültürlü yapısını sosyolojik açıdan ele aldığımız konferans.", tags: ["sosyoloji", "küreselleşme", "toplum"], link: "2025-2026/kuresellesme-ve-cokkulturlluluk-2526.html" },
+    { id: 26, title: "İftar Sofrası Buluşması", academicYear: "2025/2026", category: "Manevi", date: "6 Mart", location: "Bursa Uludağ Üniversitesi", desc: "Ramazan ayında kardeşlik soframızda öğrencilerle bir araya geldik.", tags: ["iftar", "ramazan", "manevi"], link: "2025-2026/iftar-sofrasi-bulusmasi-2526.html" },
+    { id: 25, title: "Sosyolojik Kurum Olarak Aile", academicYear: "2025/2026", category: "Sosyoloji", date: "25 Aralık", location: "B Blok 1. Kat Sosyal Alan", desc: "Prof. Dr. Vejdi Bilgin ile aile kurumunu sosyolojik açıdan değerlendirdik.", tags: ["hasbihal", "aile", "sosyoloji"], link: "2025-2026/sosyolojik-kurum-olarak-aile-2526.html" },
+    { id: 24, title: "Aile Kurumunda İktisadi Bakış", academicYear: "2025/2026", category: "Sosyoloji", date: "18 Aralık", location: "B Blok 1. Kat Sosyal Alan", desc: "Aile kurumuna iktisadi perspektiften bakış.", tags: ["hasbihal", "aile", "iktisat"], link: "2025-2026/aile-kurumunda-iktisadi-bakis-2526.html" },
+    { id: 23, title: "1. Hasbihal: Din ve Aile", academicYear: "2025/2026", category: "Manevi", date: "11 Aralık", location: "B Blok Yeşil Salon", desc: "Hasbihal serimizin ilk programı.", tags: ["hasbihal", "sohbet", "manevi"], link: "2025-2026/din-ve-aile-2526.html" },
+    { id: 22, title: "Tanışma Etkinliği", academicYear: "2025/2026", category: "Sosyal", date: "7 Aralık", location: "BTÜ Topluluk Odası", desc: "Yeni üyelerimizle tanışma programı.", tags: ["tanışma", "sosyal", "üyeler"], link: "2025-2026/tanisma-etkinligi-2526.html" },
+    { id: 21, title: "İkindi Buluşmaları", academicYear: "2025/2026", category: "Manevi", date: "16 Kasım", location: "Yeşil Camii", desc: "Kardeşlerimizle birlikte ikindi namazı sonrası sohbet ve çay buluşması.", tags: ["ikindi", "namaz", "manevi", "sohbet"], link: "2025-2026/ikindi-bulusmalari-2526.html" },
+    { id: 20, title: "Milli Ağaçlandırma Günü", academicYear: "2025/2026", category: "Doğa", date: "11 Kasım", location: "BTÜ Kampüsü", desc: "Üniversite kampüsünde fidan dikme etkinliği.", tags: ["ağaç", "fidan", "doğa", "kampüs"], link: "2025-2026/milli-agaclandirma-gunu-2526.html" },
+    { id: 19, title: "Dönemin Planlanması", academicYear: "2024/2025", category: "Sosyal", date: "28 Ekim 2024", location: "TDV Şehreküstü Genç Merkezi", desc: "Yönetim kurulu üyeleri planlama toplantısında kahvaltıda bir araya geldi.", tags: ["toplantı", "planlama", "kahvaltı"], link: "2024-2025/donem-planlamasi-2425.html" },
+    { id: 18, title: "Tanışma Etkinliği", academicYear: "2024/2025", category: "Sosyal", date: "1 Kasım 2024", location: "İbrahim Paşa Diyanet Genç Ofis", desc: "Üniversite öğrencilerimizle kaynaşıp tanıştığımız güzel bir etkinlik.", tags: ["tanışma", "gençlik"], link: "2024-2025/tanisma-etkinligi-2425.html" },
+    { id: 17, title: "Milli Ağaçlandırma Günü", academicYear: "2024/2025", category: "Doğa", date: "11 Kasım 2024", location: "Uludağ Üniversitesi", desc: "Milli Ağaçlandırma Günü’nde fidan dikme etkinliğimizi gerçekleştirdik.", tags: ["fidan", "doğa", "çevre"], link: "2024-2025/milli-agaclandirma-gunu-2425.html" },
+    { id: 16, title: "Çanta Boyama Atölyesi", academicYear: "2024/2025", category: "Sanat", date: "15 Kasım 2024", location: "Bursa", desc: "Organizasyonumuz ile hanımlara özel Çanta Boyama Atölyesi düzenledik.", tags: ["atölye", "boyama", "sanat", "hanımlara özel"], link: "2024-2025/canta-boyama-atolyesi-2425.html" },
+    { id: 15, title: "İkindi Buluşması: Emir Sultan", academicYear: "2024/2025", category: "Manevi", date: "20 Kasım 2024", location: "Emir Sultan Camii", desc: "Mustafa Kara hocamızın anlatımı ile Emir Sultan hazretleri hasbihali.", tags: ["ikindi", "emir sultan", "manevi"], link: "2024-2025/ikindi-bulusmalari-2425.html" },
+    { id: 14, title: "Hasbihal: Ahlak Nedir?", academicYear: "2024/2025", category: "Sosyoloji", date: "5 Aralık 2024", location: "Yıldırım Beyazıt Yerleşkesi", desc: "Doç. Dr. Mehmet Ulukütük eşliğinde Ahlak Nedir konusunu konuştuk.", tags: ["hasbihal", "ahlak", "farkındalık"], link: "2024-2025/ahlak-nedir-2425.html" },
+    { id: 13, title: "Sosyal Medya Ahlakı", academicYear: "2024/2025", category: "Sosyoloji", date: "12 Aralık 2024", location: "BTÜ Kampüsü", desc: "Ekber Şah Ahmedi ile sosyal medya ahlakını ele aldığımız sohbet.", tags: ["sosyal medya", "ahlak", "sohbet"], link: "2024-2025/sosyal-medya-ahlaki-2425.html" },
+    { id: 12, title: "İktisat Ahlakı", academicYear: "2024/2025", category: "Sosyoloji", date: "19 Aralık 2024", location: "Sosyal Alan", desc: "İktisat ve ahlak ilişkisi üzerine Fahriye Afacan ile sohbet.", tags: ["iktisat", "ahlak", "sohbet"], link: "2024-2025/iktisat-ahlaki-2425.html" },
+    { id: 11, title: "Cuma Seminerleri Başladı", academicYear: "2024/2025", category: "Manevi", date: "20 Aralık 2024", location: "Kadın Mescidi", desc: "Kadınlara yönelik ilim ve muhabbet dolu Cuma Seminerlerine başladık.", tags: ["cuma", "seminer", "manevi"], link: "2024-2025/cuma-seminerleri-2425.html" },
+    { id: 10, title: "Toplumsal Ahlak", academicYear: "2024/2025", category: "Sosyoloji", date: "26 Aralık 2024", location: "Sosyal Alan", desc: "Toplumsal Ahlak üzerine Doç. Dr. Rıdvan Şimşek ile bir araya geldik.", tags: ["toplumsal ahlak", "etik"], link: "2024-2025/toplumsal-ahlak-2425.html" },
+    { id: 9, title: "Kudüs Konferansı", academicYear: "2024/2025", category: "Toplumsal Duyarlılık", date: "3 Ocak 2025", location: "Diyanet Genç Ofis", desc: "Kudüs’ün dünya barışı için taşıdığı derin anlamı konuştuk.", tags: ["kudüs", "barış", "konferans"], link: "2024-2025/kudus-konferansi-2425.html" },
+    { id: 8, title: "Çöreler İlkokulu Ziyareti", academicYear: "2024/2025", category: "Sosyal Sorumluluk", date: "14 Ocak 2025", location: "Orhaneli", desc: "Köy okulunu ziyaret ettik, yüz boyama ve oyunlarla çocukları güldürdük.", tags: ["köy okulu", "ziyaret", "sosyal sorumluluk"], link: "2024-2025/koy-okulu-ziyareti-2425.html" },
+    { id: 7, title: "Mus'ab Ağlarken", academicYear: "2024/2025", category: "Sanat", date: "12 Mart 2025", location: "Mimar Sinan Yerleşkesi", desc: "Geçerken Topluluğu gönüllü öğrencileri tarafından tiyatro sahnelendi.", tags: ["tiyatro", "sanat", "gösteri"], link: "2024-2025/musab-aglarken-2425.html" },
+    { id: 6, title: "İftar Yemeği Buluşması", academicYear: "2024/2025", category: "Manevi", date: "21 Mart 2025", location: "Bursa TDV", desc: "Ramazan’ın manevi atmosferinde iftar yemeğinde bir araya geldik.", tags: ["iftar", "ramazan", "manevi"], link: "2024-2025/iftar-yemegi-bulusmasi-2425.html" },
+    { id: 5, title: "Tefekkür Yürüyüşü", academicYear: "2024/2025", category: "Doğa", date: "25 Nisan 2025", location: "Zeyniler Köyü", desc: "İbrahim Konak Hocamızın rehberliğinde doğayla iç içe tefekkür yürüyüşü.", tags: ["doğa", "yürüyüş", "tefekkür"], link: "2024-2025/tefekkur-yuruyusu-2425.html" },
+    { id: 4, title: "Çadır Nöbetine Destek", academicYear: "2024/2025", category: "Toplumsal Duyarlılık", date: "30 Nisan 2025", location: "Mete Cengiz Salonu", desc: "Filistin’de yaşanan zulme dikkat çekmek için çadır nöbetine destek verdik.", tags: ["filistin", "çadır", "dayanışma"], link: "2024-2025/cadir-nobetine-destek-2425.html" },
+    { id: 3, title: "İslam Ekonomisi", academicYear: "2024/2025", category: "Sosyoloji", date: "22 Mayıs 2025", location: "BTÜ Kampüsü", desc: "Faizsiz Bir Sistem Üzerine Mülahasalar konulu seminer programı.", tags: ["islam ekonomisi", "seminer", "iktisat"], link: "2024-2025/islam-ekonomisi-2425.html" },
+    { id: 2, title: "Çocuk Evleri Ziyareti", academicYear: "2024/2025", category: "Sosyal Sorumluluk", date: "25 Mayıs 2025", location: "Darulkurra Genç Ofis", desc: "Sırameşeler Çocuk Evlerindeki kızlarımıza yönelik düzenlenen buluşma.", tags: ["sosyal sorumluluk", "çocuk", "ziyaret"], link: "2024-2025/cocuk-evleri-ziyareti-2425.html" },
+    { id: 1, title: "Irgandı Köprüsü Atölye", academicYear: "2024/2025", category: "Sanat", date: "26 Mayıs 2025", location: "Irgandı Köprüsü", desc: "Tarihi Irgandı Köprüsü alanında piknik ve sulu boya atölyesi gerçekleştirdik.", tags: ["piknik", "sulu boya", "sanat", "atölye"], link: "2024-2025/irgandi-koprusu-atolye-2425.html" }
+  ];
+
+  let currentYear = 'all';
+  let searchQuery = '';
+
+  const eventsGrid = document.getElementById('eventsGrid');
+  const searchInput = document.getElementById('searchInput');
+  const filterBtns = document.querySelectorAll('.filter-btn');
+
+  function getFilteredEvents() {
+    let filtered = events;
+    if(currentYear !== 'all') filtered = filtered.filter(val => val.academicYear === currentYear);
+    if(searchQuery !== '') {
+      const q = searchQuery.toLowerCase();
+      filtered = filtered.filter(val => 
+        val.title.toLowerCase().includes(q) || val.desc.toLowerCase().includes(q) ||
+        val.location.toLowerCase().includes(q) || val.tags.some(tag => tag.toLowerCase().includes(q))
+      );
+    }
+    return filtered;
+  }
+
+  function renderEvents(eventsToRender) {
+    eventsGrid.innerHTML = '';
+    if(eventsToRender.length === 0) {
+      eventsGrid.innerHTML = '<div class="no-results">Bu kriterlere uyan etkinlik bulunamadı.</div>';
+      return;
+    }
+    eventsToRender.forEach(event => {
+      const card = document.createElement('div');
+      card.className = 'event-card';
+      card.innerHTML = `
+        <div class="event-card-inner">
+          <div class="event-header-row">
+            <span class="category-badge">${event.category}</span>
+            <span class="event-year-tag">${event.academicYear}</span>
+          </div>
+          <h3 class="event-title">${event.title}</h3>
+          <div class="event-meta">
+            <span><i class="fa-regular fa-calendar"></i> ${event.date}</span>
+            <span><i class="fa-solid fa-location-dot"></i> ${event.location}</span>
+          </div>
+          <p class="event-desc">${event.desc}</p>
+          <a href="${event.link}" class="read-more-link">
+            Etkinliği İncele <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      `;
+      eventsGrid.appendChild(card);
+    });
+  }
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      currentYear = e.target.getAttribute('data-year');
+      renderEvents(getFilteredEvents());
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim();
+      renderEvents(getFilteredEvents());
+    });
+  }
+
+  renderEvents(getFilteredEvents());
+</script>
+
+<script src="/assets/js/navbar.js"></script>
+<script src="/assets/js/footer.js"></script>
+<script src="/assets/js/script.js"></script>
+</body>
+</html>

@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light only">
   <meta name="description" content="BTÜ Geçerken Topluluğu - Geçerken Güzel Bir İz Bırak">
   
   <meta property="og:title" content="Geçerken Güzel Bir İz Bırak">
@@ -12,7 +13,7 @@
   
   <title>BTÜ Geçerken Topluluğu</title>
   
-  <link rel="icon" href="https://btugecerken.com/logogecerken-Photoroom (1).ico">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,31 +42,17 @@
   }
   </script>
 
-  <!-- Harici Tasarım Dosyalarımız -->
-  <link rel="stylesheet" href="navbar.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/assets/css/navbar.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=1.5">
+  <link rel="stylesheet" href="/assets/css/footer.css">
 </head>
 
 <body>
 
-<header class="custom-navbar" id="navbar-placeholder">
-  <!-- Navbar JavaScript tarafından otomatik yüklenecektir -->
-</header>
+<header class="custom-navbar" id="navbar-placeholder"></header>
 
 <!-- ═══ HERO BÖLÜMÜ ═══ -->
 <section class="hero">
-  <div class="hero-ornament">
-    <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#0e3a24" stroke-width="1">
-      <circle cx="250" cy="250" r="240"/>
-      <circle cx="250" cy="250" r="180"/>
-      <circle cx="250" cy="250" r="120"/>
-      <polygon points="250,10 490,380 10,380" stroke-width="0.6"/>
-      <polygon points="250,490 10,120 490,120" stroke-width="0.6"/>
-      <line x1="250" y1="10" x2="250" y2="490"/>
-      <line x1="10" y1="250" x2="490" y2="250"/>
-    </svg>
-  </div>
-
   <div class="hero-inner">
     <div class="hero-text">
       <div class="hero-badge" data-reveal>
@@ -79,10 +66,10 @@
         Milli ve manevi değerlere bağlı, medeniyet perspektifine sahip bireyler yetiştirmeyi amaçlayan öğrenci topluluğumuzla üniversite yıllarına anlam katın.
       </p>
       <div class="hero-actions" data-reveal data-delay="3">
-        <a href="https://bys.btu.edu.tr/" target="_blank" class="btn-primary">
+        <a href="https://bys.btu.edu.tr/" target="_blank" rel="noopener noreferrer" class="btn-primary">
           <i class="fa-solid fa-user-plus"></i> Topluluğa Katıl
         </a>
-        <a href="https://github.com/btugecerken" target="_blank" class="btn-secondary">
+        <a href="https://github.com/btugecerken" target="_blank" rel="noopener noreferrer" class="btn-secondary">
           <i class="fab fa-github"></i> GitHub
         </a>
       </div>
@@ -90,13 +77,13 @@
 
     <div class="hero-visual" data-reveal data-delay="2">
       <div class="hero-logo-circle">
-        <img src="https://btugecerken.com/logogecerken-Photoroom (1).ico" alt="BTÜ Geçerken">
+        <img src="/favicon.ico" alt="BTÜ Geçerken">
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══ SON GELİŞMELER & DUYURULAR (BAKIM & BLOG & ETKİNLİK) ═══ -->
+<!-- ═══ SON GELİŞMELER & DUYURULAR ═══ -->
 <section class="home-updates-section">
   <div class="updates-container">
     <div class="updates-header">
@@ -105,112 +92,327 @@
       <div class="ornament-divider"><span>✦</span></div>
     </div>
 
-    <div class="accordion-group">
-      <!-- Akordiyon 1: Mirasımız Kudüs Derneği Etkinlik Duyurusu -->
-      <details class="accordion-item" open>
-        <summary class="accordion-trigger">
-          <div class="trigger-left">
-            <span class="acc-badge" style="background: #009B77; color: #ffffff;">YAKLAŞAN ETKİNLİK</span>
-            <span class="acc-title">Kudüs'ün Tarihi Hafızası ve Geleceği - Dr. Cemal AMR</span>
-          </div>
-          <i class="fa-solid fa-chevron-down acc-arrow"></i>
-        </summary>
-        <div class="accordion-body">
-          <p>
-            Mirasımız Kudüs Derneği Bursa Temsilciliği ve Bursa Teknik Üniversitesi iş birliğiyle düzenlenen konferansta, Kudüslü tarihçi <strong>Dr. Cemal AMR</strong> konuğumuz oluyor. Kudüs'ün tarihi mirasını, bugünkü durumunu ve geleceğini ele alacağımız bu anlamlı programa tüm ilgililer davetlidir.
-          </p>
-
-          <!-- Detay Bilgileri Listesi -->
-          <div class="acc-event-meta" style="margin-top: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #475569;">
-            <div><i class="fa-solid fa-user-tie" style="color: #009B77; width: 18px;"></i> <strong>Konuşmacı:</strong> Dr. Cemal AMR (Kudüslü Tarihçi)</div>
-            <div><i class="fa-regular fa-calendar-check" style="color: #009B77; width: 18px;"></i> <strong>Tarih & Saat:</strong> 13 Kasım 2026 Cuma - 14:00</div>
-            <div><i class="fa-solid fa-location-dot" style="color: #009B77; width: 18px;"></i> <strong>Yer:</strong> Bursa Teknik Üniversitesi Mimar Sinan Kampüsü, Turkuaz Salon</div>
-          </div>
-
-          <!-- Aksiyon Butonları (Takvim ve WhatsApp) -->
-          <div class="acc-action-links" style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
-            <!-- Google Takvim Ekle Butonu -->
-            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Kud%C3%BCs%27%C3%BCn+Tarihi+Haf%C4%B1zas%C4%B1+ve+Gelece%C4%9Fi+-+Dr.+Cemal+AMR&dates=20261113T110000Z/20261113T123000Z&details=D%C3%BCzenleyen%3A+Miras%C4%B1m%C4%B1z+Kud%C3%BCs+Derne%C4%9Fi+Bursa+Temsilcili%C4%9Fi+%26+BT%C3%9C%0AKonu%C5%9Fmac%C4%B1%3A+Dr.+Cemal+AMR+%28Kud%C3%BCsl%C3%BC+Tarih%C3%A7i%29&location=Bursa+Teknik+%C3%9Cniversitesi+Mimar+Sinan+Kamp%C3%BCs%C3%BC+Turkuaz+Salon" target="_blank" rel="noopener noreferrer" class="acc-link-btn" style="display: inline-flex; align-items: center; gap: 6px; background: rgba(0, 155, 119, 0.08); color: #009B77; padding: 7px 14px; border-radius: 8px; font-family: 'Syne', sans-serif; font-size: 12.5px; font-weight: 700; text-decoration: none; border: 1.5px solid rgba(0, 155, 119, 0.25);">
-              <i class="fa-regular fa-calendar-plus"></i> Takvime Ekle
-            </a>
-            <!-- WhatsApp Grubu Butonu -->
-            <a href="https://chat.whatsapp.com/KQIRCum9ElLCY1kH4Ph9AP?s=cl&p=a&mlu=4&ilr=4" target="_blank" rel="noopener noreferrer" class="acc-link-btn" style="display: inline-flex; align-items: center; gap: 6px; background: #25D366; color: #ffffff; padding: 7px 14px; border-radius: 8px; font-family: 'Syne', sans-serif; font-size: 12.5px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.2);">
-              <i class="fa-brands fa-whatsapp"></i> WhatsApp Grubu
-            </a>
-          </div>
+    <!-- Akordiyon 1: Kurslar Modülü (Dinim İslam, Siyer-i Nebî & Web Arayüz Programlama) -->
+    <details class="accordion-item" open>
+      <summary class="accordion-trigger">
+        <div class="trigger-left">
+          <span class="acc-badge badge-green">YENİ MODÜL</span>
+          <span class="acc-title">BTÜ Geçerken Kurslar Yayında: Dinim İslam, Siyer-i Nebî & Web Arayüz Programlama</span>
         </div>
-      </details>
-
-      <!-- Akordiyon 2: Bakım Duyurusu -->
-      <details class="accordion-item">
-        <summary class="accordion-trigger">
-          <div class="trigger-left">
-            <span class="acc-badge" style="background: #e67e22; color: #ffffff;">SİSTEM DUYURUSU</span>
-            <span class="acc-title">Planlı Sunucu Yükseltmesi ve Altyapı Bakım Çalışması</span>
-          </div>
-          <i class="fa-solid fa-chevron-down acc-arrow"></i>
-        </summary>
-        <div class="accordion-body">
-          <p>
-            Dijital platform altyapımızı güçlendirmek amacıyla planlı sunucu yükseltmesi ve optimizasyon çalışması yürütülmektedir. Bu süreçte ana sitemiz, yapay zekâ servislerimiz, Lab araçlarımız, Docs dokümantasyon merkezimiz ve PDF okuyucumuzda geçici yavaşlamalar veya anlık kesintiler yaşanabilir. Anlayışınız için teşekkür ederiz.
-          </p>
+        <i class="fa-solid fa-chevron-down acc-arrow"></i>
+      </summary>
+      <div class="accordion-body">
+        <p>
+          Etkileşimli <strong>Kurslar</strong> modülümüzde üç program yayında: <strong>Diyanet İşleri Başkanlığı'nın "Dinim İslam: Temel Bilgiler"</strong> eserinden esinlenerek hazırlanan 4 kur, 24 ünitelik seri; <strong>Osman Keskioğlu'nun "Siyer-i Nebî"</strong> eseri esas alınarak hazırlanan Mekke ve Medine Devri (2 kur, 26 ünite) programı ve canlı kod editörüyle <strong>HTML, CSS, Bootstrap, JavaScript, DOM, Fetch ve React</strong> konularını kapsayan <strong>Web Arayüz Programlama</strong> (2 kur, 8 ünite, ara ve final uygulama sınavlı) eğitimi. Tüm kurslarda üniteleri tamamlayıp sınavlarını geçerek doğrulanabilir dijital sertifikanızı alabilirsiniz.
+        </p>
+        <div class="acc-action-links">
+          <a href="/kurslar/dinim-islam/" class="acc-link-btn acc-btn-green">
+            <i class="fa-solid fa-book-open"></i> Dinim İslam
+          </a>
+          <a href="/kurslar/siyer-i-nebi/" class="acc-link-btn acc-btn-green">
+            <i class="fa-solid fa-mosque"></i> Siyer-i Nebî
+          </a>
+          <a href="/kurslar/web-arayuz/" class="acc-link-btn acc-btn-green">
+            <i class="fa-solid fa-code"></i> Web Arayüz Programlama
+          </a>
+          <a href="/kurslar/" class="acc-link-btn">
+            <i class="fa-solid fa-graduation-cap"></i> Tüm Kurslar
+          </a>
         </div>
-      </details>
+      </div>
+    </details>
 
-      <!-- Akordiyon 3: Blog Duyurusu -->
-      <details class="accordion-item">
-        <summary class="accordion-trigger">
-          <div class="trigger-left">
-            <span class="acc-badge warning">YENİ BLOG</span>
-            <span class="acc-title">Bir Ekosistemin İki Ayrı Modeli: BTÜ Geçerken AI V2.1 ve Farabi AI BETA</span>
-          </div>
-          <i class="fa-solid fa-chevron-down acc-arrow"></i>
-        </summary>
-        <div class="accordion-body">
-          <p>
-            BTÜ Geçerken yapay zekâ ekosisteminin gelişim sürecini keşfedin. Kullanıcı deneyimine odaklanan BTÜ Geçerken AI ile araştırma ve geliştirme süreçlerinde kullanılan deneysel Farabi AI BETA'nın ortaya çıkış hikâyesini, görev alanlarını ve ekosistem içerisindeki rollerini ele alıyoruz.
-          </p>
-          <div class="acc-action-links" style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
-            <a href="ekosistemin-iki-yapay-zekasi.html" class="acc-link-btn" style="display: inline-flex; align-items: center; gap: 6px; background: #009B77; color: #ffffff; padding: 7px 14px; border-radius: 8px; font-family: 'Syne', sans-serif; font-size: 12.5px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 12px rgba(0, 155, 119, 0.2);">
-              <i class="fa-solid fa-newspaper"></i> Blog Yazısını Oku
-            </a>
-            <a href="btugecerkenblog.html" class="acc-link-btn" style="display: inline-flex; align-items: center; gap: 6px; background: rgba(0, 155, 119, 0.08); color: #009B77; padding: 7px 14px; border-radius: 8px; font-family: 'Syne', sans-serif; font-size: 12.5px; font-weight: 700; text-decoration: none; border: 1px solid rgba(0, 155, 119, 0.2);">
-              <i class="fa-solid fa-arrow-right"></i> Tüm Blog Yazıları
-            </a>
-          </div>
+    <!-- Akordiyon 2: Sahi (Geçici Test Yayını) -->
+    <details class="accordion-item">
+      <summary class="accordion-trigger">
+        <div class="trigger-left">
+          <span class="acc-badge badge-green">YENİ TEST</span>
+          <span class="acc-title">Sahi Yayında: Günlük Odaklanma, Niyet ve Farkındalık Platformu</span>
         </div>
-      </details>
+        <i class="fa-solid fa-chevron-down acc-arrow"></i>
+      </summary>
+      <div class="accordion-body">
+        <p>
+          Geliştirme ve test süreci kapsamında <strong>Sahi</strong> platformumuz geçici olarak <strong>sahi.btugecerken.com</strong> üzerinden erişime açıldı. Günlük takip, odaklanma alanı, niyet günlüğü, Kur’an yoldaşlığı ve farkındalık modüllerini deneyimleyebilir, gördüğünüz aksaklıkları bizimle paylaşarak geliştirme sürecine katkı sunabilirsiniz.
+        </p>
+        <div class="acc-action-links">
+          <a href="https://sahi.btugecerken.com" target="_blank" rel="noopener noreferrer" class="acc-link-btn acc-btn-green">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Sahi'yi Aç
+          </a>
+          <a href="mailto:lab@btugecerken.com?subject=Sahi%20Test%20Geri%20Bildirim" class="acc-link-btn acc-btn-outline">
+            <i class="fa-solid fa-bug"></i> Geri Bildirim Gönder
+          </a>
+        </div>
+      </div>
+    </details>
+
+    
+    <!-- Akordiyon 3: Filistin Hafıza Seçkisi -->
+    <details class="accordion-item">
+      <summary class="accordion-trigger">
+        <div class="trigger-left">
+          <span class="acc-badge badge-green">YENİ PROJE</span>
+          <span class="acc-title">Filistin Hafıza Seçkisi Yayında: Kitap, Film & Dizi Önerileri</span>
+        </div>
+        <i class="fa-solid fa-chevron-down acc-arrow"></i>
+      </summary>
+      <div class="accordion-body">
+        <p>
+          Filistin tarihini, kültürünü ve direniş hafızasını anlamaya yönelik hazırladığımız <strong>Filistin Hafıza Seçkisi</strong> platformumuz erişime açıldı. Topluluğumuzun derlediği eserleri inceleyebilir, siz de kendi kitap, film, dizi veya belgesel önerilerinizi doğrudan seçkiye ekleyebilirsiniz.
+        </p>
+        <div class="acc-action-links">
+          <a href="/filistin-oneri.html" class="acc-link-btn acc-btn-green">
+            <i class="fa-solid fa-book-open"></i> Seçkiyi İncele & Öneri Ekle
+          </a>
+        </div>
+      </div>
+    </details>
+
+    <!-- Akordiyon 4: BTÜ Geçerken Culture Sayı 3 & Mahya Sayı 7 -->
+    <details class="accordion-item">
+      <summary class="accordion-trigger">
+        <div class="trigger-left">
+          <span class="acc-badge badge-navy">YAYIN TAKVİMİ</span>
+          <span class="acc-title">BTÜ Geçerken Culture (Sayı 3) ve Mahya (Sayı 7) Yayında – Sınav Dönemi Arası</span>
+        </div>
+        <i class="fa-solid fa-chevron-down acc-arrow"></i>
+      </summary>
+      <div class="accordion-body">
+        <p>
+          Dijital yayınlarımızın en yeni sayıları okurlarıyla buluştu! Aylık kültür-sanat dergimiz <strong>BTÜ Geçerken Culture’ın 3. sayısı</strong> ile haftalık bültenimiz <strong>Mahya’nın 7. sayısını</strong> Dergilik üzerinden çevrimiçi okuyabilir veya PDF olarak indirebilirsiniz.
+        </p>
+        <p>
+          <strong>Sınav Dönemi Yayın Arası:</strong> Güz yarıyılı final ve bütünleme sınavlarının denk gelmesi sebebiyle <strong>Mahya</strong> dergisi <strong>20 Aralık, 27 Aralık, 3 Ocak, 10 Ocak, 17 Ocak ve 24 Ocak</strong> tarihlerinde yayımlanmayacaktır.
+        </p>
+        <ul>
+          <li><strong>Mahya 8. Sayı:</strong> 31 Ocak tarihinde yayımlanacaktır.</li>
+          <li><strong>BTÜ Geçerken Culture 4. Sayı:</strong> 15 Ocak yerine <strong>25 Ocak</strong> tarihinde yayımlanacaktır.</li>
+        </ul>
+        <div class="acc-action-links">
+          <a href="/publications/pdf-viewer.html?file=%2Fpublications%2Fculture%2FBTU_Gecerken_Culture_3.pdf&title=BT%C3%9C%20Ge%C3%A7erken%20Culture%20-%20Say%C4%B1%203" class="acc-link-btn acc-btn-green">
+            <i class="fa-solid fa-book-open"></i> Culture – Sayı 3'ü Oku
+          </a>
+          <a href="/publications/pdf-viewer.html?file=%2Fpublications%2Fmahya%2FMahya-Sayi_7.pdf&title=Mahya%20Dergisi%20-%20Say%C4%B1%207" class="acc-link-btn acc-btn-green">
+            <i class="fa-solid fa-book-open"></i> Mahya – Sayı 7'yi Oku
+          </a>
+          <a href="/publications/dergilik.html" class="acc-link-btn acc-btn-navy">
+            <i class="fa-solid fa-book-bookmark"></i> Dergilik Sayfasına Git
+          </a>
+        </div>
+      </div>
+    </details>
+
+    
+
+    <!-- Akordiyon 5: Web Ekibi Katılım Çağrısı -->
+    <details class="accordion-item">
+      <summary class="accordion-trigger">
+        <div class="trigger-left">
+          <span class="acc-badge badge-green">EKİBE KATIL</span>
+          <span class="acc-title">BTÜ Geçerken Topluluğu Web Ekibine Katılın</span>
+        </div>
+        <i class="fa-solid fa-chevron-down acc-arrow"></i>
+      </summary>
+      <div class="accordion-body">
+        <p>
+          Teknoloji, dijital yayıncılık, yapay zekâ ve kültür ekseninde üretim ekibimizi genişletiyoruz. <strong>Docs & GitHub</strong>, <strong>Blog</strong>, <strong>Etkinlik Kaydı</strong>, <strong>Lab</strong>, <strong>BTÜ Geçerken AI & Farabi AI</strong>, <strong>Mahya</strong> ve <strong>Culture</strong> dergileri ile <strong>Ubuntu sunucu bakımı</strong> alanlarında topluluğumuza katkı sunmak isterseniz başvuru formumuzu doldurabilirsiniz.
+        </p>
+        <div class="acc-action-links">
+          <a href="/katilim.html" class="acc-link-btn acc-btn-green">
+            <i class="fa-solid fa-code"></i> Başvuru Formuna Git
+          </a>
+        </div>
+      </div>
+    </details>
+
+    <!-- Akordiyon 6: BTÜ Geçerken Labs & AI Servisleri -->
+    <details class="accordion-item">
+      <summary class="accordion-trigger">
+        <div class="trigger-left">
+          <span class="acc-badge badge-navy">LABS & AI</span>
+          <span class="acc-title">BTÜ Geçerken Labs, AI Servisleri & Geri Bildirim Desteği</span>
+        </div>
+        <i class="fa-solid fa-chevron-down acc-arrow"></i>
+      </summary>
+      <div class="accordion-body">
+        <p>
+          Kaynak optimizasyonu tamamlanan <strong>BTÜ Geçerken Labs</strong> araçlarımız ile <strong>YK Reels Studio (v1.0)</strong> aktif olarak hizmet vermektedir. Bununla birlikte <strong>BTÜ Geçerken AI</strong> ve <strong>Farabi AI (BETA)</strong> servislerimizde küresel sunucu yoğunluğu ve API trafik sınırları nedeniyle zaman zaman anlık gecikmeler yaşanabilmektedir.
+        </p>
+        <p class="acc-sub-text">
+          Platformumuzu daha kararlı hale getirebilmemiz için; Lab araçlarında karşılaştığınız hataları veya AI servislerimizin trafik optimizasyonu ve mimarisine dair geliştirme önerilerinizi bizimle paylaşabilirsiniz.
+        </p>
+        <div class="acc-action-links">
+          <a href="https://lab.btugecerken.com" target="_blank" rel="noopener noreferrer" class="acc-link-btn acc-btn-green">
+            <i class="fa-solid fa-flask"></i> BTÜ Geçerken Labs'a Git
+          </a>
+          <a href="mailto:lab@btugecerken.com" class="acc-link-btn acc-btn-outline">
+            <i class="fa-solid fa-bug"></i> Lab Hata Bildirimi
+          </a>
+          <a href="mailto:ai@btugecerken.com" class="acc-link-btn acc-btn-navy">
+            <i class="fa-solid fa-envelope"></i> AI Geliştirici İletişim
+          </a>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ═══ ÜYE GEÇMİŞİ & KURS İLERLEMESİ (Sadece giriş yapanlara görünür) ═══ -->
+<section id="memberHistorySection" class="member-history-section" style="display:none;">
+  <div class="history-container">
+    <div class="history-header-row">
+      <div class="history-header-text">
+        <span class="section-label">KİŞİSEL ALANINIZ</span>
+        <h2 class="section-title">Kaldığınız <em>Yer</em> & Geçmiş</h2>
+        <div class="ornament-divider history-divider"><span>✦</span></div>
+      </div>
+
+      <div class="history-nav-arrows">
+        <button type="button" class="picks-arrow-btn" id="historyPrevBtn" aria-label="Önceki geçmiş kayıtları">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button type="button" class="picks-arrow-btn" id="historyNextBtn" aria-label="Sonraki geçmiş kayıtları">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="activeCourseCard" class="history-course-card" style="display:none;"></div>
+    <div class="history-slider-track" id="memberHistoryGrid"></div>
+  </div>
+</section>
+
+<!-- ═══ EKOSİSTEMİMİZDEN (SEKMELİ IFRAME ALANI) ═══ -->
+<section class="ecosystem-section" id="ekosistemimizden">
+  <div class="section-inner">
+    <div class="ecosystem-header">
+      <span class="section-label">DİJİTAL ALTYAPI</span>
+      <h2 class="section-title"><em>Ekosistemimizden</em></h2>
+      <div class="ornament-divider"><span>✦</span></div>
+    </div>
+
+    <div class="ecosystem-widget">
+      <div class="ecosystem-tabs" role="tablist" aria-label="BTÜ Geçerken Ekosistem Servisleri">
+        <button
+          type="button"
+          class="ecosystem-tab active"
+          role="tab"
+          aria-selected="true"
+          data-url="https://lab.btugecerken.com"
+          data-title="BTÜ Geçerken Lab"
+        >
+          <i class="fa-solid fa-flask"></i>
+          <span>Lab</span>
+        </button>
+
+        <button
+          type="button"
+          class="ecosystem-tab"
+          role="tab"
+          aria-selected="false"
+          data-url="https://farabiai.btugecerken.com"
+          data-title="Farabi AI"
+        >
+          <i class="fa-solid fa-sparkles"></i>
+          <span>Farabi</span>
+        </button>
+
+        <button
+          type="button"
+          class="ecosystem-tab"
+          role="tab"
+          aria-selected="false"
+          data-url="https://docs.btugecerken.com"
+          data-title="BTÜ Geçerken Docs"
+        >
+          <i class="fa-solid fa-book"></i>
+          <span>Docs</span>
+        </button>
+      </div>
+
+      <div class="ecosystem-frame-shell">
+        <div class="ecosystem-frame-bar">
+          <span class="ecosystem-active-url" id="ecoActiveUrl">
+            <i class="fa-solid fa-globe"></i> lab.btugecerken.com
+          </span>
+          <a
+            href="https://lab.btugecerken.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ecosystem-open-btn"
+            id="ecoExternalLink"
+          >
+            <span>Yeni Sekmede Aç</span>
+            <i class="fa-solid fa-up-right-from-square"></i>
+          </a>
+        </div>
+
+        <div class="ecosystem-iframe-wrap">
+          <iframe
+            id="ecosystemIframe"
+            src="https://lab.btugecerken.com"
+            title="BTÜ Geçerken Lab"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="clipboard-write"
+          ></iframe>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ═══ ANA TEMA UYUMLU DERGİLİK VİTRİN BANDI ═══ -->
-<section class="home-dergilik-banner-light">
-  <div class="dergilik-light-inner">
-    <div class="dergilik-light-content">
-      <span class="dergilik-tag"><i class="fa-solid fa-feather-pointed"></i> DİJİTAL YAYINCILIK</span>
-      <h2 class="dergilik-title">BTÜ Geçerken Dergilik <em>Yayında</em></h2>
-      <p class="dergilik-desc">
-        Account Originals özel koleksiyonu, medeniyet ve tefekkür bülteni <strong>Mahya</strong> ve üniversite kültürünü yansıtan <strong>BTÜ Geçerken Culture</strong> tek bir dijital rafta buluştu. İster tarayıcıda notlar alarak okuyun, ister PDF olarak cihazınıza indirin.
-      </p>
-      <div class="dergilik-actions">
-        <a href="dergilik.html" class="btn-dergilik-explore">
-          <i class="fa-solid fa-book-open"></i> Kütüphaneyi Keşfet
-        </a>
-        <span class="dergilik-period-pill">
-  <i class="fa-regular fa-calendar-check"></i> Mahya: <strong>Her Pazar</strong> &nbsp;|&nbsp; Culture: <strong>Her Ayın 15'i</strong>
-</span>
+<!-- ═══ SAHİ DUYURU POP-UP ═══ -->
+<div id="announcementPopup" class="announcement-modal-overlay">
+  <div class="announcement-modal-card">
+    <button id="closeAnnouncement" class="announcement-close-btn" aria-label="Kapat">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="announcement-header">
+      <div class="announcement-icon">
+        <i class="fa-solid fa-compass"></i>
       </div>
+      <span class="announcement-tag">Geçici Test Yayını</span>
+      <h3 class="announcement-title">Sahi Yayında: sâhî.btugecerken.com</h3>
     </div>
-    <div class="dergilik-light-deco">
-      <div class="deco-circle">
-        <i class="fa-solid fa-book-bookmark"></i>
+
+    <div class="announcement-content">
+      <div class="announcement-dual-grid">
+        <div class="ann-feature-box">
+          <span class="ann-box-badge badge-blog">ODAK & TAKİP</span>
+          <h4 class="ann-box-title">Günlük Yolculuğunu Planla</h4>
+          <p class="ann-box-desc">
+            Odaklanma sayacı, günlük niyet defteri, Kur’an yoldaşlığı ve farkındalık içeriklerini geçici test ortamımızda doğrudan tarayıcından deneyebilirsin.
+          </p>
+          <a href="https://sahi.btugecerken.com" target="_blank" rel="noopener noreferrer" class="ann-btn ann-btn-primary">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            <span>Sahi'yi Deneyimle</span>
+          </a>
+        </div>
+
+        <div class="ann-feature-box">
+          <span class="ann-box-badge badge-lab">TEST & GERİ BİLDİRİM</span>
+          <h4 class="ann-box-title">Geliştirmeye Katkı Sun</h4>
+          <p class="ann-box-desc">
+            Bu sürüm aktif olarak elden geçirilmektedir. Karşılaştığın arayüz hatalarını, hız sorunlarını veya önerilerini ekibimize doğrudan iletebilirsin.
+          </p>
+          <a href="mailto:lab@btugecerken.com?subject=Sahi%20Test%20Geri%20Bildirim" class="ann-btn ann-btn-navy">
+            <i class="fa-solid fa-bug"></i>
+            <span>Hata / Öneri Bildir</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="announcement-footer-action">
+        <button type="button" id="dismissAnnouncementBtn" class="ann-btn ann-btn-secondary">
+          <i class="fa-solid fa-check"></i>
+          <span>Kapat ve Siteye Devam Et</span>
+        </button>
       </div>
     </div>
   </div>
-</section>
-
-
+</div>
 
 <!-- ═══ HAKKIMIZDA ═══ -->
 <section class="about-section">
@@ -218,7 +420,7 @@
     <div class="about-grid">
       <div class="about-image-block" data-reveal>
         <div class="about-pattern-box">
-          <img src="https://cdn1.site-media.eu/images/114/22934790/GeerkenLogo-Photoroom-82aMDiSMSNM52OeysD1XRQ-EgWrwxwoIVNv8WhyNw0qWA.png" alt="Geçerken Logo">
+          <img src="/favicon.ico" alt="Geçerken Logo">
         </div>
       </div>
 
@@ -230,7 +432,7 @@
           "Geçerken güzel bir iz bırakmak; en kalıcı eser, en değerli miras."
         </blockquote>
         <p class="about-text" data-reveal data-delay="3">
-          BTU Geçerken Topluluğu, Bursa Teknik Üniversitesi bünyesinde faaliyet gösteren resmî bir öğrenci topluluğudur. Gençlerin milli ve manevi değerlere bağlı, medeniyet perspektifine sahip bireyler olarak yetişmelerine katkı sağlamayı amaçlar.
+          BTÜ Geçerken Topluluğu, Bursa Teknik Üniversitesi bünyesinde faaliyet gösteren resmî bir öğrenci topluluğudur. Gençlerin milli ve manevi değerlere bağlı, medeniyet perspektifine sahip bireyler olarak yetişmelerine katkı sağlamayı amaçlar.
         </p>
         <p class="about-text" data-reveal data-delay="3">
           Panel, konferans ve sempozyumlar düzenleyerek öğrencilerin sosyal, mesleki ve ilmî gelişimlerine destek olur; alanında uzman isimlerle buluşmalar organize ederek ufukları genişletir.
@@ -243,40 +445,40 @@
 <!-- ═══ AMAÇLARIMIZ ═══ -->
 <section class="goals-section">
   <div class="section-inner">
-    <p class="section-label" data-reveal>Amaçlarımız</p>
+    <p class="section-label" data-reveal>Faaliyetlerimiz</p>
     <h2 class="section-title" data-reveal data-delay="1">Neler <em>Yapıyoruz?</em></h2>
     <div class="ornament-divider" data-reveal data-delay="1"><span>✦</span></div>
 
     <div class="goals-grid">
       <div class="goal-card" data-reveal data-delay="1">
-        <div class="goal-icon"><i class="fa-solid fa-seedling"></i></div>
-        <h3 class="goal-title">Sosyal & Mesleki Gelişim</h3>
-        <p class="goal-desc">Öğrencilerin hem sosyal hem de mesleki açıdan kendilerini geliştirmelerine zemin hazırlar.</p>
+        <div class="goal-icon"><i class="fa-solid fa-book-quran"></i></div>
+        <h3 class="goal-title">İlmî Dersler</h3>
+        <p class="goal-desc">Siyer, fıkıh, Kur'an, Arapça ve tefsir derslerini her hafta düzenli olarak yapıyoruz.</p>
       </div>
       <div class="goal-card" data-reveal data-delay="2">
-        <div class="goal-icon"><i class="fa-solid fa-book-open"></i></div>
-        <h3 class="goal-title">İlmî Buluşmalar</h3>
-        <p class="goal-desc">Manevi ve ilmî gelişim alanlarında uzmanlarla söyleşi ve buluşmalar organize eder.</p>
+        <div class="goal-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+        <h3 class="goal-title">Akademi Söyleşileri</h3>
+        <p class="goal-desc">Alanında uzman akademisyenlerle panel, konferans ve sempozyum düzenliyoruz.</p>
       </div>
       <div class="goal-card" data-reveal data-delay="3">
         <div class="goal-icon"><i class="fa-solid fa-mosque"></i></div>
-        <h3 class="goal-title">İslami İlimler</h3>
-        <p class="goal-desc">İslami ilimlere ilgisi olan öğrencilere güncel bilgiler ve kaynaklar sunar.</p>
+        <h3 class="goal-title">Medeniyet Bilinci</h3>
+        <p class="goal-desc">Milli ve manevi değerlere bağlı, medeniyet perspektifine sahip bireyler yetişmesine katkı veriyoruz.</p>
       </div>
       <div class="goal-card" data-reveal data-delay="1">
-        <div class="goal-icon"><i class="fa-solid fa-microphone-lines"></i></div>
-        <h3 class="goal-title">Etkinlik & Konferans</h3>
-        <p class="goal-desc">Panel, konferans, sempozyum gibi çeşitli etkinlikler düzenleyerek bilgi paylaşımını destekler.</p>
+        <div class="goal-icon"><i class="fa-solid fa-seedling"></i></div>
+        <h3 class="goal-title">Sosyal & Mesleki Gelişim</h3>
+        <p class="goal-desc">Öğrencilerin sosyal ve mesleki açıdan kendilerini geliştirmesine zemin hazırlıyor, üniversitedeki birikimi mesleğe taşımalarına köprü oluyoruz.</p>
       </div>
       <div class="goal-card" data-reveal data-delay="2">
-        <div class="goal-icon"><i class="fa-solid fa-star"></i></div>
-        <h3 class="goal-title">Özgüven Gelişimi</h3>
-        <p class="goal-desc">Kendini ifade etme ve sunum fırsatları sunarak öğrencilerin özgüvenini güçlendirir.</p>
+        <div class="goal-icon"><i class="fa-solid fa-compass"></i></div>
+        <h3 class="goal-title">Yol Arkadaşlığı</h3>
+        <p class="goal-desc">Yeni başlayan öğrencilere üniversite hayatında yol arkadaşı oluyor, tecrübe paylaşımıyla uyum sürecini kolaylaştırıyoruz.</p>
       </div>
       <div class="goal-card" data-reveal data-delay="3">
-        <div class="goal-icon"><i class="fa-solid fa-briefcase"></i></div>
-        <h3 class="goal-title">Mesleğe Hazırlık</h3>
-        <p class="goal-desc">Üniversitede edinilen bilgi birikimini mesleki hayata dönüştürmek için köprü kurar.</p>
+        <div class="goal-icon"><i class="fa-solid fa-people-group"></i></div>
+        <h3 class="goal-title">Birlikte Üretmek</h3>
+        <p class="goal-desc">Uludağ Geçerken ve Diyanet Gençlik Merkezi gibi kurumlarla ortak programlar yapıyor, kampüste aidiyet ve dayanışma ortamı sunuyoruz.</p>
       </div>
     </div>
   </div>
@@ -287,13 +489,13 @@
   <div class="join-inner">
     <p class="join-arabic" data-reveal>بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
     <h2 class="join-title" data-reveal data-delay="1">
-      Sen de <em>İz Bırak</em><br>Topluluğumuza Katıl
+      Sen de <em>İz Bırak</em><br>Üretim Ekibimize Katıl
     </h2>
     <p class="join-desc" data-reveal data-delay="2">
-      Üniversite yıllarına anlam katmak, değerli insanlarla buluşmak ve güzel bir iz bırakmak için bir adım at.
+      Yazılım, yapay zekâ, dergilik, blog ve etkinlik organizasyonlarında aktif rol alarak üniversite yıllarına kalıcı bir iz bırak.
     </p>
-    <a href="https://bys.btu.edu.tr/" target="_blank" class="btn-join" data-reveal data-delay="3">
-      <i class="fa-solid fa-user-plus"></i> Topluluğa Katılmak İçin Tıkla
+    <a href="/katilim.html" class="btn-join" data-reveal data-delay="3">
+      <i class="fa-solid fa-people-group"></i> Ekibe Katıl
     </a>
   </div>
 </section>
@@ -343,17 +545,17 @@
     <div class="ornament-divider" data-reveal data-delay="1"><span>✦</span></div>
 
     <div class="links-grid">
-      <a href="https://www.instagram.com/btugecerkentoplulugu/" target="_blank" class="link-card" data-reveal data-delay="1">
+      <a href="https://www.instagram.com/btugecerkentoplulugu/" target="_blank" rel="noopener noreferrer" class="link-card" data-reveal data-delay="1">
         <div class="link-card-icon ig"><i class="fab fa-instagram"></i></div>
         <div class="link-card-title">Instagram</div>
         <div class="link-card-sub">@btugecerkentoplulugu</div>
       </a>
-      <a href="https://github.com/btugecerken" target="_blank" class="link-card" data-reveal data-delay="2">
+      <a href="https://github.com/btugecerken" target="_blank" rel="noopener noreferrer" class="link-card" data-reveal data-delay="2">
         <div class="link-card-icon web" style="background:rgba(0,0,0,0.06);color:#1a1a18;"><i class="fab fa-github"></i></div>
         <div class="link-card-title">GitHub</div>
         <div class="link-card-sub">github.com/btugecerken</div>
       </a>
-      <a href="https://chat.whatsapp.com/KQIRCum9ElLCY1kH4Ph9AP" target="_blank" class="link-card" data-reveal data-delay="3">
+      <a href="https://chat.whatsapp.com/KQIRCum9ElLCY1kH4Ph9AP" target="_blank" rel="noopener noreferrer" class="link-card" data-reveal data-delay="3">
         <div class="link-card-icon wa"><i class="fab fa-whatsapp"></i></div>
         <div class="link-card-title">WhatsApp Grubu</div>
         <div class="link-card-sub">Topluluğa Katıl</div>
@@ -367,66 +569,302 @@
 	
 <!-- ═══ FLOATING SOCIAL BAR ═══ -->
 <div class="social-bar">
-  <a href="https://chat.whatsapp.com/KQIRCum9ElLCY1kH4Ph9AP?s=cl&p=a&mlu=4&ilr=4" target="_blank" class="wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-  <a href="https://github.com/btugecerken" target="_blank" class="gh" title="GitHub"><i class="fab fa-github"></i></a>
-  <a href="https://www.instagram.com/btugecerkentoplulugu/" target="_blank" class="ig" title="Instagram"><i class="fab fa-instagram"></i></a>
-  <a href="https://www.youtube.com/@BT%C3%9CGe%C3%A7erkenToplulu%C4%9Fu" target="_blank" class="yt" title="YouTube"><i class="fab fa-youtube"></i></a>
+  <a href="https://chat.whatsapp.com/KQIRCum9ElLCY1kH4Ph9AP?s=cl&p=a&mlu=4&ilr=4" target="_blank" rel="noopener noreferrer" class="wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  <a href="https://github.com/btugecerken" target="_blank" rel="noopener noreferrer" class="gh" title="GitHub"><i class="fab fa-github"></i></a>
+  <a href="https://www.instagram.com/btugecerkentoplulugu/" target="_blank" rel="noopener noreferrer" class="ig" title="Instagram"><i class="fab fa-instagram"></i></a>
 </div>
 
 <!-- HARİCİ BETİKLERİMİZ -->
-<script src="navbar.js"></script>
-<script src="script.js"></script>
+<script src="/assets/js/navbar.js"></script>
+<script src="/assets/js/footer.js"></script>
+<script src="/assets/js/script.js"></script>
 
-<!-- ═══ ETKİNLİK DUYURU POP-UP ═══ -->
-<div id="announcementPopup" class="announcement-modal-overlay">
-  <div class="announcement-modal-card">
-    <!-- Kapatma Butonu -->
-    <button id="closeAnnouncement" class="announcement-close-btn" aria-label="Kapat">
-      <i class="fa-solid fa-xmark"></i>
-    </button>
-
-    <!-- Afiş Görseli -->
-    <div class="announcement-media">
-      <img src="https://btugecerken.com/13kasim2026.jpg" alt="Kudüs'ün Tarihi Hafızası ve Geleceği Afişi" id="announcementImg">
-      <!-- Yukarı taşınan rozet -->
-    </div>
-
-    <!-- Metin ve Detay Alanı -->
-    <div class="announcement-content">
-      <h3 class="announcement-title">Kudüs'ün Tarihi Hafızası ve Geleceği</h3>
-      
-      <div class="announcement-meta">
-        <div class="meta-row">
-          <i class="fa-solid fa-user-tie"></i>
-          <span><strong>Konuşmacı:</strong> Dr. Cemal AMR (Kudüslü Tarihçi)</span>
-        </div>
-        <div class="meta-row">
-          <i class="fa-regular fa-calendar-check"></i>
-          <span><strong>Tarih & Saat:</strong> 13 Kasım 2026 Cuma - 14:00</span>
-        </div>
-        <div class="meta-row">
-          <i class="fa-solid fa-location-dot"></i>
-          <span><strong>Yer:</strong> Bursa Teknik Üniversitesi Mimar Sinan Kampüsü, Turkuaz Salon</span>
-        </div>
-      </div>
-
-      <!-- Aksiyon Butonları -->
-      <div class="announcement-actions">
-        <!-- Google Calendar Ekleme Bağlantısı (14:00 - 15:30 TR Saati / 11:00 - 12:30 UTC) -->
-        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Kud%C3%BCs%27%C3%BCn+Tarihi+Haf%C4%B1zas%C4%B1+ve+Gelece%C4%9Fi+-+Dr.+Cemal+AMR&dates=20261113T110000Z/20261113T123000Z&details=Konu%C5%9Fmac%C4%B1%3A+Dr.+Cemal+AMR+%28Kud%C3%BCsl%C3%BC+Tarih%C3%A7i%29%0ABursa+Teknik+%C3%9Cniversitesi+%26+Miras%C4%B1m%C4%B1z+Kud%C3%BCs+Derne%C4%9Fi&location=Bursa+Teknik+%C3%9Cniversitesi+Mimar+Sinan+Kamp%C3%BCs%C3%BC+Turkuaz+Salon" target="_blank" rel="noopener noreferrer" class="ann-btn ann-btn-cal">
-          <i class="fa-regular fa-calendar-plus"></i> Takvime Ekle
-        </a>
-        <!-- WhatsApp Grubu Bağlantısı -->
-        <a href="https://chat.whatsapp.com/KQIRCum9ElLCY1kH4Ph9AP?s=cl&p=a&mlu=4&ilr=4" target="_blank" rel="noopener noreferrer" class="ann-btn ann-btn-wp">
-          <i class="fa-brands fa-whatsapp"></i> WhatsApp Grubu
-        </a>
-      </div>
-    </div>
-  </div>
-</div>
-
+<!-- ═══ ÜYE GEÇMİŞİ & KURS İLERLEMESİ STİL VE BETİK ═══ -->
 <style>
-  /* ═══ POP-UP CSS ═══ */
+  .member-history-section {
+    background: #faf8f5;
+    padding: 64px 20px;
+    border-top: 1px solid rgba(0, 155, 119, 0.14);
+    border-bottom: 1px solid rgba(0, 155, 119, 0.14);
+  }
+  .history-container {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  .history-course-card {
+    background: #ffffff;
+    border: 1.5px solid rgba(0, 155, 119, 0.28);
+    border-radius: 18px;
+    padding: 22px 24px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    box-shadow: 0 10px 28px rgba(0, 35, 102, 0.06);
+  }
+  .hc-left {
+    flex: 1;
+    min-width: 240px;
+  }
+  .hc-badge {
+    display: inline-block;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: #009B77;
+    background: rgba(0, 155, 119, 0.12);
+    padding: 4px 10px;
+    border-radius: 50px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .hc-title {
+    font-family: 'Amiri', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #002366;
+    margin: 0 0 8px 0;
+  }
+  .hc-progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hc-progress-bar {
+    flex: 1;
+    max-width: 320px;
+    height: 10px;
+    background: rgba(0, 35, 102, 0.08);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .hc-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #009B77, #40E0D0);
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+  .hc-percent {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #002366;
+  }
+  .hc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #009B77;
+    color: #ffffff;
+    text-decoration: none;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 12px 20px;
+    border-radius: 12px;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .hc-btn:hover {
+    background: #002366;
+    transform: translateY(-2px);
+  }
+  .history-item-card {
+    background: #ffffff;
+    border: 1px solid rgba(0, 155, 119, 0.18);
+    border-radius: 14px;
+    padding: 16px 18px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .history-item-card:hover {
+    transform: translateY(-3px);
+    border-color: #009B77;
+    box-shadow: 0 8px 20px rgba(0, 35, 102, 0.08);
+  }
+  .hi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .hi-type {
+    padding: 3px 9px;
+    border-radius: 6px;
+    text-transform: uppercase;
+  }
+  .hi-type-blog { background: rgba(0, 155, 119, 0.12); color: #008264; }
+  .hi-type-etkinlik { background: rgba(0, 35, 102, 0.1); color: #002366; }
+  .hi-type-dergi { background: rgba(207, 168, 74, 0.18); color: #7a5c12; }
+  .hi-type-kurs { background: rgba(64, 224, 208, 0.22); color: #005b52; }
+  .hi-date {
+    color: #6b7672;
+    font-weight: 600;
+  }
+  .hi-title {
+    font-family: 'Noto Serif TR', serif;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: #111a16;
+    line-height: 1.45;
+  }
+  .hi-meta {
+    font-family: 'Syne', sans-serif;
+    font-size: 11.5px;
+    color: #009B77;
+    font-weight: 600;
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    const section = document.getElementById("memberHistorySection");
+    const grid = document.getElementById("memberHistoryGrid");
+    const activeCard = document.getElementById("activeCourseCard");
+    const prevBtn = document.getElementById("historyPrevBtn");
+    const nextBtn = document.getElementById("historyNextBtn");
+
+    if (!section || !grid || !window.BTUGetUser || !window.BTUTracker) return;
+
+    const user = await window.BTUGetUser();
+    if (!user || !user.id) return;
+
+    const history = await window.BTUTracker.getUserHistory(12);
+    if (!history || history.length === 0) return;
+
+    const typeLabels = {
+      blog: "Blog",
+      etkinlik: "Etkinlik",
+      dergi: "Dergi",
+      kurs: "Kurs"
+    };
+
+    const escape = (str) => {
+      const div = document.createElement("div");
+      div.textContent = str == null ? "" : String(str);
+      return div.innerHTML;
+    };
+
+    const formatDate = (iso) => {
+      try {
+        return new Date(iso).toLocaleDateString("tr-TR", {
+          day: "numeric",
+          month: "short"
+        });
+      } catch {
+        return "";
+      }
+    };
+
+    const lastCourse = history.find((item) => item.item_type === "kurs");
+    if (lastCourse && activeCard) {
+      const kurNo = lastCourse.meta?.kur || 1;
+      const uniteNo = lastCourse.meta?.unite || 1;
+      const yuzde = typeof lastCourse.meta?.yuzde === "number" ? lastCourse.meta.yuzde : 0;
+
+      activeCard.innerHTML = `
+        <div class="hc-left">
+          <span class="hc-badge"><i class="fa-solid fa-graduation-cap"></i> Aktif Kurs • ${kurNo}. Kur</span>
+          <h3 class="hc-title">${escape(lastCourse.item_title)} (Ünite ${uniteNo})</h3>
+          <div class="hc-progress-wrap">
+            <div class="hc-progress-bar">
+              <div class="hc-progress-fill" style="width:${yuzde}%"></div>
+            </div>
+            <span class="hc-percent">%${yuzde} Tamamlandı</span>
+          </div>
+        </div>
+        <a href="${escape(lastCourse.item_slug)}" class="hc-btn">
+          <i class="fa-solid fa-play"></i> Kaldığın Yerden Devam Et
+        </a>
+      `;
+      activeCard.style.display = "flex";
+    }
+
+    grid.innerHTML = history.map((item) => {
+      const label = typeLabels[item.item_type] || "İçerik";
+      let metaText = "";
+      if (item.item_type === "kurs" && item.meta?.kur) {
+        metaText = `${item.meta.kur}. Kur • Ünite ${item.meta.unite || 1} • %${item.meta.yuzde ?? 0}`;
+      }
+      return `
+        <a href="${escape(item.item_slug)}" class="history-item-card">
+          <div class="hi-top">
+            <span class="hi-type hi-type-${escape(item.item_type)}">${escape(label)}</span>
+            <span class="hi-date">${formatDate(item.visited_at)}</span>
+          </div>
+          <div class="hi-title">${escape(item.item_title)}</div>
+          ${metaText ? `<div class="hi-meta">${escape(metaText)}</div>` : ""}
+        </a>
+      `;
+    }).join("");
+
+    const scrollAmount = () => Math.max(280, Math.floor(grid.clientWidth * 0.8));
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        grid.scrollBy({ left: -scrollAmount(), behavior: "smooth" });
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        grid.scrollBy({ left: scrollAmount(), behavior: "smooth" });
+      });
+    }
+
+    section.style.display = "block";
+  });
+</script>
+
+<!-- ═══ EKOSİSTEMİMİZDEN SEKME BETİĞİ ═══ -->
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const tabs = document.querySelectorAll(".ecosystem-tab");
+    const iframe = document.getElementById("ecosystemIframe");
+    const activeUrlLabel = document.getElementById("ecoActiveUrl");
+    const externalLink = document.getElementById("ecoExternalLink");
+
+    if (!tabs.length || !iframe) return;
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const url = tab.getAttribute("data-url");
+        const title = tab.getAttribute("data-title");
+        if (!url) return;
+
+        tabs.forEach((t) => {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
+
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+
+        if (iframe.getAttribute("src") !== url) {
+          iframe.setAttribute("src", url);
+          iframe.setAttribute("title", title || "BTÜ Geçerken Servisi");
+        }
+
+        if (activeUrlLabel) {
+          const cleanUrl = url.replace(/^https?:\/\//, "");
+          activeUrlLabel.innerHTML = `<i class="fa-solid fa-globe"></i> ${cleanUrl}`;
+        }
+
+        if (externalLink) {
+          externalLink.setAttribute("href", url);
+        }
+      });
+    });
+  });
+</script>
+
+<!-- ═══ DUYURU POP-UP STİL VE BETİK ═══ -->
+<style>
   .announcement-modal-overlay {
     position: fixed;
     inset: 0;
@@ -453,16 +891,18 @@
     position: relative;
     background: #ffffff;
     border-radius: 20px;
-    max-width: 400px;
+    max-width: 720px;
     width: 100%;
-    max-height: 90vh;
+    max-height: 92vh;
     overflow-y: auto;
+    overflow-x: hidden;
     box-shadow: 0 20px 45px rgba(0, 35, 102, 0.22);
     border: 1.5px solid rgba(0, 155, 119, 0.25);
     transform: translateY(20px) scale(0.96);
     transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     display: flex;
     flex-direction: column;
+    box-sizing: border-box;
   }
 
   .announcement-modal-overlay.active .announcement-modal-card {
@@ -477,147 +917,205 @@
     height: 32px;
     border-radius: 50%;
     border: none;
-    background: rgba(0, 0, 0, 0.6);
-    color: #ffffff;
+    background: rgba(0, 35, 102, 0.12);
+    color: #002366;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     z-index: 10;
-    transition: background 0.2s, transform 0.2s;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
   }
 
   .announcement-close-btn:hover {
     background: #009B77;
+    color: #ffffff;
     transform: rotate(90deg);
   }
 
-  /* Görsel alanı */
-  .announcement-media {
-    position: relative;
-    width: 100%;
-    background: #fdf6ec;
-    text-align: center;
-    padding: 12px 12px 0 12px;
-    box-sizing: border-box;
+  .announcement-header {
+    background: linear-gradient(135deg, #faf8f5 0%, rgba(0, 155, 119, 0.1) 100%);
+    padding: 20px 22px 16px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-bottom: 1px solid rgba(0, 155, 119, 0.12);
   }
 
-  .announcement-media img {
-    width: 100%;
-    height: auto;
-    max-height: 280px;
-    object-fit: contain;
-    border-radius: 12px;
-    display: block;
-    margin: 0 auto;
-  }
-
-  /* Sol üst rozet */
-  .announcement-badge {
-    position: absolute;
-    top: 18px;
-    left: 18px;
-    background: rgba(0, 155, 119, 0.95);
+  .announcement-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: #009B77;
     color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 8px 18px rgba(0, 155, 119, 0.26);
+  }
+
+  .announcement-tag {
     font-family: 'Syne', sans-serif;
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.05em;
-    padding: 5px 11px;
-    border-radius: 16px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    z-index: 5;
-  }
-
-  .announcement-content {
-    padding: 16px 20px 20px 20px;
-    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #009B77;
+    margin-top: 2px;
   }
 
   .announcement-title {
     font-family: 'Amiri', serif;
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 700;
     color: #002366;
-    margin: 0 0 10px 0;
+    margin: 0;
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  .announcement-content {
+    padding: 18px 20px 20px 20px;
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .announcement-dual-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  @media (max-width: 640px) {
+    .announcement-dual-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ann-feature-box {
+    background: #faf8f5;
+    border: 1px solid rgba(0, 155, 119, 0.18);
+    border-radius: 14px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+  }
+
+  .ann-box-badge {
+    align-self: flex-start;
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+
+  .badge-blog {
+    background: rgba(0, 155, 119, 0.14);
+    color: #008264;
+  }
+
+  .badge-lab {
+    background: rgba(0, 35, 102, 0.1);
+    color: #002366;
+  }
+
+  .ann-box-title {
+    font-family: 'Amiri', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #002366;
+    margin: 0 0 6px 0;
     line-height: 1.3;
   }
 
-  .announcement-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-bottom: 16px;
-    padding: 10px 12px;
-    background: #faf8f5;
-    border-radius: 10px;
-    border: 1px solid rgba(0, 155, 119, 0.12);
-  }
-
-  .meta-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
+  .ann-box-desc {
     font-family: 'Noto Serif TR', serif;
     font-size: 12.5px;
     color: #3a4742;
-    line-height: 1.4;
+    line-height: 1.5;
+    margin: 0 0 14px 0;
+    flex-grow: 1;
   }
 
-  .meta-row i {
-    color: #009B77;
-    font-size: 14px;
-    margin-top: 2px;
-    flex-shrink: 0;
+  .announcement-footer-action {
+    display: flex;
+    justify-content: center;
   }
 
-  .announcement-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+  .announcement-footer-action .ann-btn {
+    width: 100%;
+    max-width: 260px;
   }
 
   .ann-btn {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    padding: 10px 8px;
-    border-radius: 10px;
+    padding: 10px 12px;
+    border-radius: 11px;
     font-family: 'Syne', sans-serif;
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 11.5px;
+    font-weight: 700;
     text-decoration: none;
-    transition: all 0.2s ease;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: transform 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                background-color 0.22s ease,
+                box-shadow 0.22s ease,
+                color 0.22s ease;
   }
 
-  .ann-btn-cal {
-    background: rgba(0, 155, 119, 0.08);
-    color: #009B77;
-    border: 1.5px solid rgba(0, 155, 119, 0.25);
+  .ann-btn:hover {
+    transform: translateY(-2px);
   }
 
-  .ann-btn-cal:hover {
+  .ann-btn-primary {
     background: #009B77;
     color: #ffffff;
-    border-color: #009B77;
-    transform: translateY(-2px);
+    border: 1.5px solid #009B77;
+    box-shadow: 0 4px 10px rgba(0, 155, 119, 0.22);
   }
 
-  .ann-btn-wp {
-    background: #25D366;
+  .ann-btn-primary:hover {
+    background: #008264;
+    border-color: #008264;
+    box-shadow: 0 5px 14px rgba(0, 155, 119, 0.32);
+  }
+
+  .ann-btn-navy {
+    background: #002366;
     color: #ffffff;
-    border: 1.5px solid #25D366;
-    box-shadow: 0 4px 10px rgba(37, 211, 102, 0.2);
+    border: 1.5px solid #002366;
+    box-shadow: 0 4px 10px rgba(0, 35, 102, 0.2);
   }
 
-  .ann-btn-wp:hover {
-    background: #1eb956;
-    border-color: #1eb956;
-    transform: translateY(-2px);
+  .ann-btn-navy:hover {
+    background: #001847;
+    border-color: #001847;
+    box-shadow: 0 5px 14px rgba(0, 35, 102, 0.3);
+  }
+
+  .ann-btn-secondary {
+    background: rgba(0, 35, 102, 0.08);
+    color: #002366;
+    border: 1.5px solid rgba(0, 35, 102, 0.2);
+  }
+
+  .ann-btn-secondary:hover {
+    background: #002366;
+    color: #ffffff;
+    border-color: #002366;
+    box-shadow: 0 5px 14px rgba(0, 35, 102, 0.25);
   }
 </style>
 
@@ -625,24 +1123,24 @@
   document.addEventListener("DOMContentLoaded", () => {
     const popup = document.getElementById("announcementPopup");
     const closeBtn = document.getElementById("closeAnnouncement");
+    const dismissBtn = document.getElementById("dismissAnnouncementBtn");
 
     setTimeout(() => {
-      // Önceki etkinliğin kapatılma bilgisinden etkilenmemesi için anahtar güncellendi
-      if (!sessionStorage.getItem("announcementClosed_13Kasim")) {
-        popup.classList.add("active");
-      }
+      if (popup) popup.classList.add("active");
     }, 700);
 
     function closePopup() {
-      popup.classList.remove("active");
-      sessionStorage.setItem("announcementClosed_13Kasim", "true");
+      if (popup) popup.classList.remove("active");
     }
 
     if (closeBtn) closeBtn.addEventListener("click", closePopup);
+    if (dismissBtn) dismissBtn.addEventListener("click", closePopup);
 
-    popup.addEventListener("click", (e) => {
-      if (e.target === popup) closePopup();
-    });
+    if (popup) {
+      popup.addEventListener("click", (e) => {
+        if (e.target === popup) closePopup();
+      });
+    }
   });
 </script>
 
@@ -880,7 +1378,7 @@
 <div class="btu-ai-widget-popup" id="aiWidgetPopup">
   <div class="widget-header">
     <div class="widget-header-title">
-      <img src="https://cdn1.site-media.eu/images/114/22934790/GeerkenLogo-Photoroom-82aMDiSMSNM52OeysD1XRQ-EgWrwxwoIVNv8WhyNw0qWA.png" alt="BTÜ Geçerken Logo">
+      <img src="/favicon.ico" alt="BTÜ Geçerken Logo">
       <div>
         <h4>BTÜ Geçerken AI</h4>
         <span>● V2.1 Sürümü</span>
@@ -898,7 +1396,7 @@
 
   <div class="widget-body" id="widgetMessages">
     <div class="w-msg w-msg-bot">
-      Merhaba! Ben BTÜ Geçerken AI (V2.1). 🎓✨
+      Merhaba! Ben BTÜ Geçerken AI.
 
       Topluluğumuz, etkinlik takvimimiz, atölyelerimiz ve kampüs hayatına dair merak ettiğin her şeyi bana sorabilirsin.
     </div>
@@ -921,9 +1419,7 @@
     const widgetInput = document.getElementById('widgetInput');
     const widgetMessages = document.getElementById('widgetMessages');
 
-    // Nginx üzerindeki proxy yolunu dinler (API Key Nginx tarafında enjekte edilir)
     const DIFY_API_URL = "/api/dify-widget/chat-messages";
-    
     let widgetConversationId = localStorage.getItem('btu_widget_conv_id') || null;
 
     if (toggleBtn) {
@@ -935,6 +1431,14 @@
     if (closeBtn) {
       closeBtn.addEventListener('click', () => {
         popup.classList.remove('active');
+      });
+    }
+
+    function getCurrentTurkeyTime() {
+      return new Date().toLocaleString('tr-TR', {
+        timeZone: 'Europe/Istanbul',
+        dateStyle: 'full',
+        timeStyle: 'short'
       });
     }
 
@@ -953,9 +1457,14 @@
     }
 
     async function sendToDify(queryText, retryWithoutConv = false) {
+      const nowStr = getCurrentTurkeyTime();
       const payload = {
-        inputs: {},
-        query: queryText,
+        inputs: {
+          current_time: nowStr
+        },
+        query: !widgetConversationId || retryWithoutConv
+          ? `[SİSTEM ZAMANI: ${nowStr}]\n\n${queryText}`
+          : queryText,
         response_mode: "blocking",
         user: "widget_guest_user"
       };
@@ -964,7 +1473,6 @@
         payload.conversation_id = widgetConversationId;
       }
 
-      // Authorization başlığı sunucu (Nginx) tarafından basılır
       const res = await fetch(DIFY_API_URL, {
         method: 'POST',
         headers: {
@@ -1015,7 +1523,7 @@
         } catch (err) {
           console.error("Widget API Hatası:", err);
           loading.remove();
-          appendWidgetMsg("⚠️ Bir bağlantı sorunu oluştu, lütfen biraz sonra tekrar deneyin.", 'bot');
+          appendWidgetMsg("⚠️ Yapay zekâ servisimizde anlık yoğunluk yaşanıyor. Lütfen birkaç saniye bekleyip mesajınızı tekrar gönderin.", 'bot');
         }
       });
     }

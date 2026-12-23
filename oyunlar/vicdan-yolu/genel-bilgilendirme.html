@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light only">
+    <title>Vicdan Yolu: Genel Bilgilendirme & Geliştirme Günlüğü | BTÜ Geçerken Oyunlar</title>
+    <meta name="description" content="BTÜ Geçerken Topluluğu için Unity 2D ile geliştirilme aşamasında olan Vicdan Yolu oyununun genel bilgilendirme, hikâye evreni (lore), sanat tercihi ve ilk geliştirme kayıtları.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="canonical" href="https://btugecerken.com/oyunlar/vicdan-yolu/genel-bilgilendirme.html">
+
+    <meta property="og:title" content="Vicdan Yolu: Genel Bilgilendirme & Geliştirme Günlüğü">
+    <meta property="og:description" content="Bursa'dan hafıza kapılarıyla Kudüs, Gazze, Mekke, Medine, Şam, Bağdat, Semerkand ve 1453 İstanbul'a uzanan 2D pixel art oyun projesi.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://btugecerken.com/oyunlar/vicdan-yolu/genel-bilgilendirme.html">
+
+    <link href="/favicon.ico" rel="icon" type="image/x-icon"/>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Noto+Serif+TR:wght@300;400;500;600&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+
+    <link rel="stylesheet" href="/assets/css/navbar.css">
+    <link rel="stylesheet" href="/assets/css/style.css?v=1.4">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/footer.css">
+</head>
+
+<body>
+<header class="custom-navbar" id="navbar-placeholder"></header>
+
+<article class="blog-container">
+  <div class="hero-section">
+    <span class="badge">Yapım Aşamasında · Unity 2D</span>
+    <h1>Vicdan Yolu: Genel Bilgilendirme ve İlk Kayıtlar</h1>
+    <div class="meta-info">
+      <span><i class="far fa-user"></i> Yusuf SIREK</span>
+      <span><i class="far fa-calendar"></i> 23 Aralık 2026</span>
+      <span><i class="fas fa-gamepad"></i> Erken Taslak / GDD v0.1</span>
+    </div>
+    <div class="summary-box">
+      "Topluluk üyelerinden gelen 'Filistin Seçkisi Görev Oyunu' ve 'Vicdan Yolu' fikirlerinin tek bir sıcak, sürdürülebilir oyun döngüsünde birleştiği Vicdan Yolu; Bursa merkezli bir yerleşimden hafıza kapılarıyla kadim diyarlara ve 1453 İstanbul'una uzanan bağımsız bir Unity 2D projesidir."
+    </div>
+  </div>
+
+  <div class="toc-box">
+    <span class="toc-title">İçindekiler</span>
+    <ul>
+      <li><a href="#genel-bakis"><i class="fas fa-chevron-right"></i> 1. Proje Künyesi ve Çıkış Noktası</a></li>
+      <li><a href="#hikaye-evreni"><i class="fas fa-chevron-right"></i> 2. Oyun Dünyası & Lore: Hafıza Kapıları</a></li>
+      <li><a href="#oynanis-yapisi"><i class="fas fa-chevron-right"></i> 3. Çekirdek Oynanış, Mevsimler ve Işınlanma</a></li>
+      <li><a href="#sanat-ve-teknik"><i class="fas fa-chevron-right"></i> 4. Sanatsal Tercih ve Geliştirme Aşamaları</a></li>
+      <li><a href="#devlog"><i class="fas fa-chevron-right"></i> 5. Geliştirme Günlüğü (Devlog)</a></li>
+    </ul>
+  </div>
+
+  <div class="content">
+    <h2 id="genel-bakis">1. Proje Künyesi ve Çıkış Noktası</h2>
+    <p><strong>Vicdan Yolu</strong>, BTÜ Geçerken Topluluğu tarafından talep edilen oyunlaştırma fikirleri üzerine kurgulanan bir projedir. Başlangıçta iki ayrı öneri olarak ortaya çıkan <em>Filistin Seçkisi Görev Oyunu</em> (seviyeli bilgi, harita eşleştirme, belgesel/kitap seçkisi ve site yönlendirmeleri) ile <em>Vicdan Yolu</em> (mazlum halkların hikâyeleri, günlük rutin, mini oyunlar ve rütbe sistemi), tek bir çatı altında daha anlamlı ve oynanabilir bir yapıya kavuşturulmaktadır.</p>
+
+    <div class="highlight-panel">
+      <h4><i class="fas fa-compass"></i> Hızlı Proje Özeti</h4>
+      <ul>
+        <li><strong>Proje Adı:</strong> Vicdan Yolu</li>
+        <li><strong>Tür:</strong> Üstten görünüm (Top-Down) 2D yaşam simülasyonu & görev/mini oyun koleksiyonu</li>
+        <li><strong>Oyun Motoru:</strong> Unity 2D (C#)</li>
+        <li><strong>Sanat Dili:</strong> Pixel Art (16x16 / 32x32)</li>
+        <li><strong>Mevcut Durum:</strong> Ön yapım (Pre-Production) ve dokümantasyon</li>
+      </ul>
+    </div>
+
+    <h2 id="hikaye-evreni">2. Oyun Dünyası & Lore: Hafıza Kapıları</h2>
+    <p>Oyunda oyuncuyu tek bir senaryoya hapseden zorunlu bir ana hikâye bulunmaz. Bunun yerine sıcak, gündelik bir Bursa yaşamı ile tarihi ve vicdani derinliği olan diyarları birbirine bağlayan <strong>Hafıza Kapıları</strong> kurgusu benimsenmiştir.</p>
+
+    <blockquote>
+      "Bazı şehirlerin taşları yalnızca kendi toprağına değil, ortak bir hafızaya bağlıdır. Bir kişinin hatırlaması bir kıvılcım, bir topluluğun birlikte hareket etmesi ise unutulmuş kapıları açan asıl güçtür."
+    </blockquote>
+
+    <p>Oyuncu, Bursa'da kendi küçük yerleşiminde yaşayan, kampüs ile meydan arasında günlük rutinini sürdüren sıradan bir gençtir. Gündelik telaş yüzünden tozlanıp görünmez hâle gelmiş kadim geçitler, meydandaki taşların canlanmasıyla yeniden açılmaya başlar.</p>
+
+    <h2 id="oynanis-yapisi">3. Çekirdek Oynanış, Mevsimler ve Işınlanma</h2>
+    <p>Oyun döngüsü, <em>Stardew Valley</em> benzeri sakin bir gün/mevsim ritmi üzerine kuruludur. Ana harita kabaca <strong>Bursa</strong>'yı (BTÜ'nün iki kampüsü ve ikonik noktalarla) temsil eder.</p>
+
+    <div class="infographic-card" role="region" aria-label="Vicdan Yolu Oyun Döngüsü">
+      <div class="infographic-header">
+        <span class="infographic-tag">Temel Mimari</span>
+        <h4>Yerleşim, Diyarlar ve Topluluk Merkezi</h4>
+      </div>
+      <div class="infographic-grid">
+        <div class="branch-box">
+          <div class="branch-title"><i class="fas fa-sun"></i> 1. Yerleşim ve Zaman Döngüsü</div>
+          <span class="branch-sub">"Evde uyu, yeni güne ve mevsime uyan"</span>
+          <ul class="branch-list">
+            <li><strong>4 Mevsim × 28 Gün:</strong> Günler oyuncu yerleşimindeki yatağında uyuduğunda ilerler.</li>
+            <li><strong>Mini Bursa Haritası:</strong> Kampüsler, meydan ve ikonik yapılar sembolik ölçekte yer alır.</li>
+            <li><strong>Topluluk Merkezi:</strong> Yerleşime kurulduğunda hesap bağlantısı üzerinden çevrim içi etkileşim (asenkron skor, ortak hedefler) açılır.</li>
+          </ul>
+        </div>
+
+        <div class="branch-box biomorphic">
+          <div class="branch-title"><i class="fas fa-torii-gate"></i> 2. Meydandan Açılan Diyarlar</div>
+          <span class="branch-sub">"Her kapı ayrı bir sahne ve görev alanı"</span>
+          <ul class="branch-list">
+            <li><strong>Kudüs & Gazze (Mescid-i Aksa):</strong> Filistin seçkisi, harita eşleştirme, kitap/belgesel görevleri.</li>
+            <li><strong>Mekke, Medine, Şam, Bağdat, Semerkand:</strong> Tarih, ilim, medeniyet ve farkındalık kartları.</li>
+            <li><strong>1453 İstanbul (Özel Sahne):</strong> Şahi topu temalı mini fetih oyunu ve özel rozet/dekorasyon ödülü.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="sanat-ve-teknik">4. Sanatsal Tercih ve Geliştirme Aşamaları</h2>
+    <p>Solo geliştirme sürecinde sürdürülebilirlik ve Unity Tilemap uyumu için görsel dil olarak <strong>Pixel Art</strong> tercih edilmiştir. Zemin, doğa ve genel yapı taşlarında ücretsiz açık lisanslı paketler (ör. <em>Sprout Lands</em>, <em>Modern Exteriors/Interiors</em>, <em>Kenney Tiny Town</em>) kullanılacak; Bursa ve diyarlara özgü ikonik yapılar zamanla özel çizimlerle eklenecektir.</p>
+
+    <ul>
+      <li><strong>Aşama 1 — Game Lore ve Ana Döngü Kurgusu:</strong> Evren kurallarının (<em>Hafıza Kapıları</em>), 4 mevsim × 28 gün zaman akışının, karakter/NPC rollerinin ve günlük oynanış döngüsünün netleştirilmesi.</li>
+      <li><strong>Aşama 2 — Açık Dünya ve Level Design:</strong> Bursa merkez haritasının (yerleşim, kampüsler, meydan, ikonik noktalar) ve ışınlanılan diyarların yerleşim planlarının, etkileşim alanlarının ve geçiş akışlarının tasarlanması.</li>
+      <li><strong>Aşama 3 — Çekirdek Prototip (Vertical Slice):</strong> Temel hareket, etkileşim, uyuyup gün değiştirme mekaniği ve örnek bir görev sahnesinin (Kudüs / Filistin Seçkisi) çalışır hâle getirilmesi.</li>
+      <li><strong>Aşama 4 — Üretim (Görsel, Ses & Sistemler):</strong> Pixel art sahnelerin tamamlanması, mini oyunların (<em>Boykot Dedektifi</em>, <em>Hafıza Kartları</em>, <em>1453 Şahi</em>), ses/müziklerin ve Supabase tabanlı <em>Topluluk Merkezi</em> bağlantısının entegrasyonu.</li>
+      <li><strong>Aşama 5 — Test, Dengeleme & Cila:</strong> Hata ayıklama, kullanıcı arayüzü iyileştirmeleri, görev ödül/XP dengesinin ayarlanması ve topluluk içi kapalı test.</li>
+      <li><strong>Aşama 6 — Yayın ve Güncellemeler:</strong> İlk sürümün yayımlanması ve geri bildirimlere göre yeni diyar, karakter ve mevsimsel etkinliklerin eklenmesi.</li>
+    </ul>
+
+    <h2 id="devlog">5. Geliştirme Günlüğü (Devlog)</h2>
+    <div class="highlight-panel">
+      <h4><i class="fas fa-book-open"></i> 23 Aralık 2026 — Başlangıç Kaydı</h4>
+      <ul>
+        <li>Topluluktan gelen <em>Filistin Seçkisi Görev Oyunu</em> ve <em>Vicdan Yolu</em> fikirleri incelendi ve kapsam analizi yapıldı.</li>
+        <li>Oyun adı <strong>Vicdan Yolu</strong> olarak kesinleştirildi; mini bir <em>İstanbul Fethi (Şahi)</em> sahnesi fikri eklendi.</li>
+        <li>Temel evren kurgusu (<em>Hafıza Kapıları</em>), Bursa merkez harita fikri ve 4 mevsim × 28 gün döngüsü belirlendi.</li>
+        <li>Sanat tercihi olarak <strong>Pixel Art</strong> seçildi.</li>
+      </ul>
+    </div>
+
+    <div class="sources-section">
+      <span class="toc-title">Planlanan Alt Sayfalar</span>
+      <div class="sources-grid">
+        <a href="/oyunlar/vicdan-yolu/oyun-dunyasi.html" class="source-tag"><i class="fas fa-globe"></i> Oyun Dünyası (Yakında)</a>
+        <a href="/oyunlar/vicdan-yolu/karakterler.html" class="source-tag"><i class="fas fa-users"></i> Karakterler (Yakında)</a>
+        <a href="/oyunlar/vicdan-yolu/mekanlar.html" class="source-tag"><i class="fas fa-map-marked-alt"></i> Mekânlar (Yakında)</a>
+        <a href="/" class="source-tag"><i class="fas fa-arrow-left"></i> BTÜ Geçerken Ana Sayfa</a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<footer class="site-footer" id="footer-placeholder"></footer>
+
+<script src="/assets/js/navbar.js"></script>
+<script src="/assets/js/footer.js"></script>
+<script src="/assets/js/script.js"></script>
+</body>
+</html>

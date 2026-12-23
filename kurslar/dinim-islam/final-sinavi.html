@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light only">
+  <meta name="description" content="Dinim İslam 4 kur (24 ünite) tamamlandığında açılan 20 soruluk sertifika final sınavı.">
+  <title>Final Sınavı | Dinim İslam | BTÜ Geçerken Kurslar</title>
+
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=Noto+Serif+TR:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="/assets/css/navbar.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=1.4">
+  <link rel="stylesheet" href="/assets/css/kurslar.css">
+  <link rel="stylesheet" href="/assets/css/footer.css">
+
+  <style>
+    .exam-shell {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .exam-card {
+      background: #ffffff;
+      border: 1.5px solid var(--k-border);
+      border-radius: 20px;
+      padding: 30px 32px;
+      box-shadow: 0 10px 30px rgba(0, 35, 102, 0.05);
+      margin-bottom: 24px;
+    }
+    .exam-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1.5px solid rgba(0, 155, 119, 0.14);
+      font-family: 'Syne', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--k-navy);
+    }
+    .exam-pill {
+      background: var(--k-cream);
+      border: 1px solid var(--k-border);
+      border-radius: 50px;
+      padding: 6px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .exam-q {
+      padding: 18px 0;
+      border-top: 1px solid rgba(0, 155, 119, 0.14);
+    }
+    .exam-q:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+    .exam-q-tag {
+      font-family: 'Syne', sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--k-green-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .exam-q-title {
+      font-family: 'Noto Serif TR', serif;
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--k-ink);
+      margin-bottom: 12px;
+      line-height: 1.65;
+    }
+    .exam-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .exam-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--k-cream);
+      border: 1px solid var(--k-border);
+      border-radius: 11px;
+      padding: 11px 14px;
+      cursor: pointer;
+      font-family: 'Noto Serif TR', serif;
+      font-size: 14.5px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .exam-opt:hover {
+      border-color: var(--k-green);
+    }
+    .exam-opt.correct {
+      background: rgba(0, 155, 119, 0.13);
+      border-color: var(--k-green);
+      color: #005b46;
+      font-weight: 500;
+    }
+    .exam-opt.wrong {
+      background: rgba(200, 50, 50, 0.09);
+      border-color: #c83232;
+      color: #8f1d1d;
+    }
+    .lock-box {
+      text-align: center;
+      padding: 16px 8px;
+    }
+    .lock-box h2 {
+      font-family: 'Amiri', serif;
+      font-size: 30px;
+      color: var(--k-navy);
+      margin: 0 0 10px;
+    }
+    .lock-box p {
+      font-family: 'Noto Serif TR', serif;
+      font-size: 15px;
+      color: var(--k-muted);
+      margin: 0 0 20px;
+    }
+    .result-banner {
+      display: none;
+      margin-top: 20px;
+      padding: 20px 22px;
+      border-radius: 16px;
+      border: 1.5px solid var(--k-border);
+      background: var(--k-cream);
+    }
+    .result-banner.pass {
+      border-color: var(--k-green);
+      background: rgba(0, 155, 119, 0.09);
+    }
+    .result-banner.fail {
+      border-color: #c83232;
+      background: rgba(200, 50, 50, 0.07);
+    }
+    .k-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .k-btn:hover { transform: translateY(-2px); }
+    .k-btn-green { background: var(--k-green); color: #ffffff; }
+    .k-btn-green:hover { background: var(--k-navy); }
+    .k-btn-outline {
+      background: #ffffff;
+      color: var(--k-navy);
+      border: 1.5px solid var(--k-border);
+    }
+    @media (max-width: 640px) {
+      .exam-card { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body data-course-slug="dinim-islam">
+
+<header class="custom-navbar" id="navbar-placeholder"></header>
+
+<section class="kurslar-hero">
+  <div class="kurslar-hero-inner">
+    <div class="kurslar-breadcrumb">
+      <a href="/index.html">Ana Sayfa</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i>
+      <a href="/kurslar/index.html">Kurslar</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i>
+      <a href="/kurslar/dinim-islam/index.html">Dinim İslam</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i>
+      <span>Final Sınavı</span>
+    </div>
+    <div><span class="kurslar-label">SERTİFİKA DEĞERLENDİRMESİ • 20 SORU • GEÇME BARAJI %70</span></div>
+    <h1 class="kurslar-title">Dinim İslam <em>Final Sınavı</em></h1>
+    <p class="kurslar-desc">
+      4 kurdaki 24 ünitenin tamamını bitirenler için hazırlanan kapsamlı final sınavı. En az 14 doğru (%70) ile sertifika almaya hak kazanırsın.
+    </p>
+  </div>
+</section>
+
+<main class="kurslar-main">
+  <div class="exam-shell">
+
+    <section class="exam-card" id="lockCard" style="display:none;">
+      <div class="lock-box">
+        <i class="fa-solid fa-lock" style="font-size:34px;color:var(--k-navy);margin-bottom:12px;"></i>
+        <h2>Final Sınavı Henüz Kilitli</h2>
+        <p id="lockReason">Sertifika final sınavına girebilmek için 4 kurdaki tüm üniteleri tamamlamalısın.</p>
+        <a href="/kurslar/dinim-islam/index.html" class="k-btn k-btn-green">
+          <i class="fa-solid fa-arrow-left"></i> Müfredata Dön
+        </a>
+      </div>
+    </section>
+
+    <section class="exam-card" id="examCard" style="display:none;">
+      <div class="exam-meta">
+        <span class="exam-pill"><i class="fa-solid fa-layer-group"></i> <span id="progressBadge">24 / 24 Ünite (%100)</span></span>
+        <span class="exam-pill"><i class="fa-solid fa-clock"></i> Süre: <span id="timerText">25:00</span></span>
+        <span class="exam-pill"><i class="fa-solid fa-award"></i> Baraj: 14 / 20</span>
+      </div>
+
+      <form id="finalExamForm">
+        <div id="questionsContainer"></div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px;">
+          <button type="submit" class="k-btn k-btn-green" id="submitExamBtn">
+            <i class="fa-solid fa-check-double"></i> Sınavı Tamamla ve Puanla
+          </button>
+          <button type="button" class="k-btn k-btn-outline" id="retryExamBtn" style="display:none;">
+            <i class="fa-solid fa-rotate-right"></i> Tekrar Dene
+          </button>
+        </div>
+      </form>
+
+      <div class="result-banner" id="resultBanner">
+        <h3 id="resultTitle" style="font-family:'Amiri',serif;font-size:26px;color:var(--k-navy);margin:0 0 6px;"></h3>
+        <p id="resultDesc" style="font-family:'Noto Serif TR',serif;font-size:14.5px;margin:0 0 14px;"></p>
+        <a href="/kurslar/dinim-islam/sertifika.html" id="goCertBtn" class="k-btn k-btn-green" style="display:none;">
+          <i class="fa-solid fa-certificate"></i> Sertifikamı Görüntüle ve İndir
+        </a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer" id="footer-placeholder"></footer>
+
+<script src="/assets/js/navbar.js"></script>
+<script src="/assets/js/footer.js"></script>
+<script src="/assets/js/script.js"></script>
+<script src="/assets/js/kurslar.js"></script>
+
+<script>
+  const COURSE_TOTALS = { 1: 6, 2: 5, 3: 7, 4: 6 };
+  const TOTAL_UNITS = 24;
+  const CERT_STORAGE_KEY = "btu_dinim_islam_cert_v1";
+
+  const FINAL_QUESTIONS = [
+    { kur: "1. Kur • İtikat", q: "İnsanın yaratılıştan getirdiği dine yatkınlık hâline ne denir?", opts: ["Fıtrat", "İctihad", "Taklit"], ans: 0 },
+    { kur: "1. Kur • İtikat", q: "Delillere ve araştırmaya dayalı imana ne ad verilir?", opts: ["Taklidî iman", "Tahkikî iman", "İcmalî iman"], ans: 1 },
+    { kur: "1. Kur • İbadet", q: "Mükellefin yapması kesin olarak emredilen davranışlar hangisidir?", opts: ["Mekruh", "Mubah", "Farz"], ans: 2 },
+    { kur: "1. Kur • İbadet", q: "Yolcular için mest üzerine mesh süresi en fazla ne kadardır?", opts: ["24 saat", "72 saat", "12 saat"], ans: 1 },
+    { kur: "1. Kur • Siyer", q: "Mekke'de zulme karşı kurulan erdemliler sözleşmesi hangisidir?", opts: ["Hilfü'l-fudûl", "Akabe Biatı", "Hudeybiye"], ans: 0 },
+    { kur: "2. Kur • İtikat", q: "Allah'ın varlığının başlangıcının olmaması hangi sıfatıdır?", opts: ["Bekā", "Kıdem", "Vücud"], ans: 1 },
+    { kur: "2. Kur • İtikat", q: "İyilik ve kötülükleri kaydeden yazıcı melekler hangileridir?", opts: ["Münker-Nekir", "Kirâmen Kâtibîn", "Mukarrebûn"], ans: 1 },
+    { kur: "2. Kur • İbadet", q: "Yanılma sonucu vâcibin terk edilmesinde namaz sonunda ne yapılır?", opts: ["Sehiv secdesi", "Tilâvet secdesi", "Teşrik tekbiri"], ans: 0 },
+    { kur: "2. Kur • Ahlâk", q: "Allah rızası için başkaları adına gönülden yapılan harcamaya ne denir?", opts: ["İsraf", "İnfak", "Riyâ"], ans: 1 },
+    { kur: "2. Kur • Siyer", q: "Beş vakit namaz hangi mucizevî olayda farz kılınmıştır?", opts: ["Fil Olayı", "İsrâ ve Mi'rac", "Bedir"], ans: 1 },
+    { kur: "3. Kur • İtikat", q: "Kur'an-ı Kerîm'de toplam kaç sûre bulunur?", opts: ["30", "99", "114"], ans: 2 },
+    { kur: "3. Kur • İtikat", q: "Mûcize ile keramet arasındaki temel fark hangisidir?", opts: ["Meydan okuma ve yalnızca peygamberlere özgü oluşu", "Taklit edilebilir olması", "Sadece rüyada görülmesi"], ans: 0 },
+    { kur: "3. Kur • İbadet", q: "Yaşlılık/sürekli hastalık nedeniyle tutulamayan oruç için verilen bedel nedir?", opts: ["Fitre", "Fidye", "Kefâret"], ans: 1 },
+    { kur: "3. Kur • İbadet", q: "Altının nisap miktarı ve zekât oranı nedir?", opts: ["561 gr - %5", "80,18 gr - %2,5", "653 kg - %10"], ans: 1 },
+    { kur: "3. Kur • Siyer", q: "Hendek Savaşı'nda hendek kazılması fikrini kim önermiştir?", opts: ["Hz. Hamza", "Selmân-ı Fârisî", "Mus'ab b. Umeyr"], ans: 1 },
+    { kur: "4. Kur • İtikat", q: "Ölümle başlayıp yeniden dirilişe kadar süren kabir hayatı nedir?", opts: ["Berzah", "Mahşer", "Mîzan"], ans: 0 },
+    { kur: "4. Kur • İtikat", q: "Tedbir alıp çalıştıktan sonra sonucu Allah'a bırakmak nedir?", opts: ["İhmal", "Tevekkül", "Kazâ"], ans: 1 },
+    { kur: "4. Kur • İbadet", q: "Haccın üç farzından biri hangisidir?", opts: ["Şeytan taşlamak", "Arafat vakfesi", "Vedâ tavafı"], ans: 1 },
+    { kur: "4. Kur • Ahlâk", q: "Dönmemek üzere samimi ve kararlı tövbeye ne denir?", opts: ["Tövbe-i nasûh", "Salât", "İcazet"], ans: 0 },
+    { kur: "4. Kur • Siyer", q: "Kur'an'da Hz. Muhammed (s.a.s.) için geçen 'en güzel örnek' ifadesi nedir?", opts: ["Üsve-i hasene", "Ehl-i Suffe", "Sıddîk"], ans: 0 }
+  ];
+
+  function getSupabaseClient() {
+    if (window.BTUSupabase) return window.BTUSupabase;
+    if (window.supabaseClient) return window.supabaseClient;
+    if (window.BTUTracker && window.BTUTracker.supabase) return window.BTUTracker.supabase;
+    return null;
+  }
+
+  async function computeCompletedCount() {
+    if (!window.BTUTracker) return 0;
+    let total = 0;
+    for (const kurId of [1, 2, 3, 4]) {
+      const list = await window.BTUTracker.getCourseProgress(kurId);
+      const doneIds = new Set(
+        (list || []).filter((p) => p.completed).map((p) => Number(p.unit_id))
+      );
+      total += Math.min(doneIds.size, COURSE_TOTALS[kurId]);
+    }
+    return total;
+  }
+
+  function renderQuestions() {
+    const container = document.getElementById("questionsContainer");
+    container.innerHTML = FINAL_QUESTIONS.map((item, idx) => `
+      <div class="exam-q" data-ans="${item.ans}">
+        <div class="exam-q-tag">Soru ${idx + 1} • ${item.kur}</div>
+        <div class="exam-q-title">${item.q}</div>
+        <div class="exam-opts">
+          ${item.opts.map((opt, oIdx) => `
+            <label class="exam-opt">
+              <input type="radio" name="fq_${idx}" value="${oIdx}"> ${opt}
+            </label>
+          `).join("")}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function makeCertCode() {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let rand = "";
+    for (let i = 0; i < 5; i++) {
+      rand += chars[Math.floor(Math.random() * chars.length)];
+    }
+    const year = new Date().getFullYear();
+    return `BTU-DI-${year}-${rand}`;
+  }
+
+  async function saveCertificateToSupabase(payload, user) {
+    const sb = getSupabaseClient();
+    if (!sb || !user || !user.id) return { ok: false, reason: "no_client_or_auth" };
+
+    let existingCode = null;
+    try {
+      const { data: existing } = await sb
+        .from("course_certificates")
+        .select("cert_code")
+        .eq("user_id", user.id)
+        .eq("course_slug", "dinim-islam")
+        .maybeSingle();
+      if (existing && existing.cert_code) existingCode = existing.cert_code;
+    } catch (_) {}
+
+    const certCode = existingCode || payload.code;
+    const holderName = (payload.holderName || "").trim() || "Katılımcı";
+
+    const row = {
+      user_id: user.id,
+      course_slug: "dinim-islam",
+      course_title: "Dinim İslam (1–4. Kur)",
+      holder_name: holderName,
+      score: payload.score,
+      total_questions: payload.total,
+      cert_code: certCode,
+      completed_units: TOTAL_UNITS
+    };
+
+    const { data, error } = await sb
+      .from("course_certificates")
+      .upsert(row, { onConflict: "user_id,course_slug" })
+      .select("cert_code, score, total_questions, percent, holder_name, issued_at")
+      .single();
+
+    if (error) return { ok: false, reason: error.message };
+    return { ok: true, data };
+  }
+
+  document.addEventListener("DOMContentLoaded", async () => {
+    const lockCard = document.getElementById("lockCard");
+    const examCard = document.getElementById("examCard");
+    const doneCount = await computeCompletedCount();
+    const isAdmin = typeof window.isBTUGhostAdmin === "function"
+      ? await window.isBTUGhostAdmin()
+      : false;
+    const isUnlocked = isAdmin || doneCount >= TOTAL_UNITS;
+
+    if (!isUnlocked) {
+      lockCard.style.display = "block";
+      document.getElementById("lockReason").textContent =
+        `Şu ana kadar ${doneCount} / ${TOTAL_UNITS} ünite tamamlandı. Final sınavı %100 tamamlanmada açılır.`;
+      return;
+    }
+
+    examCard.style.display = "block";
+    document.getElementById("progressBadge").textContent =
+      isAdmin && doneCount < TOTAL_UNITS
+        ? `Admin Test Modu (${doneCount} / ${TOTAL_UNITS})`
+        : `${doneCount} / ${TOTAL_UNITS} Ünite (%100)`;
+    renderQuestions();
+
+    let secondsLeft = 25 * 60;
+    const timerEl = document.getElementById("timerText");
+    const interval = setInterval(() => {
+      secondsLeft = Math.max(0, secondsLeft - 1);
+      const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+      const s = String(secondsLeft % 60).padStart(2, "0");
+      timerEl.textContent = `${m}:${s}`;
+    }, 1000);
+
+    const form = document.getElementById("finalExamForm");
+    const banner = document.getElementById("resultBanner");
+    const goCertBtn = document.getElementById("goCertBtn");
+    const retryBtn = document.getElementById("retryExamBtn");
+    const resultDesc = document.getElementById("resultDesc");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearInterval(interval);
+
+      const qEls = form.querySelectorAll(".exam-q");
+      let correct = 0;
+
+      qEls.forEach((qEl, i) => {
+        const right = Number(qEl.dataset.ans);
+        const checked = form.querySelector(`input[name="fq_${i}"]:checked`);
+        const val = checked ? Number(checked.value) : -1;
+
+        qEl.querySelectorAll(".exam-opt").forEach((lbl, idx) => {
+          lbl.classList.remove("correct", "wrong");
+          if (idx === right) lbl.classList.add("correct");
+          else if (idx === val) lbl.classList.add("wrong");
+        });
+        if (val === right) correct++;
+      });
+
+      const pct = Math.round((correct / FINAL_QUESTIONS.length) * 100);
+      const passed = correct >= 14;
+
+      banner.style.display = "block";
+      banner.className = `result-banner ${passed ? "pass" : "fail"}`;
+      document.getElementById("resultTitle").textContent =
+        passed ? `Tebrikler! Final Sınavını Geçtin (${correct}/20 • %${pct})` : `Baraj Geçilemedi (${correct}/20 • %${pct})`;
+
+      retryBtn.style.display = "inline-flex";
+      goCertBtn.style.display = passed ? "inline-flex" : "none";
+
+      if (!passed) {
+        resultDesc.textContent = "Sertifika için en az 14 doğru (%70) gerekiyor. Konuları gözden geçirip tekrar deneyebilirsin.";
+        return;
+      }
+
+      const user = window.BTUGetUser ? await window.BTUGetUser() : null;
+      const defaultHolder =
+        (user && (user.display_name || user.full_name || user.username)) || "Katılımcı";
+
+      const payload = {
+        course: "Dinim İslam (1–4. Kur)",
+        score: correct,
+        total: FINAL_QUESTIONS.length,
+        percent: pct,
+        code: makeCertCode(),
+        holderName: defaultHolder,
+        issuedAt: new Date().toISOString()
+      };
+
+      let finalCode = payload.code;
+      if (user && user.id) {
+        const saved = await saveCertificateToSupabase(payload, user);
+        if (saved.ok && saved.data) {
+          finalCode = saved.data.cert_code;
+          payload.code = saved.data.cert_code;
+          payload.holderName = saved.data.holder_name || payload.holderName;
+          payload.issuedAt = saved.data.issued_at || payload.issuedAt;
+          resultDesc.textContent = "Sertifikan hesabına kaydedildi ve doğrulama kodu oluşturuldu.";
+        } else {
+          resultDesc.textContent = "Sertifikan yerel olarak hazırlandı; bulut kaydı için oturumunu kontrol edebilirsin.";
+        }
+      } else {
+        resultDesc.textContent = "Sertifikanı hesabına kalıcı kaydetmek için giriş yapmalısın. Geçici önizleme açıldı.";
+      }
+
+      localStorage.setItem(CERT_STORAGE_KEY, JSON.stringify(payload));
+      goCertBtn.href = `/kurslar/dinim-islam/sertifika.html?kod=${encodeURIComponent(finalCode)}`;
+    });
+
+    retryBtn.addEventListener("click", () => {
+      window.location.reload();
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta name="color-scheme" content="light only">
+  <title>Bursa’dan Geçerken: Doç. Dr. Rıdvan Şimşek | BTÜ Geçerken Topluluğu</title>
+  <link href="/favicon.ico" rel="icon" type="image/x-icon"/>
+
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=Noto+Serif+TR:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="/assets/css/navbar.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=1.4">
+  <link rel="stylesheet" href="/assets/css/etkinlikler.css">
+  <link rel="stylesheet" href="/assets/css/footer.css">
+
+  <style>
+    /* Kırpılmayan Responsive Fotoğraf Galerisi */
+    .event-gallery-section {
+      margin-top: 38px;
+    }
+
+    .event-gallery-section h3 {
+      margin-bottom: 16px;
+    }
+
+    .event-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+
+    .gallery-item {
+      background: var(--white, #ffffff);
+      border: 1.5px solid rgba(0, 155, 119, 0.18);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 35, 102, 0.05);
+      cursor: zoom-in;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .gallery-item:first-child {
+      grid-column: 1 / -1;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-3px);
+      border-color: var(--emerald, #009B77);
+      box-shadow: 0 12px 28px rgba(0, 35, 102, 0.1);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      background: var(--cream, #faf8f5);
+    }
+
+    @media (max-width: 680px) {
+      .event-gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .gallery-item:first-child {
+        grid-column: auto;
+      }
+    }
+
+    /* Fotoğraf Büyütme (Lightbox) */
+    .photo-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 35, 102, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 10000;
+    }
+
+    .photo-lightbox.active {
+      display: flex;
+    }
+
+    .photo-lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      background: #fff;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: rgba(17, 26, 22, 0.75);
+      color: #ffffff;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .self-check-box {
+      background: rgba(0, 155, 119, 0.05);
+      border: 1.5px solid rgba(0, 155, 119, 0.22);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin: 22px 0;
+    }
+
+    .self-check-box h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      color: var(--btn-icon, #002366);
+      margin-bottom: 10px;
+    }
+
+    .self-check-box ul {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+
+<header class="custom-navbar" id="navbar-placeholder"></header>
+
+<main class="event-detail-container">
+  <div class="event-detail-grid">
+
+    <div class="event-main-content">
+      <header class="event-page-header" data-reveal>
+        <a href="/etkinlikler/" class="btn-secondary">
+          <i class="fa-solid fa-arrow-left"></i> Etkinliklere Dön
+        </a><br>
+        <h1 class="event-page-title">Bursa’dan Geçerken Akademi Söyleşileri: "Tarih, Toplum ve İnsan"</h1>
+        <div class="ornament-divider"><span>✦</span></div>
+      </header>
+
+      <div class="event-page-body" data-reveal>
+        <p>BTÜ Geçerken Topluluğu ve Bursa Diyanet Gençlik iş birliğiyle yürüttüğümüz <strong>"Bursa’dan Geçerken Akademi Söyleşileri"</strong> serisinin güz dönemi final programını, <strong>Doç. Dr. Rıdvan Şimşek</strong>’in katılımıyla Şehreküstü Diyanet Gençlik Merkezi’nde gerçekleştirdik. <em>"Tarih, Toplum ve İnsan"</em> başlıklı söyleşimizde, üniversite hayatının yalnızca bir diploma sürecinden ibaret olmadığı; insanın kendisini, tarihini ve içinde yaşadığı toplumu bütünlüklü biçimde okuma sorumluluğu üzerine kapsamlı bir müzakere yaptık.</p>
+
+        <h3>Üniversiteden Beklenen Üçlü Donanım ve Okuma Bilinci</h3>
+        <p>Programın girişinde, üniversite mezuniyetinin ardından iyi, bilinçli, ahlaklı ve şahsiyetli bir insan olabilmenin yolları konuşuldu. Bu noktada topluluğumuzun adı olan <em>"Geçerken"</em> kavramıyla da bağ kurularak, akademik okumanın hayatı bir bütün hâlinde anlamlandırma çabasına dönüşmesi gerektiği vurgulandı. Buna göre üniversiteden beklenen üç temel donanım şöyle sıralandı:</p>
+        <ul>
+          <li><strong>Mesleki Donanım:</strong> İnsanın kendi alanında yetkinlik kazanması ve işini ehliyetle yapabilmesi.</li>
+          <li><strong>Entelektüel Donanım:</strong> Farklı disiplinlere, tarihe ve düşünce dünyasına dair geniş bir perspektif geliştirebilmesi.</li>
+          <li><strong>Ahlaki ve Şahsiyet Donanımı:</strong> Kazanılan bilgiyi değerlerle, sorumluluk duygusuyla ve güzel bir iz bırakma bilinciyle buluşturabilmesi.</li>
+        </ul>
+
+        <p>Bu çerçevenin <strong>Yunus Emre</strong>’nin "ilim, kendini bilmektir" anlayışı ve ilk emir olan <strong>"Oku"</strong> ayetiyle ilişkisi kuruldu; okumanın yalnızca metinleri değil, insanı, tarihi ve toplumu okumayı kapsadığı ifade edildi. Kur’an-ı Kerim’in büyük bir bölümünün (yaklaşık üçte ikisinin) tarih, toplum ve geçmiş olayların kıssaları üzerinden mesaj vermesi de bu bütüncül okuma ihtiyacının güçlü bir göstergesi olarak ele alındı.</p>
+
+        <h3>Kendini Bilmek: Francis Bacon’ın Dört Putu</h3>
+        <p>İlk aşama olarak <strong>"kendini bilmek"</strong> ve zihinsel yanılgıların farkına varmak üzerinde duruldu. Aristoteles sonrası yeni bir mantık yaklaşımı ortaya koyan Francis Bacon’ın, sağlıklı ve mantıklı düşünmeyi engelleyen dört put (idol) tasnifi örneklerle açıklandı:</p>
+        <ul>
+          <li><strong>Kabile Putu:</strong> İnsanın hakikati olduğu gibi değil, görmek istediği gibi algılama eğilimi ve insan merkezli önkabuller.</li>
+          <li><strong>Mağara Putu:</strong> Tıpkı mağaradaki gölgeler benzetmesinde olduğu gibi, dünyayı yalnızca ailenin, eğitimin ve çevrenin aktardığı pencereden algılamak.</li>
+          <li><strong>Çarşı-Pazar Putu:</strong> Günlük dildeki kalıp yargılar ve kişinin davranışlarını "elâlem ne der?" kaygısıyla şekillendirmesi.</li>
+          <li><strong>Tiyatro Putu:</strong> Medyada veya çevrede sıkça tekrarlanan otoriteleri ("şu hoca dedi", "şu kitapta yazıyor") hiç sorgulamadan mutlak doğru kabul etmek.</li>
+        </ul>
+
+        <h3>Ali Şeriati’nin "İnsanın Dört Zindanı" Çerçevesi</h3>
+        <p>Söyleşinin ana gövdesini, düşünür Ali Şeriati’nin insanı kuşatan ve özgürleşmesi için aşması gereken <strong>dört zindan</strong> yaklaşımı oluşturdu:</p>
+
+        <ul>
+          <li><strong>1. Doğa Zindanı:</strong> İnsanın içinde bulunduğu fiziki ve kültürel doğa koşullarıdır. Bu sınırlar, alet-edevat geliştirerek ve fizik, kimya, matematik gibi bilimlerin imkânlarından yararlanarak aşılabilir.</li>
+          <li><strong>2. Tarih Zindanı:</strong> İnsan, içine doğduğu tarihsel mirasın ve devrin ürünüdür; bu miras bizi hem besler hem de sınırlandırır. Türk-Yunan veya Ermeni meseleleri gibi başlıklarda ulus-devletlerin çoğu zaman kendilerini merkeze alan tarih anlatıları ürettiğine dikkat çekilerek, İbn Haldun’un çizdiği sistematik çerçevede analitik ve bütüncül tarih okumanın önemi vurgulandı. Bir olayı değerlendirirken önce iki tarafı, ardından da <em>"üçüncü gözleri"</em> (farklı düşünce ve kaynakları) okumanın gerekliliği belirtildi.</li>
+          <li><strong>3. Toplum Zindanı:</strong> Parçaların bir araya gelerek bir arabayı oluşturması gibi, insan da toplum içinde şekillenir. Dilimizin sınırları düşünce sınırlarımızı belirler; bu nedenle sözlük okumanın, kelime hazinesini genişletmenin ve önce kendi dilimizi, ardından yabancı dilleri öğrenmenin üniversite hayatındaki en kritik adımlardan biri olduğu ifade edildi. Soru-cevap kısmında harf devrimi üzerine gelen bir soruda hocamız, harflerden ziyade sade Türkçeleştirme sürecinde dilin içindeki yabancı (özellikle Fransızca) kelimelerin fazlalığına ve kavramsal yozlaşmaya dikkat çekti. Arkadaş çevresinin etkisini "topaç" ve "etrafındaki beş insanın ortalaması" örnekleriyle açıklayan konuşmacımız, ideolojileri <em>"insanın idrakine giydirilmiş deli gömleği"</em> olarak niteledi; toplumun koruyucu yönünü de unutmadan sosyoloji, siyaset, tarih, ekonomi ve psikoloji okumalarıyla bu zindanın aşılabileceğini dile getirdi.</li>
+          <li><strong>4. Benlik Zindanı:</strong> İnsanın kendi nefsi, arzuları, korkuları, hazları ve kibri en zorlu zindandır. <em>"Kendini bilen Rabbini bilir"</em> düsturu, irade ve nefis terbiyesi üzerinde durularak, Ali Şeriati’nin bu zindandan çıkış yolu olarak <strong>"aşk"</strong> kavramını öne çıkardığı hatırlatıldı. Sudaki yansımasını görüp elindekini kaybeden köpek hikâyesiyle nefsin yanılsamalarına değinildi ve Hz. Ömer’in "kendimizi hesaba çekmeliyiz" uyarısı ekseninde zihinsel özgürleşme çağrısı yapıldı.</li>
+        </ul>
+
+        <div class="self-check-box">
+          <h4><i class="fa-regular fa-compass"></i> Zihinsel Özgürleşme ve Öz Muhasebe Soruları</h4>
+          <ul>
+            <li>Gerçekten kendimden ne istiyorum ve bunu neden istiyorum?</li>
+            <li>Gerçekten neyi biliyorum, hangi konularda sadece tekrar ediyorum?</li>
+            <li>Hangi önyargılara sahibim ve korkularım neler?</li>
+            <li>Hangi alışkanlığım beni geri çekiyor?</li>
+            <li>Başkalarının onayına ne kadar ihtiyaç duyuyorum?</li>
+          </ul>
+        </div>
+
+        <blockquote>
+          "İnsanı insan kılan; yalnızca bireysel birikimi değil, değerlerine sahip çıkarak iyi işler yapan insanlarla bir araya gelmesi ve kendini, tarihini, toplumunu dürüstçe sorgulayabilmesidir."
+        </blockquote>
+
+        <h3>Üniversite Yılları İçin Tavsiyeler ve Tarihsel Bakış</h3>
+        <p>Söyleşinin son bölümünde ayıp kavramı ve toplumsal değerlerin bilinçli insanı inşa etmedeki rolüne değinildi. Öğrencilere <strong>ÇAP, yandal, açıköğretim (AÖF)</strong> imkânlarını değerlendirmeleri, alanlarıyla ilgili literatürü araştırmaları ve öğrenci topluluklarına aktif şekilde katılmaları tavsiye edildi. <em>"Rahmet birliktedir"</em> vurgusuyla, üniversitenin farklı görüş ve çevrelerden insanlarla temas kurmak için bir daha kolay bulunamayacak bir fırsat olduğu hatırlatıldı. Hocamız kendi öğrencilik yıllarındaki sağcı-solcu-İslamcı ayrışmalarından ve kendisine yöneltilen <em>"İslam’daki pek çok şey Sümerlerde de varmış"</em> türündeki eleştirilerden örnekler vererek, bu tür yorumlara sağlıklı cevap verebilmek için fikri donanımın şart olduğunu söyledi ve <strong>"Müslüman"</strong> ile <strong>"Müslüman adayı"</strong> kavramları üzerinde düşündürdü.</p>
+
+        <p>Tarih okumasına nereden başlanması gerektiğine dair çerçevede ise yaratılış ve varlık felsefesinden toplum tiplerinin gelişimine, ilk medeniyetlerden modern ve postmodern düşünceye uzanan bir sıra önerildi. Bugünkü dünya sistemini anlamak için Avrupa tarihinin de kritik olduğunu belirten hocamız; coğrafi keşiflerle ("coğrafi soygunlarla") biriken sermayenin Rönesans, Reform ve Aydınlanma sürecini beslediğini, deney-gözlem ve teknik bilgilerin Batı dışı toplumların birikiminden de yararlanılarak sistemleştirildiğini ifade etti. Bu bağlamda deney ve gözlemle sınırlı kalan Batı aklı ile kalp merkezli İslam akıl anlayışı arasındaki farka ve <strong>zihinsel sömürü</strong> kavramına dikkat çekilerek tarih okumanın vazgeçilmezliğiyle program tamamlandı.</p>
+
+        <p>Güz döneminin bu son buluşmasında kıymetli birikimini, samimi üslubunu ve ufuk açıcı değerlendirmelerini bizimle paylaşan <strong>Doç. Dr. Rıdvan Şimşek</strong> hocamıza; ev sahipliği ve katkıları için <strong>Bursa Diyanet Gençlik</strong> ekibine ve salonu doldurarak sorularıyla söyleşiyi zenginleştiren tüm arkadaşlarımıza teşekkür ederiz.</p>
+
+        <!-- ═══ ETKİNLİK FOTOĞRAFLARI (KIRPILMAYAN RESPONSIVE GALERİ) ═══ -->
+        <section class="event-gallery-section" aria-label="Etkinlik Fotoğrafları">
+          <h3>Etkinlikten Kareler</h3>
+          <div class="event-gallery-grid">
+            <div class="gallery-item" onclick="openLightbox('/etkinlikler/2026-2027/18aralik/18aralik(1).jpg')">
+              <img src="/etkinlikler/2026-2027/18aralik/18aralik(1).jpg" alt="Bursa'dan Geçerken: Doç. Dr. Rıdvan Şimşek söyleşisi - 1" loading="lazy">
+            </div>
+            <div class="gallery-item" onclick="openLightbox('/etkinlikler/2026-2027/18aralik/18aralik(2).jpg')">
+              <img src="/etkinlikler/2026-2027/18aralik/18aralik(2).jpg" alt="Bursa'dan Geçerken: Doç. Dr. Rıdvan Şimşek söyleşisi - 2" loading="lazy">
+            </div>
+            <div class="gallery-item" onclick="openLightbox('/etkinlikler/2026-2027/18aralik/18aralik(3).jpg')">
+              <img src="/etkinlikler/2026-2027/18aralik/18aralik(3).jpg" alt="Bursa'dan Geçerken: Doç. Dr. Rıdvan Şimşek söyleşisi - 3" loading="lazy">
+            </div>
+            <div class="gallery-item" onclick="openLightbox('/etkinlikler/2026-2027/18aralik/18aralik(4).jpg')">
+              <img src="/etkinlikler/2026-2027/18aralik/18aralik(4).jpg" alt="Bursa'dan Geçerken: Doç. Dr. Rıdvan Şimşek söyleşisi - 4" loading="lazy">
+            </div>
+            <div class="gallery-item" onclick="openLightbox('/etkinlikler/2026-2027/18aralik/18aralik(5).jpg')">
+              <img src="/etkinlikler/2026-2027/18aralik/18aralik(5).jpg" alt="Bursa'dan Geçerken: Doç. Dr. Rıdvan Şimşek söyleşisi - 5" loading="lazy">
+            </div>
+          </div>
+        </section>
+
+        <div class="tags-container">
+          <span>#bursadangeçerken</span>
+          <span>#rıdvanşimşek</span>
+          <span>#tarihtoplumveinsan</span>
+          <span>#alişeriati</span>
+          <span>#francisbacon</span>
+          <span>#geçerkentopluluğu</span>
+          <span>#bursadiyanetgençlik</span>
+          <span>#btü</span>
+        </div>
+      </div>
+    </div>
+
+    <aside class="event-sidebar" data-reveal>
+      <div class="sidebar-sticky-card">
+        <h3 class="sidebar-card-title">Program Bilgileri</h3>
+
+        <div class="sidebar-info-row">
+          <div class="info-icon"><i class="fa-regular fa-calendar"></i></div>
+          <div class="info-text">
+            <label>Tarih</label>
+            <strong>18 Aralık 2026</strong>
+          </div>
+        </div>
+
+        <div class="sidebar-info-row">
+          <div class="info-icon"><i class="fa-regular fa-clock"></i></div>
+          <div class="info-text">
+            <label>Saat</label>
+            <strong>17:00</strong>
+          </div>
+        </div>
+
+        <div class="sidebar-info-row">
+          <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div class="info-text">
+            <label>Konum</label>
+            <strong>Şehreküstü Diyanet Gençlik Merkezi</strong>
+          </div>
+        </div>
+
+        <div class="sidebar-info-row">
+          <div class="info-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="info-text">
+            <label>Dönem</label>
+            <strong>2026/2027 Güz Finali</strong>
+          </div>
+        </div>
+
+        <div class="sidebar-info-row">
+          <div class="info-icon"><i class="fa-solid fa-tags"></i></div>
+          <div class="info-text">
+            <label>Kategori</label>
+            <span class="sidebar-category-badge">Fikir ve Söyleşi</span>
+          </div>
+        </div>
+
+        <a href="/etkinlikler/" class="btn-primary">
+          <i class="fa-solid fa-arrow-left"></i> Etkinliklere Dön
+        </a>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<!-- Fotoğraf Büyütme Modalı -->
+<div class="photo-lightbox" id="photoLightbox" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightbox()" aria-label="Kapat">
+    <i class="fa-solid fa-xmark"></i>
+  </button>
+  <img id="lightboxImg" src="" alt="Büyük görünüm">
+</div>
+
+<footer class="site-footer" id="footer-placeholder"></footer>
+
+<script>
+  function openLightbox(src) {
+    const lb = document.getElementById("photoLightbox");
+    const img = document.getElementById("lightboxImg");
+    if (lb && img) {
+      img.src = src;
+      lb.classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+  }
+
+  function closeLightbox(e) {
+    if (e && e.target && e.target.id === "lightboxImg") return;
+    const lb = document.getElementById("photoLightbox");
+    const img = document.getElementById("lightboxImg");
+    if (lb && img) {
+      lb.classList.remove("active");
+      img.src = "";
+      document.body.style.overflow = "";
+    }
+  }
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeLightbox();
+  });
+</script>
+
+<script src="/assets/js/navbar.js"></script>
+<script src="/assets/js/footer.js"></script>
+<script src="/assets/js/script.js"></script>
+<script src="/assets/js/etkinlikler.js"></script>
+</body>
+</html>

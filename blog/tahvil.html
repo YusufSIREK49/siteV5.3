@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light only">
+    <title>Tahvil Nedir? Tahvilin Anatomisi, Faiz-Fiyat İlişkisi, Eurobond ve Riskler | BTÜ Geçerken Blog</title>
+    <meta name="description" content="Tahvil nedir, nasıl çalışır? Devlet tahvili (DİBS), özel sektör tahvili, Eurobond, kupon ödemesi, nominal değer, vadeye kadar getiri (YTM), faiz-fiyat ters ilişkisi ve riskler.">
+    <meta name="keywords" content="Tahvil nedir, Tahvil nasıl çalışır, Devlet tahvili DİBS, Özel sektör tahvili, Eurobond nedir, Kupon faizi, Tahvil fiyatı ve faiz ilişkisi, Bond laddering basamaklandırma, Yatırım tavsiyesi değildir, BTÜ Geçerken Blog">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://btugecerken.com/blog/tahvil">
+
+    <meta property="og:title" content="Tahvil Nedir? Tahvilin Anatomisi, Faiz-Fiyat İlişkisi, Eurobond ve Riskler">
+    <meta property="og:description" content="Sermaye piyasalarının temel borçlanma aracı olan tahvillerin işleyişi, türleri, piyasa faizleriyle ters yönlü hareketi ve portföy yönetimindeki yeri.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://btugecerken.com/blog/tahvil">
+    <meta property="og:image" content="https://cdn1.site-media.eu/images/114/22934790/GeerkenLogo-Photoroom-82aMDiSMSNM52OeysD1XRQ-EgWrwxwoIVNv8WhyNw0qWA.png">
+
+    <link href="/favicon.ico" rel="icon" type="image/x-icon"/>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Noto+Serif+TR:wght@300;400;500;600&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+    
+    <link rel="stylesheet" href="/assets/css/navbar.css">
+    <link rel="stylesheet" href="/assets/css/style.css?v=1.4">
+    <link rel="stylesheet" href="/assets/css/blog.css">
+    <link rel="stylesheet" href="/assets/css/footer.css">
+
+    <style>
+        .ytd-disclaimer{background:#fff8eb;border:1px solid #f0d59b;border-left:4px solid #d97706;border-radius:12px;padding:18px 22px;margin:24px 0;display:flex;gap:14px;align-items:flex-start}
+        .ytd-disclaimer i{color:#d97706;font-size:20px;margin-top:3px;flex-shrink:0}
+        .ytd-disclaimer div{font-size:14.5px;line-height:1.65;color:#5c3d06}
+        .ytd-disclaimer strong{font-family:'Syne',sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:0.04em;display:block;margin-bottom:4px;color:#92400e}
+    </style>
+</head>
+
+<body>
+<header class="custom-navbar" id="navbar-placeholder"></header>
+
+<article class="blog-container">
+  <div class="hero-section">
+    <span class="badge">Finansal Okuryazarlık ve Ekonomi</span>
+    <h1>Tahvil Nedir? Tahvilin Anatomisi, Faiz-Fiyat İlişkisi, Eurobond ve Riskler</h1>
+    <div class="meta-info">
+      <span><i class="far fa-user"></i> Yusuf SIREK</span>
+      <span><i class="far fa-calendar"></i> 26 Temmuz 2026</span>
+      <span><i class="far fa-clock"></i> 18–20 dk okuma</span>
+    </div>
+    <div class="summary-box">
+      "Sermaye piyasalarının en köklü borçlanma aracı olan tahviller nasıl işler? Nominal değer, kupon ödemesi, vade yapısı, piyasa faiziyle ters yönlü fiyat hareketi, Eurobond kavramı, beş temel risk türü ve portföy yönetim stratejilerini derinlemesine inceliyoruz."
+    </div>
+
+    <div class="ytd-disclaimer" role="note" aria-label="Yatırım Tavsiyesi Değildir Uyarısı">
+      <i class="fas fa-exclamation-triangle"></i>
+      <div>
+        <strong>Bilgilendirme Notu — Yatırım Tavsiyesi Değildir (YTD)</strong>
+        Bu içerik yalnızca finansal okuryazarlık ve genel ekonomik eğitim amacıyla hazırlanmıştır. Burada yer alan kavramlar, örnek hesaplamalar ve piyasa mekanizmaları hiçbir şekilde yatırım danışmanlığı, alım-satım önerisi veya getiri garantisi niteliği taşımaz.
+      </div>
+    </div>
+  </div>
+
+  <div class="toc-box">
+    <span class="toc-title">İçindekiler</span>
+    <ul>
+      <li><a href="#tahvil-nedir"><i class="fas fa-chevron-right"></i> 1. Tahvil Nedir? Hisse Senedi ve Hazine Bonosu ile Hukuki-Finansal Farkları</a></li>
+      <li><a href="#tahvil-anatomisi"><i class="fas fa-chevron-right"></i> 2. Bir Tahvilin Dört Temel Bileşeni: Nominal Değer, Kupon, Vade ve YTM</a></li>
+      <li><a href="#tahvil-turleri"><i class="fas fa-chevron-right"></i> 3. İhraççı ve Yapısına Göre Tahvil Türleri (DİBS, Özel Sektör, TÜFE, Eurobond)</a></li>
+      <li><a href="#fiyat-ve-faiz-iliskisi"><i class="fas fa-chevron-right"></i> 4. Tahvil Tahterevallisi: Piyasa Faizi ile Tahvil Fiyatı Arasındaki Ters İlişki</a></li>
+      <li><a href="#riskler-ve-stratejiler"><i class="fas fa-chevron-right"></i> 5. Tahvil Piyasasının Beş Temel Riski ve Portföy Stratejileri</a></li>
+      <li><a href="#karsilastirma-matrisi"><i class="fas fa-chevron-right"></i> 6. Sermaye Piyasası Araçları Karşılaştırma Matrisi</a></li>
+    </ul>
+  </div>
+
+  <div class="content">
+    <h2 id="tahvil-nedir">1. Tahvil Nedir? Hisse Senedi ve Hazine Bonosu ile Hukuki-Finansal Farkları</h2>
+    <p><strong>Tahvil (Bond)</strong>; devletlerin (Hazine), yerel yönetimlerin veya anonim şirketlerin uzun vadeli —Türk sermaye piyasası mevzuatına göre genellikle <strong>1 yıldan uzun</strong>— finansman ihtiyaçlarını karşılamak amacıyla ihraç ettikleri borçlanma senetleridir. Tahvili satın alan taraf, ihraççı kuruma belirli bir vade boyunca borç vermiş olur ve karşılığında sözleşmede belirtilen takvimle faiz (<em>kupon</em>) geliri ile vade sonunda anapara geri ödemesi alma hakkı kazanır.</p>
+
+    <p>Finansal okuryazarlık açısından tahvilin iki yakın kavramla farkını netleştirmek gerekir:</p>
+    <ul>
+      <li><strong>Tahvil vs. Hisse Senedi (Ortaklık ve Alacaklılık Farkı):</strong> Hisse senedi alan kişi şirkete <strong>ortak</strong> olur; şirket kâr ederse temettü alır, zarar ederse değeri düşer ve iflas durumunda en son sırada hak talep eder. Tahvil alan kişi ise şirkete ortak değil, <strong>alacaklı</strong> olur; şirket kâr etmese bile sözleşmedeki kupon ödemesini alma hakkına sahiptir ve tasfiye durumunda hisse senedi sahiplerinden önce ödeme alır.</li>
+      <li><strong>Tahvil vs. Hazine Bonosu (Vade Farkı):</strong> Devlet tarafından çıkarılan ve vadesi <strong>1 yıldan kısa</strong> (örneğin 3 ay, 6 ay, 9 ay) olan borçlanma senetlerine <em>Hazine Bonosu</em>; vadesi <strong>1 yıl ve daha uzun</strong> olan borçlanma senetlerine ise <em>Devlet Tahvili</em> denir.</li>
+    </ul>
+
+    <h2 id="tahvil-anatomisi">2. Bir Tahvilin Dört Temel Bileşeni: Nominal Değer, Kupon, Vade ve YTM</h2>
+    <p>Her tahvil sözleşmesi dört temel finansal parametre üzerine inşa edilir ve piyasadaki değerlemesi bu dört unsurun etkileşimiyle belirlenir:</p>
+
+    <div class="bond-grid-card" role="region" aria-label="Tahvilin Dört Temel Bileşeni">
+      <div class="bond-header">
+        <span class="fin-tag">Sermaye Piyasaları</span>
+        <h4>Bir Tahvil Sözleşmesinin Yapısal Anatomisi</h4>
+      </div>
+      <div class="bond-four-grid">
+        <div class="bond-item">
+          <div class="bond-item-head">
+            <div class="bond-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+            <h5>1. Nominal Değer (Par Value / Anapara)</h5>
+          </div>
+          <p>Tahvilin üzerinde yazılı olan ve vade bitiminde ihraççı kurum tarafından geri ödenecek esas borç tutarıdır (örneğin 1.000 TL veya 1.000 USD). Kupon ödemeleri bu tutar üzerinden hesaplanır.</p>
+        </div>
+
+        <div class="bond-item">
+          <div class="bond-item-head">
+            <div class="bond-icon"><i class="fas fa-percentage"></i></div>
+            <h5>2. Kupon Oranı ve Ödeme Takvimi</h5>
+          </div>
+          <p>İhraççının belirli periyotlarla (genellikle 3 ayda bir, 6 ayda bir veya yılda bir) ödeyeceği faiz oranıdır. Örneğin 1.000 TL nominal değerli, %30 yıllık kuponlu bir tahvil her yıl 300 TL kupon öder.</p>
+        </div>
+
+        <div class="bond-item">
+          <div class="bond-item-head">
+            <div class="bond-icon"><i class="fas fa-calendar-alt"></i></div>
+            <h5>3. Vade Tarihi (Maturity Date)</h5>
+          </div>
+          <p>Borç ilişkisinin sona erdiği ve anaparanın yatırımcıya iade edildiği tarihtir. Kısa vadeli (1–3 yıl), orta vadeli (3–10 yıl) ve uzun vadeli (10–30 yıl) tahviller bulunur.</p>
+        </div>
+
+        <div class="bond-item">
+          <div class="bond-item-head">
+            <div class="bond-icon"><i class="fas fa-chart-line"></i></div>
+            <h5>4. Vadeye Kadar Getiri (YTM / İkincil Fiyat)</h5>
+          </div>
+          <p>Tahvilin borsadaki anlık alış-satış fiyatından alınıp vade sonuna kadar elde tutulması halinde sağlayacağı bileşik yıllık getiridir. Piyasa koşullarına göre tahvil nominal değerin altında (<em>iskontolu</em>) veya üstünde (<em>primli</em>) işlem görebilir.</p>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="tahvil-turleri">3. İhraççı ve Yapısına Göre Tahvil Türleri (DİBS, Özel Sektör, TÜFE, Eurobond)</h2>
+    <p>Sermaye piyasalarında farklı ekonomik hedeflere ve risk profillerine göre çeşitlendirilmiş başlıca tahvil türleri şunlardır:</p>
+    <ul>
+      <li><strong>Devlet İç Borçlanma Senetleri (DİBS / Devlet Tahvili):</strong> Hazine ve Maliye Bakanlığı tarafından yerel para birimi cinsinden çıkarılır. Ülke hazinesinin ödeme güvencesi altında olduğu için yerel para birimi cinsinden en düşük temerrüt riskine sahip araçlardır ve piyasadaki "gösterge faiz" bu tahviller üzerinden oluşur.</li>
+      <li><strong>Özel Sektör (Şirket) Tahvilleri:</strong> Bankalar, finans kurumları ve büyük sanayi şirketleri tarafından yeni yatırımları finanse etmek amacıyla SPK onayıyla ihraç edilir. Şirketin iflas/ödememe riski devlet hazinesine kıyasla daha yüksek olduğu için yatırımcıya devlet tahvilinin üzerinde bir <strong>ek getiri (risk primi / credit spread)</strong> sunar.</li>
+      <li><strong>Enflasyona Endeksli Tahviller (TÜFE'ye Endeksli):</strong> Enflasyonist dönemlerde anaparanın reel alım gücünün erimesini önlemek amacıyla anapara ve kupon ödemelerinin Tüketici Fiyat Endeksi (TÜFE) değişimine göre güncellendiği tahvillerdir.</li>
+      <li><strong>Eurobond (Dış Borçlanma Tahvili):</strong> Devletlerin veya büyük şirketlerin kendi ülkeleri dışındaki uluslararası piyasalardan kaynak sağlamak amacıyla <strong>yabancı para birimleri (USD, EUR vb.)</strong> cinsinden ihraç ettikleri uzun vadeli (genellikle 5–30 yıl) tahvillerdir.</li>
+      <li><strong>Sıfır Kuponlu (İskontolu) Tahviller:</strong> Vade boyunca ara kupon ödemesi yapmayan; bunun yerine nominal değerinin altında iskontolu bir fiyatla satılıp vade sonunda tam nominal değer üzerinden ödenen tahvillerdir.</li>
+      <li><strong>Yeşil Tahviller (Green Bonds):</strong> Elde edilen kaynağın yalnızca yenilenebilir enerji, temiz ulaşım ve sürdürülebilir çevre projelerinde kullanılması şartıyla ihraç edilen modern borçlanma araçlarıdır.</li>
+    </ul>
+
+    <h2 id="fiyat-ve-faiz-iliskisi">4. Tahvil Tahterevallisi: Piyasa Faizi ile Tahvil Fiyatı Arasındaki Ters İlişki</h2>
+    <p>Tahvil piyasasını anlamanın altın kuralı şudur: <strong>Sabit kuponlu bir tahvilin ikincil piyasadaki fiyatı ile piyasadaki güncel faiz oranları her zaman ters yönde hareket eder.</strong></p>
+
+    <p>Bunu somut bir sayısal örnekle açıklayalım: Elinizde 1.000 TL nominal değerli ve yıllık <strong>%25 sabit kupon</strong> ödeyen (yılda 250 TL getiri sağlayan) bir tahvil olduğunu varsayalım. Ertesi ay merkez bankası politika faizini artırdı ve piyasada yeni çıkarılan tahviller artık yıllık <strong>%40 kupon</strong> (yılda 400 TL) ödemeye başladı. Bu durumda hiç kimse yeni tahviller %40 verirken sizin %25 kuponlu eski tahvilinize 1.000 TL ödemek istemez. Eski tahvilinizi vadeden önce borsada satabilmeniz için fiyatını aşağı çekmeniz (örneğin 850 TL'ye düşürmeniz) gerekir ki yeni alıcı aradaki fiyat farkıyla %40'a yakın bir getiri elde edebilsin.</p>
+
+    <div class="infographic-card" role="region" aria-label="Tahvil Fiyatı ve Piyasa Faizi Ters İlişkisi">
+      <div class="infographic-header">
+        <span class="fin-tag">Piyasa Mekaniği</span>
+        <h4>Tahvil Tahterevallisi: Piyasa Faizi Değişince Tahvil Fiyatı Ne Yapar?</h4>
+      </div>
+      <div class="infographic-grid">
+        <div class="branch-box">
+          <div class="branch-title"><i class="fas fa-arrow-up"></i> Senaryo A: Piyasa Faizleri Yükselirse</div>
+          <span class="branch-sub">"Mevcut sabit kuponlu tahvilin piyasa fiyatı DÜŞER"</span>
+          <ul class="branch-list">
+            <li><strong>Mekanizma:</strong> Yeni ihraç edilen tahviller daha yüksek faiz sunduğu için eldeki düşük kuponlu eski tahvilin cazibesi azalır.</li>
+            <li><strong>Fiyatlama:</strong> Vadeden önce satışta tahvil nominal değerinin altında (<em>iskontolu</em>) işlem görür.</li>
+            <li><strong>Vade Sonuna Beklenirse:</strong> İhraççı temerrüde düşmedikçe vade sonunda tam nominal anapara yine ödenir.</li>
+          </ul>
+          <div class="branch-artists">Formül: Piyasa Faizi ↑  ⇒  Mevcut Tahvil Fiyatı ↓</div>
+        </div>
+
+        <div class="branch-box biomorphic">
+          <div class="branch-title"><i class="fas fa-arrow-down"></i> Senaryo B: Piyasa Faizleri Düşerse</div>
+          <span class="branch-sub">"Mevcut sabit kuponlu tahvilin piyasa fiyatı YÜKSELİR"</span>
+          <ul class="branch-list">
+            <li><strong>Mekanizma:</strong> Yeni tahviller artık daha düşük faiz öderken, eldeki yüksek kuponlu eski tahvil çok kıymetli hale gelir.</li>
+            <li><strong>Fiyatlama:</strong> Yatırımcılar yüksek kupon akışını almak için tahvile nominal değerinin üzerinde (<em>primli</em>) fiyat ödemeye razı olur.</li>
+            <li><strong>Sonuç:</strong> Tahvil sahibi vade sonunu beklemeden sermaye kazancı ile satış imkânı bulabilir.</li>
+          </ul>
+          <div class="branch-artists">Formül: Piyasa Faizi ↓  ⇒  Mevcut Tahvil Fiyatı ↑</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-panel">
+      <h4><i class="fas fa-clock"></i> Durasyon (Duration) Kuralı: Vade Uzadıkça Hassasiyet Artar</h4>
+      <p>Finans literatüründe <strong>Durasyon</strong>, bir tahvilin fiyatının piyasa faizindeki %1'lik değişime ne kadar duyarlı olduğunu ölçer. Vadesine 10 yıl kalmış bir tahvil, piyasa faizlerindeki değişimlerden vadesine 1 yıl kalmış bir tahvile göre çok daha sert etkilenir; çünkü faiz farkı çok daha uzun bir zaman dilimine yayılır.</p>
+    </div>
+
+    <h2 id="riskler-ve-stratejiler">5. Tahvil Piyasasının Beş Temel Riski ve Portföy Stratejileri</h2>
+    <p>Tahviller hisse senetlerine kıyasla daha öngörülebilir nakit akışı sunmaları nedeniyle "sabit getirili menkul kıymetler" sınıfında yer alsa da risksiz değildir. Başlıca beş risk faktörü şunlardır:</p>
+
+    <ul>
+      <li><strong>1. Faiz Oranı Riski:</strong> Piyasa faizlerinin yükselmesi halinde eldeki sabit kuponlu tahvilin piyasa değerinin gerilemesi riskidir.</li>
+      <li><strong>2. Kredi (Temerrüt / Default) Riski:</strong> İhraççı kurumun (özellikle özel sektör şirketlerinin) finansal darboğaza girerek kupon ödemelerini veya vade sonu anaparasını ödeyememesi riskidir. Uluslararası kredi derecelendirme kuruluşları (Moody's, S&P, Fitch) bu riski AAA'dan D'ye kadar notlarla derecelendirir.</li>
+      <li><strong>3. Enflasyon (Satın Alma Gücü) Riski:</strong> Sabit kupon getirisinin gerçekleşen enflasyon oranının altında kalması durumunda elde edilen getirinin reel olarak değer kaybetmesi riskidir.</li>
+      <li><strong>4. Likidite Riski:</strong> İkincil piyasada işlem hacmi düşük olan bazı özel sektör tahvillerinin istenilen anda adil bir fiyattan nakde çevrilememesi riskidir.</li>
+      <li><strong>5. Kur ve Ülke Riski (CDS):</strong> Özellikle Eurobond gibi döviz cinsi tahvillerde döviz kuru dalgalanmaları ve ülkenin Kredi Temerrüt Takası (CDS) primindeki değişimler tahvil fiyatlarını doğrudan etkiler.</li>
+    </ul>
+
+    <h3>Portföy Yönetiminde İki Klasik Tahvil Yaklaşımı</h3>
+    <p>Finansal planlama literatüründe tahvil vadelerini yönetmek için iki temel yaklaşım öne çıkar: Birincisi, sermayeyi <strong>1, 2, 3, 4 ve 5 yıl</strong> gibi ardışık vadelere eşit bölerek her yıl vadesi dolan anaparayı güncel piyasa koşullarından yeniden değerlendirmeye dayanan <strong>Basamaklandırma (Bond Laddering)</strong> yaklaşımıdır. İkincisi ise portföyü yalnızca çok kısa vadeli (likidite için) ve çok uzun vadeli (yüksek getiri kilitlemek için) tahvillerde toplayıp orta vadeyi boş bırakan <strong>Halter (Barbell)</strong> yaklaşımıdır.</p>
+
+    <h2 id="karsilastirma-matrisi">6. Sermaye Piyasası Araçları Karşılaştırma Matrisi</h2>
+    <div class="table-wrap" role="region" aria-label="Sermaye Piyasası Araçları Karşılaştırma Tablosu">
+      <table class="fin-table">
+        <thead>
+          <tr>
+            <th>Araç Türü</th>
+            <th>Hukuki Nitelik</th>
+            <th>Vade Yapısı</th>
+            <th>Getiri ve Risk Profili</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="asset-name">Hazine Bonosu</td>
+            <td>Devlet Borçlanma Senedi</td>
+            <td>1 yıldan kısa (Kısa Vade)</td>
+            <td>Düşük temerrüt riski, genellikle iskontolu tek ödeme</td>
+          </tr>
+          <tr>
+            <td class="asset-name">Devlet Tahvili (DİBS)</td>
+            <td>Devlet Borçlanma Senedi</td>
+            <td>1 yıl ve üzeri (Orta/Uzun Vade)</td>
+            <td>Düzenli kupon geliri, faiz ve enflasyon duyarlılığı</td>
+          </tr>
+          <tr>
+            <td class="asset-name">Özel Sektör Tahvili</td>
+            <td>Şirket Borçlanma Senedi</td>
+            <td>1 yıl ve üzeri</td>
+            <td>Devlet tahviline göre ek kredi riski ve daha yüksek kupon primi</td>
+          </tr>
+          <tr>
+            <td class="asset-name">Eurobond</td>
+            <td>Döviz Cinsi Dış Tahvil</td>
+            <td>Genellikle 5–30 yıl</td>
+            <td>USD/EUR cinsinden düzenli kupon; CDS ve kur hassasiyeti</td>
+          </tr>
+          <tr>
+            <td class="asset-name">Hisse Senedi</td>
+            <td>Şirket Ortaklık Payı</td>
+            <td>Süresiz (Vadesiz)</td>
+            <td>Yüksek büyüme/temettü potansiyeli ve yüksek piyasa oynaklığı</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ytd-disclaimer" role="note" aria-label="Yasal Uyarı">
+      <i class="fas fa-shield-alt"></i>
+      <div>
+        <strong>Yasal Uyarı — Yatırım Tavsiyesi Değildir (YTD)</strong>
+        Bu makalede paylaşılan bilgiler yalnızca genel ekonomi ve finansal okuryazarlık eğitimi kapsamındadır. Sermaye Piyasası Kurulu (SPK) düzenlemeleri uyarınca burada yer alan bilgi, yorum ve değerlendirmeler yatırım danışmanlığı kapsamında değildir; kişisel risk ve getiri tercihlerinize uygun olmayabilir.
+      </div>
+    </div>
+
+    <div class="sources-section">
+      <span class="toc-title">Kaynakça ve İlgili Kurumlar</span>
+      <div class="sources-grid">
+        <a href="https://www.tcmb.gov.tr" class="source-tag" target="_blank" rel="noopener noreferrer"><i class="fas fa-university"></i> Türkiye Cumhuriyet Merkez Bankası (TCMB)</a>
+        <a href="https://spk.gov.tr" class="source-tag" target="_blank" rel="noopener noreferrer"><i class="fas fa-landmark"></i> Sermaye Piyasası Kurulu (SPK)</a>
+        <a href="https://www.borsaistanbul.com" class="source-tag" target="_blank" rel="noopener noreferrer"><i class="fas fa-chart-bar"></i> Borsa İstanbul — Borçlanma Araçları Piyasası</a>
+        <a href="/blog/zekat-ve-sosyal-adalet.html" class="source-tag"><i class="fas fa-link"></i> İslam'da Zekât ve Sosyal Adalet</a>
+      </div>
+    </div>
+  </div>
+</article>
+
+<footer class="site-footer" id="footer-placeholder"></footer>
+
+<script src="/assets/js/navbar.js"></script>
+<script src="/assets/js/footer.js"></script>
+<script src="/assets/js/script.js"></script>
+<script src="/assets/js/blog.js"></script>
+</body>
+</html>

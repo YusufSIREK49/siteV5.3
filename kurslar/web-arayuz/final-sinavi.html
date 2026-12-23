@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Final Sınavı: BTÜ Geçerken Etkinlik ve Blog Kayıt Paneli | Web Arayüz Programlama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+TR:wght@400;600;700&family=Syne:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+  <link rel="stylesheet" href="/assets/css/navbar.css">
+  <link rel="stylesheet" href="./assets/web-kurs.css">
+  <style>
+    .wa-criteria-list {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .wa-criteria-item {
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--wa-border);
+      background: var(--wa-bg);
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .wa-criteria-box {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      border-radius: 4px;
+      border: 2px solid var(--wa-border);
+      background: var(--wa-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .wa-criteria-item.is-pass {
+      background: var(--wa-success-bg);
+      border-color: #9ad9c9;
+      color: var(--wa-primary-dark);
+      font-weight: 600;
+    }
+    .wa-criteria-item.is-pass .wa-criteria-box {
+      background: var(--wa-primary);
+      border-color: var(--wa-primary);
+    }
+    .wa-criteria-item.is-fail {
+      background: var(--wa-danger-bg);
+      border-color: #f0b5ae;
+      color: var(--wa-danger);
+    }
+    .wa-criteria-item.is-fail .wa-criteria-box {
+      border-color: var(--wa-danger);
+      color: var(--wa-danger);
+      background: var(--wa-surface);
+    }
+    .wa-final-locked {
+      text-align: center;
+      padding: 48px 24px;
+    }
+    @media (max-width: 720px) {
+      .wa-criteria-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body style="margin:0; background:#faf8f5;" data-course-slug="web-arayuz">
+  <header class="custom-navbar" id="navbar-placeholder"></header>
+
+  <main class="wa-app">
+    <p style="margin:0 0 12px;">
+      <a href="./index.html" style="color:#002366; font-weight:600; text-decoration:none;">← Kurs Ana Sayfası</a>
+    </p>
+
+    <div class="wa-topbar">
+      <div class="wa-topbar-info">
+        <span class="wa-unit-badge">Final Sınavı • Bitirme Uygulaması</span>
+        <h1 class="wa-unit-title">BTÜ Geçerken Etkinlik & Blog Kayıt Paneli</h1>
+      </div>
+      <span class="wa-type-pill is-required" id="exam-status-pill">Geçilmeden Sertifika Açılmaz</span>
+    </div>
+
+    <section class="wa-slide-card" id="exam-locked" style="display:none;">
+      <div class="wa-final-locked">
+        <h2 class="wa-slide-title" style="margin-bottom:10px;">Final Sınavı Henüz Kilitli</h2>
+        <p style="color:#5a6573; max-width:520px; margin:0 auto 20px;">
+          Final sınavına girebilmek için Kur 1, Ara Sınav ve Kur 2'deki tüm üniteleri tamamlaman gerekiyor.
+        </p>
+        <a href="./index.html" class="wa-btn wa-btn-primary" style="text-decoration:none;">Kurs Ana Sayfasına Dön</a>
+      </div>
+    </section>
+
+    <section class="wa-slide-card" id="exam-content" style="display:none;">
+      <div class="wa-slide-header">
+        <h2 class="wa-slide-title">Proje Tanımı</h2>
+        <span class="wa-type-pill">Dinamik Kayıt Aracı</span>
+      </div>
+
+      <p class="wa-prompt">
+        <strong>btugecerken.com</strong> için topluluk ekibinin kullanacağı basit bir <strong>Etkinlik ve Blog Kayıt Paneli</strong> geliştirmeni istiyoruz.
+        Kullanıcı form üzerinden kayıt türünü (<em>Etkinlik</em> veya <em>Blog</em>), başlığı, tarihi ve kısa özeti girip kaydettiğinde sayfa yenilenmeden listeye yeni bir kart olarak eklensin.
+        Ayrıca girilen kayıtlar JSON formatına dönüştürülüp <code>JSON.stringify</code> ile önizleme/çıktı alanında gösterilsin ki ekip doğrudan site veri dosyasına kopyalayabilsin.
+        Listede kayıt türüne göre filtreleme (<em>Tümü / Etkinlik / Blog</em>) ve eklenen kaydı silme imkânı bulunsun.
+      </p>
+
+      <div class="wa-split">
+        <div class="wa-panel wa-editor-wrap">
+          <span class="wa-panel-label">Kod Editörü (HTML + CSS + JavaScript)</span>
+          <textarea id="exam-editor"></textarea>
+        </div>
+        <div class="wa-panel">
+          <span class="wa-panel-label">Canlı Önizleme</span>
+          <iframe id="exam-preview" class="wa-preview-frame" style="min-height:460px;" sandbox="allow-scripts"></iframe>
+        </div>
+      </div>
+
+      <ul class="wa-criteria-list" id="criteria-list"></ul>
+
+      <div class="wa-actions">
+        <button type="button" class="wa-btn wa-btn-secondary" id="btn-run">Çalıştır</button>
+        <button type="button" class="wa-btn wa-btn-primary" id="btn-check">Finali Kontrol Et</button>
+        <button type="button" class="wa-btn wa-btn-outline" id="btn-hint">İpucu Göster</button>
+        <a href="./sertifika.html" class="wa-btn wa-btn-secondary" id="btn-go-cert" style="display:none; text-decoration:none;">Sertifikayı Gör →</a>
+      </div>
+
+      <div class="wa-hint-box" id="exam-hint"></div>
+      <div class="wa-feedback" id="exam-feedback"></div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
+  <script src="/assets/js/navbar.js"></script>
+  <script src="/assets/js/script.js"></script>
+  <script src="/assets/js/kurslar.js"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const COURSE_SLUG = "web-arayuz";
+      const ADMIN_EMAILS = ["yusufaasirek@gmail.com"];
+
+      function getSupabaseClient() {
+        if (window.BTUSupabase) return window.BTUSupabase;
+        if (window.supabaseClient) return window.supabaseClient;
+        if (window.BTUTracker && window.BTUTracker.supabase) return window.BTUTracker.supabase;
+        return null;
+      }
+
+      async function checkGhostAdmin() {
+        const tryCheck = async () => {
+          try {
+            if (typeof window.isBTUGhostAdmin === "function" && (await window.isBTUGhostAdmin())) {
+              return true;
+            }
+            const sb = getSupabaseClient();
+            if (sb && sb.auth) {
+              const { data } = await sb.auth.getUser();
+              const u = data && data.user;
+              if (u && u.app_metadata && u.app_metadata.ghost_admin === true) return true;
+              if (u && u.email && ADMIN_EMAILS.includes(u.email.trim().toLowerCase())) return true;
+            }
+            if (typeof window.BTUGetUser === "function") {
+              const u = await window.BTUGetUser();
+              if (u && u.app_metadata && u.app_metadata.ghost_admin === true) return true;
+              if (u && u.email && ADMIN_EMAILS.includes(u.email.trim().toLowerCase())) return true;
+            }
+          } catch (_) {}
+          return false;
+        };
+
+        if (await tryCheck()) return true;
+        await new Promise((r) => setTimeout(r, 350));
+        return await tryCheck();
+      }
+
+      const HINT_TEXT =
+        "İpucu: form submit olayında e.preventDefault() kullanarak sayfanın yenilenmesini engelle. " +
+        "Kayıtları bir dizide (kayitlar) tutup yeni kaydı spread veya push ile ekle; filtreleme için .filter(), " +
+        "kartları oluşturmak için createElement + appendChild kullan. Silme butonunda kaydı diziden çıkarıp yeniden çiz. " +
+        "JSON çıktısı için pre/textarea alanına JSON.stringify(kayitlar, null, 2) yazdır.";
+
+      const c = (tag) => "<" + "/" + tag + ">";
+
+      const STARTER_CODE = [
+        "<!DOCTYPE html>",
+        '<html lang="tr">',
+        "<head>",
+        '  <meta charset="UTF-8">',
+        '  <meta name="viewport" content="width=device-width, initial-scale=1.0">',
+        "  <style>",
+        "    body { font-family: sans-serif; margin: 0; padding: 14px; background: #faf8f5; color: #1c2430; }",
+        "    h1 { font-size: 1.15rem; margin: 0 0 12px; color: #002366; }",
+        "    form { display: grid; gap: 8px; background: #fff; padding: 12px; border: 1px solid #e3e0d8; border-radius: 8px; margin-bottom: 12px; }",
+        "    input, select, textarea, button { padding: 7px 10px; font-size: 0.9rem; border: 1px solid #ccc; border-radius: 5px; }",
+        "    button { background: #009B77; color: #fff; border: none; cursor: pointer; font-weight: 600; }",
+        "    .filtreler { display: flex; gap: 6px; margin-bottom: 10px; }",
+        "    .filtreler button { background: #002366; }",
+        "    .kart { background: #fff; border: 1px solid #e3e0d8; border-radius: 8px; padding: 10px; margin-bottom: 8px; }",
+        "    pre { background: #142033; color: #c8f5ea; padding: 10px; border-radius: 6px; font-size: 0.8rem; overflow-x: auto; }",
+        "  " + c("style"),
+        c("head"),
+        "<body>",
+        "  <h1>BTÜ Geçerken • Etkinlik & Blog Kayıt Paneli" + c("h1"),
+        "",
+        '  <form id="kayitForm">',
+        '    <select id="tur">',
+        '      <option value="etkinlik">Etkinlik' + c("option"),
+        '      <option value="blog">Blog' + c("option"),
+        "    " + c("select"),
+        '    <input type="text" id="baslik" placeholder="Başlık" required>',
+        '    <input type="date" id="tarih" required>',
+        '    <textarea id="ozet" rows="2" placeholder="Kısa özet..." required>' + c("textarea"),
+        '    <button type="submit">Kaydı Ekle' + c("button"),
+        "  " + c("form"),
+        "",
+        '  <div class="filtreler">',
+        '    <button type="button" data-filtre="tumu">Tümü' + c("button"),
+        '    <button type="button" data-filtre="etkinlik">Etkinlik' + c("button"),
+        '    <button type="button" data-filtre="blog">Blog' + c("button"),
+        "  " + c("div"),
+        "",
+        '  <div id="liste">' + c("div"),
+        '  <pre id="jsonCikti">[]' + c("pre"),
+        "",
+        "  <script>",
+        "    let kayitlar = [];",
+        '    let aktifFiltre = "tumu";',
+        "",
+        '    const form = document.getElementById("kayitForm");',
+        '    const liste = document.getElementById("liste");',
+        '    const jsonCikti = document.getElementById("jsonCikti");',
+        "",
+        "    // Form gönderimini dinle (e.preventDefault()), kayitlar dizisine ekle,",
+        "    // filtreleme (.filter()), silme ve JSON.stringify çıktısını uygula.",
+        "  " + c("script"),
+        c("body"),
+        c("html")
+      ].join("\n");
+
+      const CRITERIA = [
+        {
+          label: "Kayıt formu: tür (select), başlık, tarih, özet ve gönder butonu",
+          test: (doc) => Boolean(
+            doc.querySelector("form") &&
+            doc.querySelector("select") &&
+            doc.querySelectorAll("input").length >= 2 &&
+            doc.querySelector("textarea") &&
+            doc.querySelector('button[type="submit"]')
+          )
+        },
+        {
+          label: "Sayfa yenilenmesini engelleme (addEventListener submit + preventDefault)",
+          test: (_, code) => /addEventListener\s*\(\s*["']submit["']/i.test(code) && /preventDefault\s*\(/i.test(code)
+        },
+        {
+          label: "Dinamik kart üretimi (createElement + appendChild)",
+          test: (_, code) => /createElement\s*\(/i.test(code) && /appendChild\s*\(/i.test(code)
+        },
+        {
+          label: "Kayıt türüne göre filtreleme (.filter() kullanımı)",
+          test: (_, code) => /\.filter\s*\(/i.test(code)
+        },
+        {
+          label: "Kayıt silme işlevi (.splice() veya silme butonu mantığı)",
+          test: (_, code) => (/\.splice\s*\(/i.test(code) || /sil/i.test(code)) && /click/i.test(code)
+        },
+        {
+          label: "JSON çıktısı üretimi (JSON.stringify)",
+          test: (_, code) => /JSON\.stringify\s*\(/i.test(code)
+        }
+      ];
+
+      function isAllDoneLocal() {
+        try {
+          if (localStorage.getItem("wa_midterm_passed") !== "true") return false;
+          for (let i = 1; i <= 8; i++) {
+            if (localStorage.getItem("wa_unit_done_bolum-" + i) !== "true") return false;
+          }
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      async function isAllDoneSupabase() {
+        try {
+          const sb = getSupabaseClient();
+          if (!sb) return false;
+          const { data: userRes } = await sb.auth.getUser();
+          const user = userRes && userRes.user;
+          if (!user) return false;
+          const { data } = await sb
+            .from("course_progress")
+            .select("course_id, unit_id")
+            .eq("user_id", user.id)
+            .eq("course_slug", COURSE_SLUG)
+            .eq("completed", true);
+          if (!Array.isArray(data)) return false;
+          const set = new Set(data.map((r) => `${r.course_id}-${r.unit_id}`));
+          const required = [
+            "1-1", "1-2", "1-3", "1-4", "1-99",
+            "2-5", "2-6", "2-7", "2-8"
+          ];
+          return required.every((k) => set.has(k));
+        } catch (e) {
+          return false;
+        }
+      }
+
+      async function saveFinalPassed() {
+        try {
+          localStorage.setItem("wa_final_passed", "true");
+        } catch (e) {}
+
+        try {
+          const sb = getSupabaseClient();
+          if (!sb) return;
+          const { data: userRes } = await sb.auth.getUser();
+          const user = userRes && userRes.user;
+          if (!user) return;
+          await sb.from("course_progress").upsert({
+            user_id: user.id,
+            course_slug: COURSE_SLUG,
+            course_id: 2,
+            unit_id: 99,
+            completed: true,
+            quiz_score: CRITERIA.length,
+            updated_at: new Date().toISOString()
+          }, { onConflict: "user_id,course_slug,course_id,unit_id" });
+        } catch (err) {
+          console.warn("Final sınavı sonucu Supabase'e yazılamadı:", err);
+        }
+      }
+
+      function renderCriteria(results, showFail) {
+        const list = document.getElementById("criteria-list");
+        list.innerHTML = "";
+        CRITERIA.forEach(function (item, i) {
+          const passed = Boolean(results && results[i]);
+          const li = document.createElement("li");
+          li.className = "wa-criteria-item";
+          if (passed) {
+            li.classList.add("is-pass");
+          } else if (showFail && results) {
+            li.classList.add("is-fail");
+          }
+
+          const box = document.createElement("span");
+          box.className = "wa-criteria-box";
+          box.textContent = passed ? "✓" : "";
+
+          const text = document.createElement("span");
+          text.textContent = item.label;
+
+          li.appendChild(box);
+          li.appendChild(text);
+          list.appendChild(li);
+        });
+      }
+
+      async function init() {
+        const isAdmin = await checkGhostAdmin();
+        const allDone = isAllDoneLocal() || (await isAllDoneSupabase());
+        const unlocked = isAdmin || allDone;
+        const lockedEl = document.getElementById("exam-locked");
+        const contentEl = document.getElementById("exam-content");
+
+        if (!unlocked) {
+          lockedEl.style.display = "block";
+          contentEl.style.display = "none";
+          return;
+        }
+
+        lockedEl.style.display = "none";
+        contentEl.style.display = "block";
+        document.getElementById("exam-hint").textContent = HINT_TEXT;
+
+        const textarea = document.getElementById("exam-editor");
+        textarea.value = STARTER_CODE;
+
+        let cm = null;
+        if (window.CodeMirror) {
+          cm = window.CodeMirror.fromTextArea(textarea, {
+            mode: "htmlmixed",
+            lineNumbers: true,
+            tabSize: 2,
+            indentWithTabs: false,
+            lineWrapping: true
+          });
+          cm.setSize(null, 460);
+        }
+
+        const getCode = () => (cm ? cm.getValue() : textarea.value);
+        const preview = document.getElementById("exam-preview");
+        const feedback = document.getElementById("exam-feedback");
+        const statusPill = document.getElementById("exam-status-pill");
+        const goCertBtn = document.getElementById("btn-go-cert");
+
+        const runPreview = () => {
+          preview.srcdoc = getCode();
+        };
+
+        const evaluateLive = () => {
+          const code = getCode();
+          const doc = new DOMParser().parseFromString(code, "text/html");
+          const results = CRITERIA.map((item) => Boolean(item.test(doc, code)));
+          renderCriteria(results, false);
+          return results;
+        };
+
+        let liveTimer = null;
+        const scheduleLiveCheck = () => {
+          clearTimeout(liveTimer);
+          liveTimer = setTimeout(evaluateLive, 250);
+        };
+
+        if (cm) {
+          cm.on("change", scheduleLiveCheck);
+        } else {
+          textarea.addEventListener("input", scheduleLiveCheck);
+        }
+
+        evaluateLive();
+        runPreview();
+
+        if (isAdmin && !allDone) {
+          statusPill.textContent = "Admin Test Modu";
+          statusPill.classList.remove("is-required");
+          goCertBtn.style.display = "inline-block";
+        } else if (localStorage.getItem("wa_final_passed") === "true") {
+          statusPill.textContent = "Final Sınavı Geçildi";
+          statusPill.classList.remove("is-required");
+          goCertBtn.style.display = "inline-block";
+        }
+
+        document.getElementById("btn-run").addEventListener("click", runPreview);
+        document.getElementById("btn-hint").addEventListener("click", function () {
+          document.getElementById("exam-hint").classList.toggle("is-visible");
+        });
+
+        document.getElementById("btn-check").addEventListener("click", async function () {
+          runPreview();
+          const code = getCode();
+          const doc = new DOMParser().parseFromString(code, "text/html");
+          const results = CRITERIA.map((item) => Boolean(item.test(doc, code)));
+          const passedCount = results.filter(Boolean).length;
+          renderCriteria(results, true);
+
+          if (passedCount === CRITERIA.length) {
+            await saveFinalPassed();
+            feedback.className = "wa-feedback is-visible is-ok";
+            feedback.textContent = "Tebrikler! Tüm koşullar sağlandı. Final sınavı geçildi ve sertifikan açıldı.";
+            statusPill.textContent = "Final Sınavı Geçildi";
+            statusPill.classList.remove("is-required");
+            goCertBtn.style.display = "inline-block";
+          } else {
+            feedback.className = "wa-feedback is-visible is-err";
+            feedback.textContent = `${passedCount} / ${CRITERIA.length} koşul sağlandı. Kırmızı işaretli maddeleri tamamlayıp tekrar kontrol et.`;
+          }
+        });
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

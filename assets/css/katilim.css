@@ -1,0 +1,532 @@
+:root {
+  --bg-cream: #faf8f5;
+  --emerald: #009B77;
+  --emerald-dark: #007a5e;
+  --navy: #002366;
+  --navy-deep: #00153d;
+  --turquoise: #40E0D0;
+  --text-dark: #1a202c;
+  --text-muted: #526071;
+  --border-light: rgba(0, 35, 102, 0.12);
+
+  /* Navbar uyumluluğu için gereken değişkenler */
+  --muted: #5a6270;
+  --ink-soft: #1a202c;
+  --white: #ffffff;
+  --btn-icon: #002366;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--text-dark);
+  font-family: 'Noto Serif TR', Georgia, serif;
+  line-height: 1.6;
+}
+
+.join-page-wrapper {
+  min-height: 100vh;
+  padding: 115px 20px 48px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: radial-gradient(rgba(0, 155, 119, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.join-container {
+  width: 100%;
+  max-width: 1180px;
+  background: #ffffff;
+  border-radius: 24px;
+  border: 1px solid var(--border-light);
+  box-shadow: 0 20px 50px rgba(0, 35, 102, 0.08);
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  overflow: hidden;
+}
+
+/* ═══ SOL PANEL: FORM ═══ */
+.join-form-panel {
+  padding: 48px 44px;
+}
+
+.form-header {
+  margin-bottom: 32px;
+}
+
+.form-eyebrow {
+  display: inline-block;
+  font-family: 'Syne', sans-serif;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--emerald);
+  background: rgba(0, 155, 119, 0.1);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.form-title {
+  font-family: 'Amiri', serif;
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.form-title em {
+  color: var(--emerald);
+  font-style: italic;
+}
+
+.form-subtitle {
+  font-size: 14.5px;
+  color: var(--text-muted);
+}
+
+.join-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.form-row-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label-with-hint {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.form-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.form-label i {
+  color: var(--emerald);
+}
+
+.req {
+  color: #d9383a;
+}
+
+.field-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-light);
+  background-color: var(--bg-cream);
+  font-family: 'Noto Serif TR', serif;
+  font-size: 14px;
+  color: var(--text-dark);
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.form-input:focus,
+.form-select:focus {
+  border-color: var(--emerald);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(0, 155, 119, 0.12);
+}
+
+.select-wrapper {
+  position: relative;
+}
+
+.form-select {
+  appearance: none;
+  padding-right: 38px;
+  cursor: pointer;
+}
+
+.select-arrow {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--navy);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+/* ═══ EKİP SEÇİM ETİKETLERİ (CHIPS) ═══ */
+.teams-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.team-chip {
+  cursor: pointer;
+  user-select: none;
+}
+
+.team-chip input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.chip-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-light);
+  background: var(--bg-cream);
+  color: var(--navy);
+  font-family: 'Syne', sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.chip-content i {
+  color: var(--emerald);
+  font-size: 13.5px;
+  transition: color 0.2s ease;
+}
+
+.team-chip:hover .chip-content {
+  border-color: var(--emerald);
+  background: rgba(0, 155, 119, 0.05);
+}
+
+.team-chip input[type="checkbox"]:checked + .chip-content {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(0, 155, 119, 0.25);
+}
+
+.team-chip input[type="checkbox"]:checked + .chip-content i {
+  color: #ffffff;
+}
+
+/* ═══ DURUM MESAJI & GÖNDER BUTONU ═══ */
+.form-status {
+  padding: 13px 16px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.form-status.error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+.form-status.success {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+.submit-btn {
+  margin-top: 4px;
+  padding: 15px 24px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--navy) 0%, #00338d 100%);
+  color: #ffffff;
+  font-family: 'Syne', sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 10px 24px rgba(0, 35, 102, 0.22);
+  transition: all 0.25s ease;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+  box-shadow: 0 10px 24px rgba(0, 155, 119, 0.28);
+  transform: translateY(-1px);
+}
+
+.submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ═══ SAĞ PANEL (SIDEBAR): TOPLULUK LOGOSU & ELEKTRON YÖRÜNGE SAHNESİ ═══ */
+.join-orbit-sidebar {
+  background: linear-gradient(135deg, #009B77 0%, #005b6e 48%, #002366 100%);
+  color: var(--bg-cream);
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.sidebar-bg-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(circle at 50% 42%, rgba(64, 224, 208, 0.16) 0%, transparent 65%),
+    repeating-radial-gradient(circle at 50% 42%, transparent 0, transparent 28px, rgba(255, 255, 255, 0.03) 29px);
+  pointer-events: none;
+}
+
+.orbit-stage {
+  position: relative;
+  width: 340px;
+  height: 340px;
+  margin: auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+/* Merkez Çekirdek (Orijinal PNG Logo Alanı) */
+.orbit-nucleus {
+  position: relative;
+  width: 162px;
+  height: 162px;
+  border-radius: 50%;
+  background: rgba(0, 24, 69, 0.38);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(250, 248, 245, 0.28);
+  box-shadow: 
+    0 0 38px rgba(64, 224, 208, 0.28),
+    inset 0 0 22px rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 5;
+}
+
+.nucleus-pulse {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1px solid rgba(64, 224, 208, 0.45);
+  animation: pulseRing 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.community-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: brightness(0) invert(1) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.25));
+}
+
+/* Yörünge Halkaları */
+.orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.orbit-inner {
+  width: 234px;
+  height: 234px;
+  border: 1px dashed rgba(250, 248, 245, 0.28);
+  animation: spinClockwise 28s linear infinite;
+}
+
+.orbit-outer {
+  width: 320px;
+  height: 320px;
+  border: 1px solid rgba(64, 224, 208, 0.22);
+  animation: spinCounterClockwise 42s linear infinite;
+}
+
+/* Yörünge Üzerindeki Elektron İkon Noktaları */
+.orbit-node {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 38px;
+  height: 38px;
+  margin-top: -19px;
+  margin-left: -19px;
+  pointer-events: auto;
+}
+
+.orbit-inner .orbit-node {
+  transform: rotate(var(--angle)) translateX(117px) rotate(calc(-1 * var(--angle)));
+}
+
+.orbit-outer .orbit-node {
+  transform: rotate(var(--angle)) translateX(160px) rotate(calc(-1 * var(--angle)));
+}
+
+.node-icon {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(0, 24, 69, 0.85);
+  border: 1.5px solid rgba(64, 224, 208, 0.55);
+  color: #faf8f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14.5px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+  cursor: default;
+}
+
+.node-icon:hover {
+  background: #faf8f5;
+  color: var(--navy);
+  border-color: #ffffff;
+  transform: scale(1.18);
+}
+
+.orbit-stage:hover .orbit-inner,
+.orbit-stage:hover .orbit-outer,
+.orbit-stage:hover .counter-inner,
+.orbit-stage:hover .counter-outer {
+  animation-play-state: paused;
+}
+
+@keyframes spinClockwise {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes spinCounterClockwise {
+  from { transform: translate(-50%, -50%) rotate(360deg); }
+  to { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+.counter-inner {
+  animation: iconCounterInner 28s linear infinite;
+}
+
+.counter-outer {
+  animation: iconCounterOuter 42s linear infinite;
+}
+
+@keyframes iconCounterInner {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes iconCounterOuter {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseRing {
+  0%, 100% { transform: scale(1); opacity: 0.55; }
+  50% { transform: scale(1.08); opacity: 0.15; }
+}
+
+.sidebar-caption {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  padding-top: 12px;
+}
+
+.caption-badge {
+  display: inline-block;
+  font-family: 'Syne', sans-serif;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--turquoise);
+  border: 1px solid rgba(64, 224, 208, 0.4);
+  background: rgba(0, 21, 61, 0.35);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.caption-title {
+  font-family: 'Amiri', serif;
+  font-size: 25px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.caption-text {
+  font-size: 13.5px;
+  color: rgba(250, 248, 245, 0.85);
+  line-height: 1.6;
+}
+
+/* ═══ MOBİL & TABLET UYUMLULUK ═══ */
+@media (max-width: 960px) {
+  .join-container {
+    grid-template-columns: 1fr;
+  }
+
+  .join-form-panel {
+    padding: 36px 24px;
+  }
+
+  .join-orbit-sidebar {
+    padding: 36px 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .form-row-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-title {
+    font-size: 31px;
+  }
+
+  .orbit-stage {
+    transform: scale(0.86);
+    margin: -16px 0;
+  }
+}

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light only">
+  <title>BTÜ Geçerken Dergilik | Dijital Yayın Arşivi</title>
+  
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=Noto+Serif+TR:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  
+  <link rel="stylesheet" href="/assets/css/navbar.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=1.4">
+  <link rel="stylesheet" href="/assets/css/footer.css">
+
+  <style>
+    /* ═══ NETFLIX DERGİLİK DARK TEMA ═══ */
+    body.dergilik-theme {
+      background-color: #06140e !important;
+      color: #f3f4f6;
+      font-family: 'Syne', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .hero-billboard {
+      position: relative;
+      min-height: 540px;
+      display: flex;
+      align-items: center;
+      padding: 60px 4% 30px;
+      margin-top: 60px;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background-size: cover;
+      background-position: center right;
+      z-index: 1;
+      opacity: 0.85;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 650px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--gold, #c5a059);
+      color: #0d2b1d;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 1px;
+      padding: 5px 14px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+    .hero-title {
+      font-family: 'Amiri', serif;
+      font-size: 46px;
+      color: #ffffff;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.8);
+    }
+    .hero-meta {
+      font-size: 13.5px;
+      color: #9ca3af;
+      margin-bottom: 14px;
+    }
+    .hero-desc {
+      font-family: 'Noto Serif TR', serif;
+      font-size: 15px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 24px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+    }
+    .btn-netflix {
+      padding: 12px 26px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.25s ease;
+    }
+    .btn-read {
+      background: var(--gold, #c5a059);
+      color: #06140e;
+    }
+    .btn-read:hover {
+      background: #dfb76c;
+      transform: scale(1.04);
+    }
+    .btn-download {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      backdrop-filter: blur(8px);
+    }
+    .btn-download:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.04);
+    }
+
+    .shelves-container {
+      padding: 20px 4% 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 45px;
+    }
+    .shelf-title {
+      font-family: 'Amiri', serif;
+      font-size: 26px;
+      color: #ffffff;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+      border-left: 4px solid var(--gold, #c5a059);
+      padding-left: 14px;
+    }
+    .slider-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .shelf-track {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 20px 0;
+      scrollbar-width: none;
+    }
+    .shelf-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mag-card {
+      flex: 0 0 220px;
+      height: 330px;
+      background: #0e241b;
+      border-radius: 10px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid rgba(197, 160, 89, 0.15);
+      transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .mag-poster {
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .mag-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(0, 0, 0, 0.75);
+      color: var(--gold, #c5a059);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid rgba(197, 160, 89, 0.3);
+    }
+    .mag-hover-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(6, 20, 14, 0.98) 30%, rgba(6, 20, 14, 0.7) 80%, transparent 100%);
+      padding: 20px 14px 14px;
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mag-hover-info h4 {
+      font-size: 14px;
+      color: #fff;
+      margin: 0;
+      line-height: 1.3;
+    }
+    .mag-date {
+      font-size: 11px;
+      color: var(--gold, #c5a059);
+    }
+    .mag-desc {
+      font-family: 'Noto Serif TR', serif;
+      font-size: 11.5px;
+      color: #9ca3af;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin: 0;
+    }
+    .mag-card-btns {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .btn-sm {
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-sm.btn-read {
+      background: var(--gold, #c5a059);
+      color: #06140e;
+      flex-grow: 1;
+      justify-content: center;
+    }
+    .btn-sm.btn-down {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+    }
+
+    .mag-card:hover {
+      transform: translateY(-8px) scale(1.05);
+      z-index: 10;
+      border-color: var(--gold, #c5a059);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.8);
+    }
+    .mag-card:hover .mag-hover-info {
+      transform: translateY(0);
+    }
+
+    .slide-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 80px;
+      background: rgba(6, 20, 14, 0.75);
+      border: 1px solid rgba(197, 160, 89, 0.2);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .slide-btn:hover {
+      background: var(--gold, #c5a059);
+      color: #06140e;
+    }
+    .slide-left { left: -15px; border-radius: 0 6px 6px 0; }
+    .slide-right { right: -15px; border-radius: 6px 0 0 6px; }
+
+    @media (max-width: 768px) {
+      .hero-title { font-size: 32px; }
+      .hero-billboard { min-height: 440px; padding-top: 90px; }
+      .mag-card { flex: 0 0 170px; height: 260px; }
+      .slide-btn { display: none; }
+    }
+  </style>
+</head>
+
+<body class="dergilik-theme">
+
+<header class="custom-navbar" id="navbar-placeholder"></header>
+
+<main>
+  <section class="hero-billboard" id="featuredHero"></section>
+  <div class="shelves-container" id="shelvesContainer"></div>
+</main>
+
+<!-- ═══ GÜNCELLEME & PERFORMANS İZLEME POP-UP ═══ -->
+<div id="announcementPopup" class="announcement-modal-overlay">
+  <div class="announcement-modal-card" role="dialog" aria-modal="true" aria-labelledby="announcementTitle">
+    <div class="announcement-top-accent"></div>
+
+    <button type="button" id="closeAnnouncement" class="announcement-close-btn" aria-label="Kapat" title="Kapat">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+        <path d="M2.5 2.5L11.5 11.5M11.5 2.5L2.5 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <div class="announcement-content">
+      <div class="announcement-kicker">
+        <span class="kicker-dot"></span>
+        <span>SİSTEM GÜNCELLEMESİ</span>
+      </div>
+
+      <h3 id="announcementTitle" class="announcement-title">
+        BTÜ Geçerken PDF & Dergi Okuyucusu Yenilendi
+      </h3>
+
+      <div class="announcement-meta">
+        <div class="meta-row">
+          <i class="fa-solid fa-circle-check"></i>
+          <span>İlk bakım ve altyapı güncellemesi tamamlanan <strong>BTÜ Geçerken PDF & Dergi Okuyucusu</strong> yeniden kullanıma hazırdır.</span>
+        </div>
+        <div class="meta-row">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span>Yüksek çözünürlüklü görüntüleme, sayfa sıralama ve çizim araçları devreye alınmış olup aktif olarak <strong>performans izlemesi</strong> yapılmaktadır.</span>
+        </div>
+      </div>
+
+      <div class="announcement-actions">
+        <button type="button" id="acknowledgeAnnouncement" class="ann-btn ann-btn-primary">
+          Anladım, Okumaya Başla
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .announcement-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 26, 77, 0.42);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.28s ease, visibility 0.28s ease;
+    padding: 16px;
+    box-sizing: border-box;
+  }
+
+  .announcement-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .announcement-modal-card {
+    position: relative;
+    background: #ffffff;
+    border-radius: 22px;
+    max-width: 410px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow:
+      0 24px 50px -12px rgba(0, 35, 102, 0.22),
+      0 4px 16px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 35, 102, 0.08);
+    transform: translateY(18px) scale(0.97);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .announcement-modal-overlay.active .announcement-modal-card {
+    transform: translateY(0) scale(1);
+  }
+
+  .announcement-top-accent {
+    height: 5px;
+    width: 100%;
+    background: linear-gradient(90deg, #002366 0%, #009B77 100%);
+    flex-shrink: 0;
+  }
+
+  .announcement-close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 0;
+    line-height: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 35, 102, 0.14);
+    background: #f4f6fa;
+    color: #002366;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 20;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+
+  .announcement-close-btn svg {
+    display: block;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  .announcement-close-btn:hover {
+    background: #002366;
+    color: #ffffff;
+    transform: rotate(90deg);
+  }
+
+  .announcement-content {
+    padding: 24px;
+    text-align: left;
+  }
+
+  .announcement-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    color: #009B77;
+    background: rgba(0, 155, 119, 0.08);
+    padding: 5px 11px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #009B77;
+    box-shadow: 0 0 0 3px rgba(0, 155, 119, 0.2);
+  }
+
+  .announcement-title {
+    font-family: 'Amiri', serif;
+    font-size: 23px;
+    font-weight: 700;
+    color: #002366;
+    margin: 0 36px 14px 0;
+    line-height: 1.3;
+  }
+
+  .announcement-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-bottom: 20px;
+    padding: 15px 16px;
+    background: linear-gradient(180deg, #fafbf9 0%, #f4f7f5 100%);
+    border-radius: 14px;
+    border: 1px solid rgba(0, 155, 119, 0.16);
+  }
+
+  .meta-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-family: 'Noto Serif TR', serif;
+    font-size: 13px;
+    color: #2f3b36;
+    line-height: 1.55;
+  }
+
+  .meta-row i {
+    color: #009B77;
+    font-size: 15px;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  .announcement-actions {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ann-btn {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+  }
+
+  .ann-btn-primary {
+    background: #002366;
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 8px 20px -6px rgba(0, 35, 102, 0.45);
+  }
+
+  .ann-btn-primary:hover {
+    background: #003399;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px -6px rgba(0, 35, 102, 0.52);
+  }
+
+  .ann-btn-primary:active {
+    transform: translateY(0);
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const popup = document.getElementById("announcementPopup");
+    const closeBtn = document.getElementById("closeAnnouncement");
+    const acknowledgeBtn = document.getElementById("acknowledgeAnnouncement");
+    const storageKey = "announcementClosed_readerUpdated_v1";
+
+    setTimeout(() => {
+      if (popup && !sessionStorage.getItem(storageKey)) {
+        popup.classList.add("active");
+      }
+    }, 700);
+
+    function closePopup() {
+      if (popup) popup.classList.remove("active");
+      sessionStorage.setItem(storageKey, "true");
+    }
+
+    if (closeBtn) closeBtn.addEventListener("click", closePopup);
+    if (acknowledgeBtn) acknowledgeBtn.addEventListener("click", closePopup);
+
+    if (popup) {
+      popup.addEventListener("click", (e) => {
+        if (e.target === popup) closePopup();
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && popup && popup.classList.contains("active")) {
+        closePopup();
+      }
+    });
+  });
+</script>
+
+<footer class="site-footer" id="footer-placeholder"></footer>
+
+<script src="/assets/js/navbar.js"></script>
+<script src="/assets/js/dergilik.js"></script>
+<script src="/assets/js/footer.js"></script>
+<script src="/assets/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light only">
+  <meta name="description" content="BTÜ Geçerken Kurslar - Dinim İslam, Siyer-i Nebî ve Web Arayüz Programlama eğitim modülleri.">
+  <title>Kurslar | BTÜ Geçerken Topluluğu</title>
+
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=Noto+Serif+TR:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="/assets/css/navbar.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=1.4">
+  <link rel="stylesheet" href="/assets/css/kurslar.css">
+  <link rel="stylesheet" href="/assets/css/footer.css">
+  <style>
+    .courses-hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+      margin-top: 24px;
+    }
+
+    .course-hub-card {
+      background: #ffffff;
+      border: 1px solid #e3e0d8;
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .course-hub-card:hover {
+      transform: translateY(-3px);
+      border-color: #009B77;
+      box-shadow: 0 10px 26px rgba(0, 35, 102, 0.08);
+    }
+
+    .course-hub-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .course-hub-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e7f6f2;
+      color: #009B77;
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .course-hub-count {
+      font-family: 'Syne', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: #5a6573;
+    }
+
+    .course-hub-card h2 {
+      font-family: 'Amiri', 'Noto Serif TR', serif;
+      font-size: 1.75rem;
+      line-height: 1.2;
+      color: #002366;
+      margin: 0 0 10px;
+    }
+
+    .course-hub-card p {
+      font-family: 'Noto Serif TR', serif;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: #4a5565;
+      margin: 0 0 20px;
+    }
+
+    .course-hub-progress {
+      padding-top: 14px;
+      border-top: 1px solid #edeae2;
+    }
+
+    .course-hub-progress .cp-bar {
+      width: 100%;
+      height: 7px;
+      background: #eae7df;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .course-hub-progress .cp-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #009B77, #40E0D0);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .course-hub-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: 'Syne', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: #5a6573;
+    }
+
+    .course-hub-cta {
+      color: #002366;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+<header class="custom-navbar" id="navbar-placeholder"></header>
+
+<section class="kurslar-hero">
+  <div class="kurslar-hero-inner">
+    <div class="kurslar-breadcrumb">
+      <a href="/index.html">Ana Sayfa</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i>
+      <span>Kurslar</span>
+    </div>
+    <div>
+      <span class="kurslar-label">BTÜ GEÇERKEN EĞİTİM MODÜLÜ</span>
+    </div>
+    <h1 class="kurslar-title">Etkileşimli <em>Kurslar</em></h1>
+    <p class="kurslar-desc">
+      İlerleme takibi, uygulamalı pratikler, sınavlar ve doğrulanabilir dijital sertifikalarla BTÜ Geçerken eğitim serilerine buradan ulaşın.
+    </p>
+  </div>
+</section>
+
+<main class="kurslar-main">
+  <div class="kurslar-container">
+
+    <div class="courses-hub-grid">
+
+      <!-- 1. Kurs: Dinim İslam -->
+      <a href="/kurslar/dinim-islam/index.html" class="course-hub-card">
+        <div>
+          <div class="course-hub-meta">
+            <span class="course-hub-badge">Temel Bilgiler</span>
+            <span class="course-hub-count">4 Kur • 24 Ünite</span>
+          </div>
+          <h2>Dinim İslam</h2>
+          <p>Diyanet İşleri Başkanlığı'nın temel eseri esas alınarak hazırlanmış, etkinlik ve quiz destekli 4 kurluk eğitim serisi.</p>
+        </div>
+        <div class="course-hub-progress">
+          <div class="cp-bar">
+            <div class="cp-fill" data-course-fill="dinim-islam"></div>
+          </div>
+          <div class="course-hub-foot">
+            <span data-course-text="dinim-islam">0/24 ünite tamamlandı (%0)</span>
+            <span class="course-hub-cta">Kursa Git <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 2. Kurs: Siyer-i Nebî -->
+      <a href="/kurslar/siyer-i-nebi/index.html" class="course-hub-card">
+        <div>
+          <div class="course-hub-meta">
+            <span class="course-hub-badge">Siyer</span>
+            <span class="course-hub-count">2 Kur • 26 Ünite</span>
+          </div>
+          <h2>Siyer-i Nebî</h2>
+          <p>Osman Keskioğlu'nun eseri ışığında Mekke ve Medine devrini bölüm sırasıyla işleyen etkileşimli siyer kursu.</p>
+        </div>
+        <div class="course-hub-progress">
+          <div class="cp-bar">
+            <div class="cp-fill" data-course-fill="siyer-i-nebi"></div>
+          </div>
+          <div class="course-hub-foot">
+            <span data-course-text="siyer-i-nebi">0/26 ünite tamamlandı (%0)</span>
+            <span class="course-hub-cta">Kursa Git <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 3. Kurs: Web Arayüz Programlama -->
+      <a href="/kurslar/web-arayuz/index.html" class="course-hub-card">
+        <div>
+          <div class="course-hub-meta">
+            <span class="course-hub-badge">Yazılım & Tasarım</span>
+            <span class="course-hub-count">2 Kur • 8 Ünite</span>
+          </div>
+          <h2>Web Arayüz Programlama</h2>
+          <p>HTML, CSS, Bootstrap, JavaScript ve React konularını one-page slaytlar, canlı kodlama pratikleri, ara sınav ve final uygulamasıyla öğrenin.</p>
+        </div>
+        <div class="course-hub-progress">
+          <div class="cp-bar">
+            <div class="cp-fill" data-course-fill="web-arayuz"></div>
+          </div>
+          <div class="course-hub-foot">
+            <span data-course-text="web-arayuz">0/8 ünite tamamlandı (%0)</span>
+            <span class="course-hub-cta">Kursa Git <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer" id="footer-placeholder"></footer>
+
+<script src="/assets/js/navbar.js"></script>
+<script src="/assets/js/footer.js"></script>
+<script src="/assets/js/script.js"></script>
+<script src="/assets/js/kurslar.js"></script>
+</body>
+</html>

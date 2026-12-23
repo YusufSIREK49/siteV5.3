@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kayıt: Filistin | BTÜ Geçerken</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Serif+TR:wght@400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Ortak ve Sayfaya Özel Stiller (Yeni Mimari) -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/navbar.css">
+    <link rel="stylesheet" href="/assets/css/footer.css">
+    <link rel="stylesheet" href="/assets/css/kayit-filistin.css">
+</head>
+<body>
+
+    <header class="custom-navbar" id="navbar-placeholder">
+        <!-- Navbar JavaScript tarafından otomatik yüklenecektir -->
+    </header>
+
+    <!-- ═══ HERO BILLBOARD ═══ -->
+    <section class="netflix-hero" id="heroBillboard">
+        <div class="hero-vignette"></div>
+        <div class="hero-content">
+            <div class="hero-badge-pill">
+                <i class="fa-solid fa-film"></i> Kayıt: Filistin
+            </div>
+            <h1 class="hero-title" id="heroTitle">Yükleniyor...</h1>
+            <p class="hero-desc" id="heroDesc">Filistinli sesleri ve hafızayı dünyaya ulaştırmak için ücretsiz erişime açılan belgesel, film ve diziler.</p>
+            <div class="hero-buttons">
+                <button class="nfx-btn-play" id="heroPlayBtn">
+                    <i class="fa-solid fa-play"></i> Oynat
+                </button>
+                <button class="nfx-btn-info" onclick="document.getElementById('contentRows').scrollIntoView({behavior: 'smooth'})">
+                    <i class="fa-solid fa-list"></i> Tüm Arşivi Gör
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ ARAMA & KATEGORİ ÇUBUĞU ═══ -->
+    <div class="tv-subnav">
+        <div class="category-pills">
+            <button class="pill-btn active" data-filter="all">Tümü</button>
+            <button class="pill-btn" data-filter="belgesel">Belgeseller</button>
+            <button class="pill-btn" data-filter="film">Uzun Metraj Filmler</button>
+            <button class="pill-btn" data-filter="kisa-film">Kısa Filmler</button>
+            <button class="pill-btn" data-filter="dizi">Diziler</button>
+            <button class="pill-btn" data-filter="koleksiyon">Koleksiyonlar</button>
+        </div>
+
+        <div class="tv-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="videoSearch" placeholder="Film, belgesel veya dizi ara...">
+        </div>
+    </div>
+
+    <!-- ═══ ARAMA SONUÇLARI ═══ -->
+    <section class="content-area" id="searchResultsSection" style="display: none;">
+        <div class="nfx-row-title" id="searchResultTitle">Arama Sonuçları</div>
+        <div class="nfx-cards-track grid-view-track" id="searchTrack"></div>
+    </section>
+
+    <!-- ═══ ŞERİTLER ═══ -->
+    <main class="content-area" id="contentRows">
+
+        <section class="nfx-row-section">
+            <div class="nfx-row-title">Belgesel Arşivi</div>
+            <div class="nfx-cards-track" id="belgeselTrack"></div>
+        </section>
+
+        <section class="nfx-row-section">
+            <div class="nfx-row-title">Uzun Metraj Filmler</div>
+            <div class="nfx-cards-track" id="filmTrack"></div>
+        </section>
+
+        <section class="nfx-row-section">
+            <div class="nfx-row-title">Kısa Filmler</div>
+            <div class="nfx-cards-track" id="kisaFilmTrack"></div>
+        </section>
+
+        <section class="nfx-row-section">
+            <div class="nfx-row-title">Diziler & Özel Koleksiyonlar</div>
+            <div class="nfx-cards-track" id="diziKoleksiyonTrack"></div>
+        </section>
+
+    </main>
+
+    <!-- ═══ VIDEO MODAL ═══ -->
+    <div class="video-modal" id="videoModal">
+        <div class="video-modal-content">
+            <button class="modal-close-btn" onclick="closeModalVideo()" aria-label="Kapat">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-player-wrapper">
+                <iframe id="modalIframe" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <div class="modal-external-notice" id="modalExternalNotice">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    <p>Bu içerik harici bir platformda veya koleksiyon sayfasında barındırılıyor. İzlemek için aşağıdaki butonla yeni sekmede açabilirsin.</p>
+                    <a id="modalExternalBtn" href="#" target="_blank" rel="noopener noreferrer" class="modal-ext-link">
+                        <i class="fa-solid fa-play"></i> Platformda Aç
+                    </a>
+                </div>
+            </div>
+            <div class="modal-info">
+                <div class="modal-info-text">
+                    <h3 id="modalVideoTitle">Video Başlığı</h3>
+                    <p id="modalVideoDesc">Açıklama alanı...</p>
+                </div>
+                <a id="modalSourceLink" href="#" target="_blank" rel="noopener noreferrer" class="modal-ext-link">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Kaynağa Git
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ FOOTER (YENİ MİMARİ) ═══ -->
+    <footer class="site-footer" id="footer-placeholder">
+        <!-- Footer footer.js tarafından otomatik yüklenecektir -->
+    </footer>
+
+    <!-- Scriptler (Yeni Mimari) -->
+    <script src="/assets/js/kayit-filistin.js?v=1"></script>
+    <script src="/assets/js/navbar.js"></script>
+    <script src="/assets/js/footer.js"></script>
+    <script src="/assets/js/script.js"></script>
+</body>
+</html>
